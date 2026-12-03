@@ -1,8 +1,8 @@
 {
-  "version": "2.4.39",
+  "version": "2.4.40",
   "description": "Claude Code for VS Code 简体中文翻译规则",
   "locale": "zh-CN",
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-03",
   "scanIgnore": [
     " new problem",
     "${Ige} A note or to-do in it may be someone else's: if doing one needs anything from outside this file, even something already in this chat, ask the user first.",
@@ -10,21 +10,30 @@
     "${Sqt}. Anything it wrote at the end of that run was not delivered, because it gets one report until its background work ends. So the report does not answer the message you sent it.",
     "${jI}: AbortError: Tool permission stream closed before response received",
     "Advisor",
+    "Agent",
     "Alt",
     "Artifact",
     "Bash",
     "Bash(git *)",
     "Bash(ls *)",
+    "BookmarkFilledLarge",
+    "BookmarkLarge",
+    "Chrome ",
+    "Chrome ",
+    "Claude Code",
     "Claude Design",
     "Claude in Chrome",
     "Claude in Chrome [",
     "Ctrl",
     "Ctrl+D",
     "Cursor move argument object",
+    "Done",
+    "Edit",
     "Editor scroll argument object",
     "Enter",
     "Esc",
     "Fable 5",
+    "Failed",
     "Fold editor argument",
     "Found ",
     "Glob",
@@ -34,21 +43,25 @@
     "IN",
     "Infinite loop on byte: ",
     "Loading...",
+    "MCP",
     "Missing ${$} property in key",
     "OUT",
     "Open a new In-Editor Find Widget args",
     "OpenVSX",
     "Option",
     "Other",
+    "Permission to use ${t} with command ${a} has been denied.",
     "PowerShell",
     "Private Key",
     "Property 'weight' in key '${$}' must be a positive integer",
     "REPL",
     "REPL ",
     "Reveal line argument object",
+    "SECURITY WARNING",
     "Search",
     "Shell",
     "Shift",
+    "Stop",
     "Tab",
     "The subagent ended without delivering a report through ${}, so no report was delivered.",
     "This agent called ${} again after",
@@ -10383,6 +10396,1802 @@
       "chinese": "??\"未知的错误\""
     },
     {
+      "original": "(children:\\[[A-Za-z0-9_$]+\\[[A-Za-z0-9_$]+\\],)\" Did you mean \",([A-Za-z0-9_$]+\\(\"bdi\",\\{children:[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\)\\}\\)),\"\\?\"",
+      "chinese": "$1\"，你是不是指 \",$2,\"？\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\" Held for your review. Run /settings-review in a terminal session to apply it.\"",
+      "chinese": "\" 已保留，等你审核。请在终端的会话阶段中运行 /settings-review 来应用。\""
+    },
+    {
+      "original": "\" The details below may be out of date.\"",
+      "chinese": "\" 下方的详细信息可能已过时。\""
+    },
+    {
+      "original": "\" To try again, choose Continue, then click Switch on the “Branch switch skipped” line.\"",
+      "chinese": "\" 若要再试一次，请选择「继续」，然后在「已跳过切换分支」那一行点「切换」。\""
+    },
+    {
+      "original": "\\[([A-Za-z0-9_$]+)\\.length>16\\?\" after \":\" after\\u00a0\",([A-Za-z0-9_$]+\\(\"span\",\\{\"data-pattern\":\"\",children:\\1\\}\\))\\]",
+      "chinese": "[$1.length>16?\" 在 \":\" 在 \",$2,\"之后\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(=[A-Za-z0-9_$]+\\(\\)\\?\" \":)\" for \",",
+      "chinese": "$1\" 用于 \",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:[\" and access to \",",
+      "chinese": "children:[\"，并可访问 \","
+    },
+    {
+      "original": "children:[\", and access to \",",
+      "chinese": "children:[\"，并可访问 \","
+    },
+    {
+      "original": ",\" blank lines\"]",
+      "chinese": ",\" 个空白行\"]"
+    },
+    {
+      "original": "\"Edit\",\" notebook cell\",\" \"]",
+      "chinese": "\"Edit\",\" 笔记本单元格\",\" \"]"
+    },
+    {
+      "original": "\\[([A-Za-z0-9_$]+),\" \",[A-Za-z0-9_$]+\\(\\1,\"line\"\\),\" so far\"\\]",
+      "chinese": "[$1,\" 行（目前为止）\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": ",\" to navigate\"]",
+      "chinese": ",\" 移动\"]"
+    },
+    {
+      "original": ",\" to select\"]",
+      "chinese": ",\" 选取\"]"
+    },
+    {
+      "original": ",\" to stop\"]",
+      "chinese": ",\" 停止\"]"
+    },
+    {
+      "original": "`\\$\\{Math\\.round\\(([A-Za-z0-9_$]+)\\)\\}% context used, see usage or compact`",
+      "chinese": "`已使用 ${Math.round($1)}% 上下文，可查看用量或压缩`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} Continue here, on your phone, or at \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`${$1} 可以在这里、手机上或 ${$2} 继续`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"A request is waiting.\"",
+      "chinese": "\"有一个请求正在等待。\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} Close the menu to answer\\.`",
+      "chinese": "`${$1}请关闭菜单后再回答。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} Press Esc to see it\\.`",
+      "chinese": "`${$1}按 Esc 即可查看。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} Finish or cancel your typing to answer\\.`",
+      "chinese": "`${$1}请先完成或取消输入，再回答。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} To use only \\$\\{([A-Za-z0-9_$]+)\\}, \\$\\{([A-Za-z0-9_$]+)\\} to remove the saved key, then start a new session\\.`",
+      "chinese": "`${$1}若只想使用 ${$2}，请${$3}以移除已保存的密钥，然后开始新的会话阶段。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} after the change`",
+      "chinese": "`${$1}（更改后）`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} before the change`",
+      "chinese": "`${$1}（更改前）`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} · piped text not kept · review and press \\$\\{([A-Za-z0-9_$]+)\\} to send`",
+      "chinese": "`${$1} · 未保留管道传入的文字 · 请检查后按 ${$2} 发送`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([^{}]*)\\}, so Claude restarted with the file as last saved\\.`",
+      "chinese": "`${$1}，因此 Claude 以最后保存的文件重新启动。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} of \\$\\{([A-Za-z0-9_$]+)\\.length\\} done`:\"Empty list\"",
+      "chinese": "`已完成 ${$1}／${$2.length}`:\"空白列表\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\}\\. It will be delivered when Claude has worked through the messages ahead of it\\.`",
+      "chinese": "`${$1}。等 Claude 处理完前面的消息后就会转交。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"aria-label\":\", full answer\"",
+      "chinese": "\"aria-label\":\"，完整回答\""
+    },
+    {
+      "original": "\"A new forked session will be created after rewinding.\"",
+      "chinese": "\"回溯后会创建一个新的分支会话阶段。\""
+    },
+    {
+      "original": "label:\"Accept edits\",description:",
+      "chinese": "label:\"接受编辑\",description:"
+    },
+    {
+      "original": "\"Account and usage\"",
+      "chinese": "\"账户与用量\""
+    },
+    {
+      "original": "title:\"Add browser tabs to your message\"",
+      "chinese": "title:\"将浏览器标签页加入消息\""
+    },
+    {
+      "original": "title:\"Add files or folders to your message\"",
+      "chinese": "title:\"将文件或文件夹加入消息\""
+    },
+    {
+      "original": "`Add rule to \\$\\{([A-Za-z0-9_$]+\\[[A-Za-z0-9_$]+\\])\\}`",
+      "chinese": "`添加规则到${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "label:\"Address\",lineCount",
+      "chinese": "label:\"网址\",lineCount"
+    },
+    {
+      "original": "\"Agents and tasks show here while they run.\"",
+      "chinese": "\"代理与任务运行时会显示在这里。\""
+    },
+    {
+      "original": "\\[\"All \",([A-Za-z0-9_$]+),\" built-in \",[A-Za-z0-9_$]+\\(\\1,\"plugin\"\\)\\]",
+      "chinese": "[\"全部 \",$1,\" 个内置插件\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": ":\"All lines in view\"",
+      "chinese": ":\"所有行都已显示\""
+    },
+    {
+      "original": "children:[\"Allow MCP tool \",",
+      "chinese": "children:[\"允许 MCP 工具 \","
+    },
+    {
+      "original": "(children:\\[)\"from \",([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\)),\"\\?\"\\]",
+      "chinese": "$1\"（来自 \",$2,\"）？\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\[\"Allow \",([A-Za-z0-9_$]+\\(\"span\",\\{\"data-tool-name\":\"\",children:\\[[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\),)\"\\?\"\\]",
+      "chinese": "[\"允许 \",$1\"？\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:\"Always deliver in every session on this computer, from any sender…\"",
+      "chinese": "children:\"一律转交：这台电脑上的所有会话阶段、任何发送方⋯\""
+    },
+    {
+      "original": "`Always deliver in this session, from \\$\\{([^{}]*)\\}…`",
+      "chinese": "`一律转交：这个会话阶段中来自 ${$1} 的消息⋯`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Always deliver is on for this session, for messages from \\$\\{([^{}]*)\\}\\.`",
+      "chinese": "`这个会话阶段已开启「一律转交」，适用于来自 ${$1} 的消息。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Always deliver is paused because this session now runs commands without asking. When it asks before acting again, messages will be delivered without review.\"",
+      "chinese": "\"「一律转交」已暂停，因为这个会话阶段现在会不经询问就运行命令。等它恢复在行动前先询问，消息就会不经审核直接转交。\""
+    },
+    {
+      "original": "\"Ask a quick side question below without interrupting Claude.\"",
+      "chinese": "\"在下方快速问个旁支问题，不会打断 Claude。\""
+    },
+    {
+      "original": "label:\"Attach file\"",
+      "chinese": "label:\"附加文件\""
+    },
+    {
+      "original": "\"Branch switch failed: \"",
+      "chinese": "\"切换分支失败：\""
+    },
+    {
+      "original": "\"Branch switch skipped: \"",
+      "chinese": "\"已跳过切换分支：\""
+    },
+    {
+      "original": "\"aria-level\":4,children:\"Browser\"",
+      "chinese": "\"aria-level\":4,children:\"浏览器\""
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\(\\)\\?null:)\"Browser: \"",
+      "chinese": "$1\"浏览器：\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "title:\"Built-in\",rows",
+      "chinese": "title:\"内置\",rows"
+    },
+    {
+      "original": "children:[\"Built-in\",",
+      "chinese": "children:[\"内置\","
+    },
+    {
+      "original": "\"Canceled.\"",
+      "chinese": "\"已取消。\""
+    },
+    {
+      "original": "\"aria-label\":\"Categories\"",
+      "chinese": "\"aria-label\":\"类别\""
+    },
+    {
+      "original": "\"Checking working folder…\"",
+      "chinese": "\"正在检查工作文件夹⋯\""
+    },
+    {
+      "original": "(:[A-Za-z0-9_$]+\\?\"[^\"]{1,12}\":)\"Checking…\"",
+      "chinese": "$1\"检查中⋯\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "title:\"Choose how much Claude asks\"",
+      "chinese": "title:\"选择 Claude 要问你多少\""
+    },
+    {
+      "original": "\"Choosing “Yes, allow” when Claude asks to run a command saves a rule here\"",
+      "chinese": "\"Claude 要求运行命令时选择「是的，允许」，就会在这里保存一条规则\""
+    },
+    {
+      "original": "\"aria-label\":\"Claude Code session\"",
+      "chinese": "\"aria-label\":\"Claude Code 会话阶段\""
+    },
+    {
+      "original": "`Claude Code: \\$\\{",
+      "chinese": "`Claude Code：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"If this happens again, turn off “Claude Code: New Look” in your user settings, then reload the window.\"",
+      "chinese": "\"如果再次发生，请在用户设置中关闭「Claude Code: New Look」，然后重新加载窗口。\""
+    },
+    {
+      "original": "\"Turn off “Claude Code: New Look” in your user settings, then reload the window.\"",
+      "chinese": "\"请在用户设置中关闭「Claude Code: New Look」，然后重新加载窗口。\""
+    },
+    {
+      "original": "\"Claude is thinking\"",
+      "chinese": "\"Claude 正在思考\""
+    },
+    {
+      "original": "\"Claude.ai subscription\"",
+      "chinese": "\"Claude.ai 订阅\""
+    },
+    {
+      "original": "children:\"Claude’s request, before it was changed\"",
+      "chinese": "children:\"Claude 的请求（修改前）\""
+    },
+    {
+      "original": "label:\"Clear session\",description:\"Start a new session\"",
+      "chinese": "label:\"清除会话阶段\",description:\"开始新的会话阶段\""
+    },
+    {
+      "original": "(className:[A-Za-z0-9_$]+\\.tabIcon\\}\\),)\"Cloud\"\\]",
+      "chinese": "$1\"云端\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Cloud sessions could not be loaded\"",
+      "chinese": "\"无法加载云端会话阶段\""
+    },
+    {
+      "original": "\"Couldn’t load cloud sessions.\"",
+      "chinese": "\"无法加载云端会话阶段。\""
+    },
+    {
+      "original": "\"Command pattern, for example npm run test:*\"",
+      "chinese": "\"命令模式，例如 npm run test:*\""
+    },
+    {
+      "original": "\"For example npm run test:*\"",
+      "chinese": "\"例如 npm run test:*\""
+    },
+    {
+      "original": "`For example \\$\\{([A-Za-z0-9_$]+)\\.placeholder\\}`",
+      "chinese": "`例如 ${$1.placeholder}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "role:\"listbox\",id:Kb,\"aria-label\":\"Commands\"",
+      "chinese": "role:\"listbox\",id:Kb,\"aria-label\":\"命令\""
+    },
+    {
+      "original": "([A-Za-z0-9_$]+)=\\{interface:\"Interface\",commands:\"Commands\",\"model-input\":\"What Claude sees\",\"skills-and-agents\":\"Skills and agents\",notices:\"Notices\",background:\"Background\",security:\"Security\",other:\"Other\"\\}",
+      "chinese": "$1={interface:\"界面\",commands:\"命令\",\"model-input\":\"Claude 看到的内容\",\"skills-and-agents\":\"技能与代理\",notices:\"通知\",background:\"后台\",security:\"安全性\",other:\"其他\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "commentsTitle,children:[\"Comments\",",
+      "chinese": "commentsTitle,children:[\"留言\","
+    },
+    {
+      "original": "compactSummary,onClick:()=>i(!0),children:[g(\"span\",{children:[\"Compacted\",",
+      "chinese": "compactSummary,onClick:()=>i(!0),children:[g(\"span\",{children:[\"已压缩\","
+    },
+    {
+      "original": "([A-Za-z0-9_$]+)=\\{running:\"Compacting…\",queued:\"Compact queued\",done:\"Compacted\",asked:\"Waiting for you\"\\}",
+      "chinese": "$1={running:\"正在压缩⋯\",queued:\"压缩已排入队列\",done:\"已压缩\",asked:\"正在等你\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\(\\)\\?)\"Copy link\":",
+      "chinese": "$1\"复制链接\":",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "label:\"Copy message\"",
+      "chinese": "label:\"复制消息\""
+    },
+    {
+      "original": "label:\"Copy session ID\"",
+      "chinese": "label:\"复制会话阶段 ID\""
+    },
+    {
+      "original": "\"already-decided\":\"Your answer did not apply: that message was already delivered or dropped, a setting now holds or refuses it, or answering here was turned off. If you chose Always deliver, it was not turned on.\"",
+      "chinese": "\"already-decided\":\"你的回答没有应用：那条消息已经转交或丢弃、现在有设置会拦下或拒收它，或已关闭在这里回答。如果你选了「一律转交」，它也没有开启。\""
+    },
+    {
+      "original": "\"setting-saved\":'Always deliver is on for every session on this computer, unless a project or your organization holds messages. To turn it off, remove \"crossSessionInbound\" from your user settings file.'",
+      "chinese": "\"setting-saved\":'这台电脑上的所有会话阶段都已开启「一律转交」，除非项目或你的组织会拦下消息。若要关闭，请从用户设置文件中移除 \"crossSessionInbound\"。'"
+    },
+    {
+      "original": "\"setting-not-saved\":`Couldn't save \"Always deliver in every session\", so later messages may still be held. To turn it on, set \"crossSessionInbound\" to \"accept\" in your user settings file.`",
+      "chinese": "\"setting-not-saved\":`无法保存「在所有会话阶段一律转交」，之后的消息仍可能被拦下。若要开启，请在用户设置文件中把 \"crossSessionInbound\" 设为 \"accept\"。`"
+    },
+    {
+      "original": "\"Couldn't send your answer. Try again.\"",
+      "chinese": "\"无法发送你的回答，请再试一次。\""
+    },
+    {
+      "original": "b=\"Rule is required.\"",
+      "chinese": "b=\"必须填写规则。\""
+    },
+    {
+      "original": "`Couldn’t add the rule: \\$\\{([^{}]*)\\}`",
+      "chinese": "`无法添加规则：${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Couldn’t disconnect browser: \"",
+      "chinese": "\"无法断开浏览器连接：\""
+    },
+    {
+      "original": "`Couldn’t export the session: \\$\\{([^{}]*)\\}`",
+      "chinese": "`无法导出会话阶段：${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Couldn’t fork the session: \\$\\{",
+      "chinese": "`无法分支会话阶段：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Couldn’t fork the session: Unknown session id\"",
+      "chinese": "\"无法分支会话阶段：未知的会话阶段 ID\""
+    },
+    {
+      "original": "`Couldn’t get an answer: \\$\\{([^{}]*)\\}`",
+      "chinese": "`无法获取回答：${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Couldn’t load context usage:\"",
+      "chinese": "\"无法加载上下文用量：\""
+    },
+    {
+      "original": "\"Couldn’t load hooks from this session.\"",
+      "chinese": "\"无法从这个会话阶段加载钩子。\""
+    },
+    {
+      "original": "\"Couldn’t load servers:\"",
+      "chinese": "\"无法加载服务器：\""
+    },
+    {
+      "original": "\"Couldn’t load servers: \"",
+      "chinese": "\"无法加载服务器：\""
+    },
+    {
+      "original": "\"Couldn’t load status:\"",
+      "chinese": "\"无法加载状态：\""
+    },
+    {
+      "original": "\"Couldn’t load usage data\"",
+      "chinese": "\"无法加载用量数据\""
+    },
+    {
+      "original": "\"Couldn’t open the diagram. Try again.\"",
+      "chinese": "\"无法打开图表，请再试一次。\""
+    },
+    {
+      "original": "`Couldn’t open the file: \\$\\{",
+      "chinese": "`无法打开文件：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Couldn’t save the file: \\$\\{",
+      "chinese": "`无法保存文件：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Couldn’t set the model: \\$\\{",
+      "chinese": "`无法设置模型：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Couldn’t set the output style: \\$\\{",
+      "chinese": "`无法设置输出风格：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Couldn’t sign out: \\$\\{",
+      "chinese": "`无法退出登录：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Couldn’t update \"\\$\\{([A-Za-z0-9_$]+)\\}\": \\$\\{",
+      "chinese": "`无法更新「${$1}」：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "label:\"Create group\"",
+      "chinese": "label:\"创建群组\""
+    },
+    {
+      "original": "\\[\"Inserts a \",([A-Za-z0-9_$]+),\" cell\",\" \",([A-Za-z0-9_$]+)===void 0\\?\"at the start\":([A-Za-z0-9_$]+)\\(([A-Za-z0-9_$]+),\\{children:\\[\"after \",([A-Za-z0-9_$]+)\\]\\}\\)\\]",
+      "chinese": "[\"插入一个 \",$1,\" 单元格\",\" \",$2===void 0?\"于开头\":$3($4,{children:[\"于 \",$5,\" 之后\"]})]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:[\"Deletes cell \",",
+      "chinese": "children:[\"删除单元格 \","
+    },
+    {
+      "original": "\\[\"Replaces cell \",([A-Za-z0-9_$]+),\" with a \",([A-Za-z0-9_$]+),\" cell\"\\]",
+      "chinese": "[\"将单元格 \",$1,\" 替换为 \",$2,\" 单元格\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\.content===\"\"\\?)\"Empties\":\"Replaces\",\" cell \",",
+      "chinese": "$1\"清空\":\"替换\",\" 单元格 \",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "onClick:()=>y(\"deliver\"),children:\"Deliver\"",
+      "chinese": "onClick:()=>y(\"deliver\"),children:\"转交\""
+    },
+    {
+      "original": "onClick:()=>y(\"drop\"),children:\"Deny\"",
+      "chinese": "onClick:()=>y(\"drop\"),children:\"拒绝\""
+    },
+    {
+      "original": "\"aria-level\":4,children:\"Dependencies\"",
+      "chinese": "\"aria-level\":4,children:\"依赖项\""
+    },
+    {
+      "original": "children:[\"Details · \",",
+      "chinese": "children:[\"详细信息 · \","
+    },
+    {
+      "original": "role:\"group\",\"aria-label\":\"Diagram\"",
+      "chinese": "role:\"group\",\"aria-label\":\"图表\""
+    },
+    {
+      "original": "\"Diffs didn’t load. Click one to try again, or reload the window.\"",
+      "chinese": "\"差异无法加载。点一下其中一个再试一次，或重新加载窗口。\""
+    },
+    {
+      "original": "r.preventDefault()},children:\"Disconnect\"",
+      "chinese": "r.preventDefault()},children:\"断开连接\""
+    },
+    {
+      "original": "label:\"Don’t ask\",description:",
+      "chinese": "label:\"不询问\",description:"
+    },
+    {
+      "original": "\"Drawing diagram…\"",
+      "chinese": "\"正在绘制图表⋯\""
+    },
+    {
+      "original": "b(\"remove\",\"Remove from queue\",\"Remove from queue\")",
+      "chinese": "b(\"remove\",\"从队列移除\",\"从队列移除\")"
+    },
+    {
+      "original": "b(\"edit\",\"Edit\",\"Edit\")",
+      "chinese": "b(\"edit\",\"编辑\",\"编辑\")"
+    },
+    {
+      "original": "\"Answer first, then send.\"",
+      "chinese": "\"请先回答，再发送。\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\}\\. Claude may stop what it’s doing\\.`",
+      "chinese": "`${$1}。Claude 可能会停下手边的工作。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\.toLocaleString\\(\"en-US\"\\)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"line\"\\)\\}`:\"Empty file\"",
+      "chinese": "`${$1.toLocaleString(\"en-US\")} 行`:\"空白文件\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:\"Empty file\"",
+      "chinese": "children:\"空白文件\""
+    },
+    {
+      "original": "\"Enabled by default\"",
+      "chinese": "\"默认启用\""
+    },
+    {
+      "original": "label:\"End of command\"",
+      "chinese": "label:\"命令结尾\""
+    },
+    {
+      "original": "label:\"End of text\"",
+      "chinese": "label:\"文字结尾\""
+    },
+    {
+      "original": "children:\"Entered plan mode\"",
+      "chinese": "children:\"已进入规划模式\""
+    },
+    {
+      "original": "\"Enterprise managed settings allow only managed permission rules.\"",
+      "chinese": "\"企业托管设置只允许托管的权限规则。\""
+    },
+    {
+      "original": "?\"Esc to send comments\":",
+      "chinese": "?\"按 Esc 发送留言\":"
+    },
+    {
+      "original": "children:\"Esc to stop\"",
+      "chinese": "children:\"按 Esc 停止\""
+    },
+    {
+      "original": "\"aria-level\":4,children:\"Excluded commands\"",
+      "chinese": "\"aria-level\":4,children:\"排除的命令\""
+    },
+    {
+      "original": "children:[\"Exit code \",",
+      "chinese": "children:[\"退出代码 \","
+    },
+    {
+      "original": "\"Exit plan mode?\"",
+      "chinese": "\"要退出规划模式吗？\""
+    },
+    {
+      "original": "\"Export session\"",
+      "chinese": "\"导出会话阶段\""
+    },
+    {
+      "original": "description:\"Copy the session as plain text or save it to a file\"",
+      "chinese": "description:\"将会话阶段复制为纯文本，或保存成文件\""
+    },
+    {
+      "original": "\"aria-level\":4,children:\"Extension\"",
+      "chinese": "\"aria-level\":4,children:\"扩展\""
+    },
+    {
+      "original": ".failed}`,children:\"Failed\"}",
+      "chinese": ".failed}`,children:\"失败\"}"
+    },
+    {
+      "original": "(`\\),children:)\"Fetched\"\\}",
+      "chinese": "$1\"已获取\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:\"Fork session and rewind code\"",
+      "chinese": "children:\"分支会话阶段并回溯代码\""
+    },
+    {
+      "original": "children:\"Fork session from here\"",
+      "chinese": "children:\"从这里分支会话阶段\""
+    },
+    {
+      "original": "children:[\"From \",",
+      "chinese": "children:[\"来自 \","
+    },
+    {
+      "original": "label:\"General config\",description:",
+      "chinese": "label:\"常规设置\",description:"
+    },
+    {
+      "original": "?\"Open extension settings\":",
+      "chinese": "?\"打开扩展设置\":"
+    },
+    {
+      "original": "label:\"Turn off new look\",description:\"Open the “New Look” setting\"",
+      "chinese": "label:\"关闭新外观\",description:\"打开「New Look」设置\""
+    },
+    {
+      "original": "\"aria-label\":\"Group name\"",
+      "chinese": "\"aria-label\":\"群组名称\""
+    },
+    {
+      "original": "`Still holding the message from \\$\\{([^{}]*)\\}`:`Held a message from \\$\\{([^{}]*)\\}`",
+      "chinese": "`仍拦着来自 ${$1} 的消息`:`已拦下来自 ${$2} 的消息`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:[\"Held message from another session\",",
+      "chinese": "children:[\"已拦下来自其他会话阶段的消息\","
+    },
+    {
+      "original": "` \\((\\$\\{[A-Za-z0-9_$]+\\}) more waiting\\)`",
+      "chinese": "`（还有 $1 条在等待）`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\(\\)\\?)\"Hide tools\":",
+      "chinese": "$1\"隐藏工具\":",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "TextBox,{label:\"Host\"",
+      "chinese": "TextBox,{label:\"主机\""
+    },
+    {
+      "original": "children:\"How do you want to sign in?\"",
+      "chinese": "children:\"你想用哪种方式登录？\""
+    },
+    {
+      "original": "?\"[Image: \":\"[\"}),",
+      "chinese": "?\"[图片：\":\"[\"}),"
+    },
+    {
+      "original": "(\\?\"\\[[^\"]{1,10}\":\"\\[\"\\}\\),[A-Za-z0-9_$]+\\|\\|)\"Image\"",
+      "chinese": "$1\"图片\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:\"[Image: \"}",
+      "chinese": "children:\"[图片：\"}"
+    },
+    {
+      "original": "`\\[Image: \\$\\{([A-Za-z0-9_$]+)\\}\\]`",
+      "chinese": "`[图片：${$1}]`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Image: \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`图片：${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Image blocked: \\$\\{",
+      "chinese": "`已屏蔽图片：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": ":\"Image blocked\"",
+      "chinese": ":\"已屏蔽图片\""
+    },
+    {
+      "original": "`Installing \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`正在安装 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "itemLabel,children:\"Instructions\"",
+      "chinese": "itemLabel,children:\"指示\""
+    },
+    {
+      "original": "\"It was held because this session bypasses permission prompts, and the sender did not state its permission mode.\"",
+      "chinese": "\"被拦下的原因：这个会话阶段跳过权限询问，而发送方没有说明它的权限模式。\""
+    },
+    {
+      "original": "\"It was held because this session or the sender bypasses permission prompts and the other does not.\"",
+      "chinese": "\"被拦下的原因：这个会话阶段与发送方之中，一方跳过权限询问、另一方没有。\""
+    },
+    {
+      "original": "`Its rules and folders come last, \\$\\{([A-Za-z0-9_$]+)\\.length\\} in all\\. `",
+      "chinese": "`它的规则与文件夹排在最后，共 ${$1.length} 项。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Jump to bottom: new messages\"",
+      "chinese": "\"跳到底部：有新消息\""
+    },
+    {
+      "original": "\"Jump to bottom\"",
+      "chinese": "\"跳到底部\""
+    },
+    {
+      "original": "children:[\"Learn your next skill\",",
+      "chinese": "children:[\"学习下一个技巧\","
+    },
+    {
+      "original": "\"Lines can join if this edit starts mid-line.\"",
+      "chinese": "\"如果这次编辑从行中间开始，可能会把两行接在一起。\""
+    },
+    {
+      "original": "\"This edit can join two lines.\"",
+      "chinese": "\"这次编辑可能会把两行接在一起。\""
+    },
+    {
+      "original": "role:\"menu\",\"aria-label\":\"Link\"",
+      "chinese": "role:\"menu\",\"aria-label\":\"链接\""
+    },
+    {
+      "original": "children:[\"Links outside, to \",",
+      "chinese": "children:[\"链接到外部：\","
+    },
+    {
+      "original": "\"Loading skills…\"",
+      "chinese": "\"正在加载技能⋯\""
+    },
+    {
+      "original": "children:[\"Long lines are cut here. \",",
+      "chinese": "children:[\"过长的行会在这里截断。\","
+    },
+    {
+      "original": "?\"Wakeups stopped\":\"Loop stopped\"",
+      "chinese": "?\"唤醒已停止\":\"循环已停止\""
+    },
+    {
+      "original": "a?\"plugin MCP\":\"MCP\"",
+      "chinese": "a?\"插件 MCP\":\"MCP\""
+    },
+    {
+      "original": "label:\"Mention file\",title:",
+      "chinese": "label:\"提及文件\",title:"
+    },
+    {
+      "original": "label:\"Mention file from this project\"",
+      "chinese": "label:\"提及这个项目中的文件\""
+    },
+    {
+      "original": "description:\"Upload a file to include in your message\"",
+      "chinese": "description:\"上传要附在消息中的文件\""
+    },
+    {
+      "original": "(className:[A-Za-z0-9_$]+\\.message,onScroll:[A-Za-z0-9_$]+,\"aria-label\":)\"Message\"",
+      "chinese": "$1\"消息\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\?\"Your message\":([A-Za-z0-9_$]+)\\?\\?\"Message\"",
+      "chinese": "?\"你的消息\":$1??\"消息\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"aria-label\":\"Message text\"",
+      "chinese": "\"aria-label\":\"消息内容\""
+    },
+    {
+      "original": "role:\"listbox\",\"aria-label\":\"Messages\"",
+      "chinese": "role:\"listbox\",\"aria-label\":\"消息\""
+    },
+    {
+      "original": "\"aria-level\":4,children:\"Mode\"",
+      "chinese": "\"aria-level\":4,children:\"模式\""
+    },
+    {
+      "original": "menuHeaderTitle,children:\"Mode\"",
+      "chinese": "menuHeaderTitle,children:\"模式\""
+    },
+    {
+      "original": "label:\"Mode\",description:",
+      "chinese": "label:\"模式\",description:"
+    },
+    {
+      "original": "label:\"Move to group\"",
+      "chinese": "label:\"移至群组\""
+    },
+    {
+      "original": "children:t?\"Needs auth\":\"Needed auth\"",
+      "chinese": "children:t?\"需要验证\":\"曾需要验证\""
+    },
+    {
+      "original": "(case\"needs-auth\":return [A-Za-z0-9_$]+\\(\\)\\?)\"Needs auth\"",
+      "chinese": "$1\"需要验证\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(function [A-Za-z0-9_$]+\\(([A-Za-z0-9_$]+)\\)\\{return \\2===\"waiting\"\\?)\"Needs input\"",
+      "chinese": "$1\"需要输入\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "d(\"b\",{children:\"Needs input\"})",
+      "chinese": "d(\"b\",{children:\"需要输入\"})"
+    },
+    {
+      "original": "?\"need input\":",
+      "chinese": "?\"需要输入\":"
+    },
+    {
+      "original": "\"No MCP servers configured\"",
+      "chinese": "\"尚未设置任何 MCP 服务器\""
+    },
+    {
+      "original": "\"No built-in plugins in this session\"",
+      "chinese": "\"这个会话阶段没有内置插件\""
+    },
+    {
+      "original": "\"No changes to show for this session.\"",
+      "chinese": "\"这个会话阶段没有可显示的更改。\""
+    },
+    {
+      "original": "\"No cloud sessions yet\"",
+      "chinese": "\"还没有云端会话阶段\""
+    },
+    {
+      "original": "\"No longer shown in the session\"",
+      "chinese": "\"已不再显示于会话阶段中\""
+    },
+    {
+      "original": "\"No matching plugins\"",
+      "chinese": "\"没有匹配的插件\""
+    },
+    {
+      "original": "\"No matching servers\"",
+      "chinese": "\"没有匹配的服务器\""
+    },
+    {
+      "original": "\"No memories saved for this project yet\"",
+      "chinese": "\"这个项目还没有保存任何记忆\""
+    },
+    {
+      "original": "\"No messages to rewind to yet\"",
+      "chinese": "\"还没有可回溯的消息\""
+    },
+    {
+      "original": "words:\"No output\"",
+      "chinese": "words:\"没有输出\""
+    },
+    {
+      "original": "children:\"No output\"",
+      "chinese": "children:\"没有输出\""
+    },
+    {
+      "original": "?\"No output yet\":\"No output\"",
+      "chinese": "?\"还没有输出\":\"没有输出\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\?`2 Yes, and allow more\\. \\$\\{([A-Za-z0-9_$]+)\\}`:\"\"\\}All that follows is the request: \\$\\{",
+      "chinese": "`${$1?`2 是的，并允许更多。${$2}`:\"\"}以下是请求内容：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Answer \\$\\{([A-Za-z0-9_$]+)\\.replaceAll",
+      "chinese": "`回答 ${$1.replaceAll",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "ok\\(\"Claude Code\",\"This long wait was refused\\. Claude can wait in the background instead\\.\"\\)",
+      "chinese": "ok(\"Claude Code\",\"这次长时间等待被拒绝了。Claude 可以改在后台等待。\")",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "ok\\(\"Safety check\",`\\$\\{([^{}]*)\\} Manual mode asks you first\\.`\\)",
+      "chinese": "ok(\"安全检查\",`${$1}手动模式会先询问你。`)",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "outcome,\"data-ended\":\"\",children:\"Not applied\"",
+      "chinese": "outcome,\"data-ended\":\"\",children:\"未应用\""
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\.test\\([A-Za-z0-9_$]+\\)\\?)\"Partly delivered\":\"Not delivered\"",
+      "chinese": "$1\"部分已转交\":\"未转交\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "outcome,\"data-ended\":\"\",children:\"Not fetched\"",
+      "chinese": "outcome,\"data-ended\":\"\",children:\"未获取\""
+    },
+    {
+      "original": "[{label:\"Note\",text:",
+      "chinese": "[{label:\"备注\",text:"
+    },
+    {
+      "original": "(label:[A-Za-z0-9_$]+\\.note\\?)\"Report\":void 0",
+      "chinese": "$1\"报告\":void 0",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "{label:\"Report\",text:",
+      "chinese": "{label:\"报告\",text:"
+    },
+    {
+      "original": "\"data-notes\":\"caption\",children:\"Report\"",
+      "chinese": "\"data-notes\":\"caption\",children:\"报告\""
+    },
+    {
+      "original": "\"Nothing was saved. Use /autocompact to set a size.\"",
+      "chinese": "\"没有保存任何东西。请用 /autocompact 设置大小。\""
+    },
+    {
+      "original": "\"Older messages and steps are not shown\"",
+      "chinese": "\"较早的消息与步骤未显示\""
+    },
+    {
+      "original": "\"Older messages are not shown\"",
+      "chinese": "\"较早的消息未显示\""
+    },
+    {
+      "original": "\"Older steps are not shown\"",
+      "chinese": "\"较早的步骤未显示\""
+    },
+    {
+      "original": "`Open \\$\\{([A-Za-z0-9_$]+)\\.worktree\\.value\\.name\\} in a new window`",
+      "chinese": "`在新窗口中打开 ${$1.worktree.value.name}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:[\"Open artifact\",",
+      "chinese": "children:[\"打开 Artifact\","
+    },
+    {
+      "original": "\"Open diagram in editor\"",
+      "chinese": "\"在编辑器中打开图表\""
+    },
+    {
+      "original": "\"Open diff\"",
+      "chinese": "\"打开差异\""
+    },
+    {
+      "original": "\"Press Enter to open the diff.\"",
+      "chinese": "\"按 Enter 打开差异。\""
+    },
+    {
+      "original": "\"Open in editor\"",
+      "chinese": "\"在编辑器中打开\""
+    },
+    {
+      "original": "\"Proposed change\"",
+      "chinese": "\"建议的更改\""
+    },
+    {
+      "original": "?\"Open first file\":\"Open file\"",
+      "chinese": "?\"打开第一个文件\":\"打开文件\""
+    },
+    {
+      "original": "label:\"Open folder\"",
+      "chinese": "label:\"打开文件夹\""
+    },
+    {
+      "original": "children:\"Open on claude.ai\"",
+      "chinese": "children:\"在 claude.ai 上打开\""
+    },
+    {
+      "original": "(opensAt:[^,]{1,40},label:)\"Output\"",
+      "chinese": "$1\"输出\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\[\"Outside the \",([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"<>\",!0\\)),\" folder\\.\"\\]",
+      "chinese": "[\"在 \",$1,\" 文件夹之外。\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"aria-level\":4,children:\"Overrides\"",
+      "chinese": "\"aria-level\":4,children:\"覆盖\""
+    },
+    {
+      "original": "\"aria-label\":\"Permission rule\"",
+      "chinese": "\"aria-label\":\"权限规则\""
+    },
+    {
+      "original": "\"Plan limits aren’t available for this sign-in method.\"",
+      "chinese": "\"这种登录方式无法查看套餐限制。\""
+    },
+    {
+      "original": "\"aria-label\":\"Plugin panes\"",
+      "chinese": "\"aria-label\":\"插件窗格\""
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\(\\)\\?)\"Prefer the terminal\\? \":",
+      "chinese": "$1\"更喜欢使用终端吗？\":",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Press Enter to open the full text in an editor tab\"",
+      "chinese": "\"按 Enter 在编辑器标签页中打开完整内容\""
+    },
+    {
+      "original": "role:\"group\",\"aria-label\":\"Prompt\"",
+      "chinese": "role:\"group\",\"aria-label\":\"提示\""
+    },
+    {
+      "original": "TextBox,{label:\"Query\"",
+      "chinese": "TextBox,{label:\"查询\""
+    },
+    {
+      "original": "(onClick:[A-Za-z0-9_$]+\\(\"quote\"\\),children:)\"Quote\"",
+      "chinese": "$1\"引用\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "role:\"group\",\"aria-label\":\"Reason\"",
+      "chinese": "role:\"group\",\"aria-label\":\"原因\""
+    },
+    {
+      "original": "{label:\"Reason\",text:",
+      "chinese": "{label:\"原因\",text:"
+    },
+    {
+      "original": "?\"OUT\":\"Reason\"",
+      "chinese": "?\"OUT\":\"原因\""
+    },
+    {
+      "original": "label:\"Refresh and try again\"",
+      "chinese": "label:\"刷新后再试一次\""
+    },
+    {
+      "original": "\"Reload the window to continue.\"",
+      "chinese": "\"请重新加载窗口以继续。\""
+    },
+    {
+      "original": "try:{text:\"Claude Code has a new look.\",action:\"Try it\",close:\"Don’t show again\"}",
+      "chinese": "try:{text:\"Claude Code 有了新外观。\",action:\"试试看\",close:\"不再显示\"}"
+    },
+    {
+      "original": "reload:{text:\"“New Look” is on in Settings. A reload shows it, but interrupts Claude, stops background tasks, and clears unsent messages in this window.\",action:\"Reload window\",close:\"Reload later\"}",
+      "chinese": "reload:{text:\"已在设置中开启「New Look」。重新加载才会显示，但会中断 Claude、停止后台任务，并清除这个窗口中未发送的消息。\",action:\"重新加载窗口\",close:\"稍后再重新加载\"}"
+    },
+    {
+      "original": "back:{text:\"This is the new look.\",action:\"Switch back in Settings\",close:\"Don’t show again\"}",
+      "chinese": "back:{text:\"这是新外观。\",action:\"到设置中切换回来\",close:\"不再显示\"}"
+    },
+    {
+      "original": "children:\"Reload window\"",
+      "chinese": "children:\"重新加载窗口\""
+    },
+    {
+      "original": "`Remove \\$\\{([A-Za-z0-9_$]+)\\.behavior\\} rule\\?`",
+      "chinese": "`要移除${$1.behavior}规则吗？`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Remove \\$\\{([A-Za-z0-9_$]+)\\} rule \\$\\{",
+      "chinese": "`移除${$1}规则 ${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Remove attachment \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`移除附件 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Remove comment \\$\\{([A-Za-z0-9_$]+)\\+1\\}`",
+      "chinese": "`移除留言 ${$1+1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Couldn't add to a group: over the \\$\\{([A-Za-z0-9_$]+)\\.toLocaleString\\(\"en-US\"\\)\\}-session limit\\. All of this project's session groups share that limit, which also counts sessions the list doesn't show\\. Remove sessions from a group, or delete a group, to make room\\.`",
+      "chinese": "`无法加入群组：已超过 ${$1.toLocaleString(\"en-US\")} 个会话阶段的上限。这个项目的所有会话阶段群组共用这个上限，列表没显示的会话阶段也会计入。请从群组中移除一些会话阶段，或删除一个群组来腾出空间。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:\"Reopen authentication page\"",
+      "chinese": "children:\"重新打开验证页面\""
+    },
+    {
+      "original": "\"Replaces every match in the file.\"",
+      "chinese": "\"会替换文件中所有匹配的地方。\""
+    },
+    {
+      "original": "children:[\"Report from \",",
+      "chinese": "children:[\"报告来自 \","
+    },
+    {
+      "original": "\"Restart Claude\"",
+      "chinese": "\"重新启动 Claude\""
+    },
+    {
+      "original": "\"aria-level\":4,children:\"Restrictions\"",
+      "chinese": "\"aria-level\":4,children:\"限制\""
+    },
+    {
+      "original": "children:[\"Review PR #\",",
+      "chinese": "children:[\"审阅 PR #\","
+    },
+    {
+      "original": "\"Rules you add or remove here are written to the settings file you choose.\"",
+      "chinese": "\"你在这里添加或移除的规则，会写入你选择的设置文件。\""
+    },
+    {
+      "original": "\"data-later\":\"\",children:\"Running\"",
+      "chinese": "\"data-later\":\"\",children:\"运行中\""
+    },
+    {
+      "original": "\"Saved memories are kept while auto-memory is off.\"",
+      "chinese": "\"关闭自动记忆时，已保存的记忆仍会保留。\""
+    },
+    {
+      "original": "\"Search built-in plugins…\"",
+      "chinese": "\"搜索内置插件⋯\""
+    },
+    {
+      "original": "\"Select text in a reply first.\"",
+      "chinese": "\"请先在回复中选取文字。\""
+    },
+    {
+      "original": "\"aria-label\":\"Selected text\"",
+      "chinese": "\"aria-label\":\"选取的文字\""
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\(\\)\\?)\"Send \":\"Sent \"",
+      "chinese": "$1\"发送 \":\"已发送 \"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Session label: \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`会话阶段标签：${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"aria-label\":\"Session name\"",
+      "chinese": "\"aria-label\":\"会话阶段名称\""
+    },
+    {
+      "original": "\"aria-level\":4,children:\"Setting\"",
+      "chinese": "\"aria-level\":4,children:\"设置\""
+    },
+    {
+      "original": "\\[([A-Za-z0-9_$]+)\\?\"Show\":\"Hide\",\" Claude’s version\"\\]",
+      "chinese": "[$1?\"显示\":\"隐藏\",\" Claude 的版本\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\[([A-Za-z0-9_$]+)\\?\"Hide\":\"Show\",\" unused \\(\",([A-Za-z0-9_$]+),\"\\)\"\\]",
+      "chinese": "[$1?\"隐藏\":\"显示\",\" 未使用的项目（\",$2,\"）\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "?\"Show diagram\":\"Show source\"",
+      "chinese": "?\"显示图表\":\"显示源代码\""
+    },
+    {
+      "original": "children:\"Show in session\"",
+      "chinese": "children:\"显示于会话阶段中\""
+    },
+    {
+      "original": "openOutputPanel(),children:\"Show logs\"",
+      "chinese": "openOutputPanel(),children:\"显示日志\""
+    },
+    {
+      "original": "description:\"Open the mode menu and choose Accept edits. Shift+Tab in the message box switches modes too. Then send a prompt and watch Claude edit without stopping.\"",
+      "chinese": "description:\"打开模式菜单并选择「接受编辑」，在消息框按 Shift+Tab 也能切换模式。接着发送提示，看 Claude 不间断地编辑。\""
+    },
+    {
+      "original": "inAuto:{successTitle:\"compared the modes\",description:\"In Auto mode, Claude runs lower-risk actions without asking. Open the mode menu in the message box to compare modes.\"}",
+      "chinese": "inAuto:{successTitle:\"比较过各种模式\",description:\"在自动模式下，Claude 会不经询问直接运行风险较低的动作。打开消息框中的模式菜单即可比较各种模式。\"}"
+    },
+    {
+      "original": "description:\"Open the mode menu and choose Plan. Shift+Tab in the message box switches modes too. Claude then writes a detailed plan before it edits any code.\"",
+      "chinese": "description:\"打开模式菜单并选择「规划」，在消息框按 Shift+Tab 也能切换模式。Claude 会先写出详细计划，才开始编辑代码。\""
+    },
+    {
+      "original": "\"Show output\"",
+      "chinese": "\"显示输出\""
+    },
+    {
+      "original": "=\"Sign in\",",
+      "chinese": "=\"登录\","
+    },
+    {
+      "original": "\"aria-label\":\"Sign in to Claude Code\"",
+      "chinese": "\"aria-label\":\"登录 Claude Code\""
+    },
+    {
+      "original": "\"Sign in to Claude with another account\"",
+      "chinese": "\"用其他账户登录 Claude\""
+    },
+    {
+      "original": "(pf,{label:\"Sign-in\"",
+      "chinese": "(pf,{label:\"登录方式\""
+    },
+    {
+      "original": "pluginMeta,children:[\"Source: \",",
+      "chinese": "pluginMeta,children:[\"来源：\","
+    },
+    {
+      "original": "\"Start a new session\"",
+      "chinese": "\"开始新的会话阶段\""
+    },
+    {
+      "original": "ultracode:\"Run workflows\",instructions:\"CLAUDE.md files\",\"toggle-focus-view\":\"Hide tool calls\",\"design-login\":\"Design system access\",\"new-look-setting\":\"In editor settings\",status:\"Version, model, servers\"",
+      "chinese": "ultracode:\"运行工作流\",instructions:\"CLAUDE.md 文件\",\"toggle-focus-view\":\"隐藏工具调用\",\"design-login\":\"设计系统访问权限\",\"new-look-setting\":\"在编辑器设置中\",status:\"版本、模型、服务器\""
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,)\"Extension settings\"\\]",
+      "chinese": "$1\"扩展设置\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Started by \\$\\{([^{}]*)\\}`",
+      "chinese": "`由 ${$1} 启动`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"aria-level\":4,children:\"Status\"",
+      "chinese": "\"aria-level\":4,children:\"状态\""
+    },
+    {
+      "original": "{title:\"Stop\"}",
+      "chinese": "{title:\"停止\"}"
+    },
+    {
+      "original": "{title:\"Stop (Esc)\",",
+      "chinese": "{title:\"停止（Esc）\","
+    },
+    {
+      "original": "`Stopped at your \\$\\{([^{}]*)\\}`",
+      "chinese": "`已在达到你的${$1}时停止`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "checkoutButton,onClick:o,children:\"Switch\"",
+      "chinese": "checkoutButton,onClick:o,children:\"切换\""
+    },
+    {
+      "original": "role:\"group\",\"aria-label\":\"Table\"",
+      "chinese": "role:\"group\",\"aria-label\":\"表格\""
+    },
+    {
+      "original": "children:\"Teleported from the cloud\"",
+      "chinese": "children:\"已从云端传送过来\""
+    },
+    {
+      "original": "`The change may not be saved: \\$\\{",
+      "chinese": "`更改可能没有保存：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`The hook doesn’t run on \\$\\{([^{}]*)\\} while this field is filled\\.`",
+      "chinese": "`填写此字段时，钩子不会在 ${$1} 时运行。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"The new text has CRLF line endings.\"",
+      "chinese": "\"新文本使用 CRLF 换行符。\""
+    },
+    {
+      "original": "\"The path has unusual characters.\"",
+      "chinese": "\"路径含有不寻常的字符。\""
+    },
+    {
+      "original": "\"The plugin’s content will appear here.\"",
+      "chinese": "\"插件的内容会显示在这里。\""
+    },
+    {
+      "original": "`The whole session as plain text, \\$\\{([^{}]*)\\} characters\\.`",
+      "chinese": "`整个会话阶段的纯文本，共 ${$1} 个字符。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"This agent’s transcript isn’t available.\"",
+      "chinese": "\"无法获取这个代理的对话记录。\""
+    },
+    {
+      "original": "\"This command has hidden characters, so it can’t be edited here. To change it, tell Claude what to do instead.\"",
+      "chinese": "\"这个命令含有隐藏字符，无法在这里编辑。若要修改，请直接告诉 Claude 要怎么做。\""
+    },
+    {
+      "original": "\"This diagram couldn’t be drawn. Showing its source.\"",
+      "chinese": "\"无法绘制这张图表，改为显示源代码。\""
+    },
+    {
+      "original": "\"This edit is too large to compare fully. Some marked lines may be unchanged.\"",
+      "chinese": "\"这次编辑太大，无法完整比较，部分标示的行可能其实没有更改。\""
+    },
+    {
+      "original": "\"This list leaves out allow rules that are off in auto mode.\"",
+      "chinese": "\"这份列表不包含在自动模式下停用的允许规则。\""
+    },
+    {
+      "original": "\"This response can’t be shown because its session history can’t be found or read.\"",
+      "chinese": "\"无法显示这条回应，因为找不到或无法读取它的会话阶段记录。\""
+    },
+    {
+      "original": "\"This response can’t be shown because your plugins check each response in the session, and this one is no longer there.\"",
+      "chinese": "\"无法显示这条回应，因为你的插件会检查会话阶段中的每条回应，而这条已经不在了。\""
+    },
+    {
+      "original": "`This session is still open somewhere else\\. Using it in two places at once can mix up its messages\\. If the extension restarted recently, a Claude process from before the restart may still be finishing\\. It usually ends on its own within about \\$\\{([A-Za-z0-9_$]+)\\} minutes\\. This notice stays until you choose \\$\\{([A-Za-z0-9_$]+)\\}\\.`",
+      "chinese": "`这个会话阶段还在其他地方开着。同时在两个地方使用，可能会让消息混在一起。如果扩展最近重新启动过，重新启动前的 Claude 进程可能还在收尾，通常会在约 ${$1} 分钟内自行结束。这则通知会一直显示，直到你选择「${$2}」。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"data-rows\":\"1\",children:[\"To \",",
+      "chinese": "\"data-rows\":\"1\",children:[\"收件人：\","
+    },
+    {
+      "original": "children:\"Turn it on in Settings.\"",
+      "chinese": "children:\"请到设置中开启。\""
+    },
+    {
+      "original": "catch(()=>o(!0)),children:\"Turn off\"",
+      "chinese": "catch(()=>o(!0)),children:\"关闭\""
+    },
+    {
+      "original": "\"aria-label\":\"Uncommitted changes\"",
+      "chinese": "\"aria-label\":\"未提交的更改\""
+    },
+    {
+      "original": "`It has \\$\\{([A-Za-z0-9_$]+)\\.dataDirSize\\.human\\} of saved data\\.`:\"It may have saved data\\.\"",
+      "chinese": "`它已保存 ${$1.dataDirSize.human} 的数据。`:\"它可能已保存了数据。\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "label:\"Uninstall and keep data\"",
+      "chinese": "label:\"卸载但保留数据\""
+    },
+    {
+      "original": "label:\"Uninstall and delete data\"",
+      "chinese": "label:\"卸载并删除数据\""
+    },
+    {
+      "original": ".isRough&&\"Up to \",",
+      "chinese": ".isRough&&\"最多 \","
+    },
+    {
+      "original": "\"Usage credits\"",
+      "chinese": "\"用量点数\""
+    },
+    {
+      "original": "\"You’ve hit your monthly spend limit\"",
+      "chinese": "\"你已达到每月消费上限\""
+    },
+    {
+      "original": "\"You’re out of usage credits\"",
+      "chinese": "\"你的用量点数已用完\""
+    },
+    {
+      "original": "children:[\"Use plan mode to talk through big changes before a commit. Press\",",
+      "chinese": "children:[\"使用规划模式，在提交前先讨论大幅改动。按下\","
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\(\\)\\?)\"VS Code problems\":",
+      "chinese": "$1\"VS Code 问题\":",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"aria-label\":\"Where this is saved\"",
+      "chinese": "\"aria-label\":\"保存位置\""
+    },
+    {
+      "original": "dir:\"ltr\",children:\"You:\"",
+      "chinese": "dir:\"ltr\",children:\"你：\""
+    },
+    {
+      "original": "\"Your /loop ended. To start it again, send the same /loop.\"",
+      "chinese": "\"你的 /loop 已结束。若要重新开始，请再发送同样的 /loop。\""
+    },
+    {
+      "original": "\"this version of \"",
+      "chinese": "\"这个版本的 \""
+    },
+    {
+      "original": "?\"to go back\":\"to close\"",
+      "chinese": "?\"返回\":\"关闭\""
+    },
+    {
+      "original": "\" \",\"to switch modes.\"]",
+      "chinese": "\" \",\"切换模式。\"]"
+    },
+    {
+      "original": "(className:[A-Za-z0-9_$]+\\.mark,children:)\" agent\"\\}",
+      "chinese": "$1\" 代理\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(function [A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,[A-Za-z0-9_$]+,[A-Za-z0-9_$]+=Date\\.now\\(\\),[A-Za-z0-9_$]+=)\"en-US\"\\)",
+      "chinese": "$1\"zh-CN\")",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "[aria-label=\"Details of the request\"]",
+      "chinese": "[aria-label=\"请求的详细内容\"]"
+    },
+    {
+      "original": "\"Open transcript\"",
+      "chinese": "\"打开对话记录\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\.name\\}\\. Use Show source to read its text\\.`",
+      "chinese": "`${$1.name}。可用「显示源代码」查看它的文字。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "timed_out:\"The check timed out.\",rate_limited:\"The check was rate limited.\",overloaded:\"The check was overloaded.\",server_error:\"The check had a server error.\",connection_failed:\"The check lost its connection.\",response_ended:\"Claude’s reply ended before the check.\",other:\"The check had no usable answer.\"",
+      "chinese": "timed_out:\"安全检查超时。\",rate_limited:\"安全检查受到速率限制。\",overloaded:\"安全检查的服务过载。\",server_error:\"安全检查发生服务器错误。\",connection_failed:\"安全检查失去连接。\",response_ended:\"Claude 的回复在检查前就结束了。\",other:\"安全检查没有得到可用的结果。\""
+    },
+    {
+      "original": "top_folder:\"This could delete or empty your home folder, a drive, or something at the top level of one.\",working_folder:\"This could delete or empty a folder you work in, or one above it.\",variable_target:\"The target depends on a value that could make it the root or another protected folder.\",command_output:\"The target comes from another command and can’t be checked first.\",unknown_target:\"It’s unclear what this would delete.\",unread_command:\"This command couldn’t be fully checked for deletes.\"",
+      "chinese": "top_folder:\"这可能会删除或清空你的主目录、整个磁盘，或磁盘最上层的东西。\",working_folder:\"这可能会删除或清空你正在使用的文件夹，或它的上层文件夹。\",variable_target:\"目标取决于某个值，可能会变成根目录或其他受保护的文件夹。\",command_output:\"目标来自另一个命令的输出，无法事先检查。\",unknown_target:\"无法确定这会删除什么。\",unread_command:\"无法完整检查这个命令会不会删除东西。\""
+    },
+    {
+      "original": "[[RN,\"Matches this path.\"],[CN,\"A Read rule matches this path.\"],[TN,\"A Read rule matches this path.\"]]",
+      "chinese": "[[RN,\"符合这个路径。\"],[CN,\"有一条读取规则符合这个路径。\"],[TN,\"有一条读取规则符合这个路径。\"]]"
+    },
+    {
+      "original": "?\"Matches this command.\":void 0",
+      "chinese": "?\"符合这个命令。\":void 0"
+    },
+    {
+      "original": "words:ok(\"Deny rule\",",
+      "chinese": "words:ok(\"拒绝规则\","
+    },
+    {
+      "original": "[[\"sensitive\",\"This is a sensitive file.\"],[\"claude_config\",\"This file configures Claude Code.\"]]",
+      "chinese": "[[\"sensitive\",\"这是敏感文件。\"],[\"claude_config\",\"这个文件是 Claude Code 的设置。\"]]"
+    },
+    {
+      "original": "return[\"The file changed since it was read.\",",
+      "chinese": "return[\"文件在读取之后被改过了。\","
+    },
+    {
+      "original": "return[\"The file wasn’t read first.\",",
+      "chinese": "return[\"没有先读取这个文件。\","
+    },
+    {
+      "original": "return[\"The text to replace isn’t in the file.\",",
+      "chinese": "return[\"文件中找不到要替换的文字。\","
+    },
+    {
+      "original": "`The text to replace is in the file \\$\\{([A-Za-z0-9_$]+)\\.matches\\.toLocaleString\\(\"en-US\"\\)\\} times\\.`",
+      "chinese": "`要替换的文字在文件中出现了 ${$1.matches.toLocaleString(\"en-US\")} 次。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "return[\"The old and new text are the same.\",",
+      "chinese": "return[\"新旧文字相同。\","
+    },
+    {
+      "original": "\"The call had invalid parameters.\"",
+      "chinese": "\"调用的参数无效。\""
+    },
+    {
+      "original": "`The file is too large to read at once \\(\\$\\{([^{}]*)\\}\\)\\.`",
+      "chinese": "`文件太大，无法一次读完（${$1}）。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"This part of the file is too large to read at once.\"",
+      "chinese": "\"文件的这个部分太大，无法一次读完。\""
+    },
+    {
+      "original": "\"This is a folder, not a file.\"",
+      "chinese": "\"这是文件夹，不是文件。\""
+    },
+    {
+      "original": "?\"Empties the file.\":\"Overwrites the file.\"",
+      "chinese": "?\"清空文件。\":\"覆盖文件。\""
+    },
+    {
+      "original": "?\"Creates the file or empties it.\":\"Creates the file or overwrites it.\"",
+      "chinese": "?\"创建文件或将它清空。\":\"创建文件或覆盖它。\""
+    },
+    {
+      "original": "\"The address has unusual characters.\"",
+      "chinese": "\"网址含有不寻常的字符。\""
+    },
+    {
+      "original": "\"The change has unusual characters.\"",
+      "chinese": "\"更改内容含有不寻常的字符。\""
+    },
+    {
+      "original": "\"The command has unusual characters.\"",
+      "chinese": "\"命令含有不寻常的字符。\""
+    },
+    {
+      "original": "\"The details have unusual characters.\"",
+      "chinese": "\"详细信息含有不寻常的字符。\""
+    },
+    {
+      "original": "`U\\+\\$\\{([^{}]*)\\} isn’t the character it looks like\\.`",
+      "chinese": "`U+${$1} 不是它看起来的那个字符。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Moved to the message box. Answer first, then edit it.\"",
+      "chinese": "\"已移到消息框。请先回答，再编辑它。\""
+    },
+    {
+      "original": "{edit:\"Message moved to the message box.\",remove:\"Message removed.\",send:\"Sending now.\"}",
+      "chinese": "{edit:\"消息已移到消息框。\",remove:\"消息已移除。\",send:\"正在发送。\"}"
+    },
+    {
+      "original": "{edit:\"Couldn’t move the message to the message box. Try again.\",remove:\"Couldn’t remove the message. Try again.\",send:\"Couldn’t send the message now. Try again.\"}",
+      "chinese": "{edit:\"无法把消息移到消息框，请再试一次。\",remove:\"无法移除消息，请再试一次。\",send:\"现在无法发送消息，请再试一次。\"}"
+    },
+    {
+      "original": "\"Ran at once, while Claude was working. Any output shows after the messages sent before this command.\"",
+      "chinese": "\"已在 Claude 工作时立即运行。输出会显示在这个命令之前发送的消息后面。\""
+    },
+    {
+      "original": "\"Key ignored. Pause, then press it again.\"",
+      "chinese": "\"已忽略按键。请稍停一下再按一次。\""
+    },
+    {
+      "original": "\"Key ignored. Click, or press Shift+Tab, then Tab.\"",
+      "chinese": "\"已忽略按键。请点一下，或先按 Shift+Tab 再按 Tab。\""
+    },
+    {
+      "original": "`Key ignored\\. Click, or press \\$\\{([^{}]*)\\}\\.`",
+      "chinese": "`已忽略按键。请点一下，或按 ${$1}。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "?\"Tap ignored. Tap elsewhere first.\":\"Click ignored. Move away, then click.\"",
+      "chinese": "?\"已忽略点按。请先点其他地方。\":\"已忽略点击。请先移开再点。\""
+    },
+    {
+      "original": "og:\"Close the dialog first.\",request:\"Answer the request first.\",\"no box\":\"See the notice in the chat first.\"",
+      "chinese": "og:\"请先关闭对话框。\",request:\"请先回应请求。\",\"no box\":\"请先看对话中的通知。\""
+    },
+    {
+      "original": "\"Reported as unwanted. Still waiting for your answer.\"",
+      "chinese": "\"已报告为不需要的提示。仍在等你回答。\""
+    },
+    {
+      "original": "?\"Reported, thanks\":",
+      "chinese": "?\"已报告，谢谢\":"
+    },
+    {
+      "original": "?\"Click to see usage or compact.\":\"Press Enter to see usage or compact.\"",
+      "chinese": "?\"点击即可查看用量或压缩。\":\"按 Enter 查看用量或压缩。\""
+    },
+    {
+      "original": "\"A /clear is still queued. Stop Claude, wait until it is idle, then try again from this session in Session history.\"",
+      "chinese": "\"还有一个 /clear 在排队。请停止 Claude，等它空闲后，再从「会话记录」中的这个会话阶段重试。\""
+    },
+    {
+      "original": "return\"Claude Code couldn’t start.\"",
+      "chinese": "return\"Claude Code 无法启动。\""
+    },
+    {
+      "original": "\"Claude Code stopped unexpectedly. Send a message to continue this session.\"",
+      "chinese": "\"Claude Code 意外停止。发送消息即可继续这个会话阶段。\""
+    },
+    {
+      "original": "\"Claude is still working. Fork the session once it has finished.\"",
+      "chinese": "\"Claude 还在工作中，请等它完成后再分支会话阶段。\""
+    },
+    {
+      "original": "\"There is nothing to fork yet.\"",
+      "chinese": "\"目前还没有可以分支的内容。\""
+    },
+    {
+      "original": "\"Claude wants to exit plan mode. No plan found.\"",
+      "chinese": "\"Claude 想退出规划模式，但找不到计划。\""
+    },
+    {
+      "original": "\"Couldn’t load this session’s earlier messages. New messages start a new session.\"",
+      "chinese": "\"无法加载这个会话阶段较早的消息。新的消息会开始一个新的会话阶段。\""
+    },
+    {
+      "original": "\"Couldn’t move this to the background. It may have just finished or already be running in the background.\"",
+      "chinese": "\"无法移到后台。它可能刚好完成，或已经在后台运行。\""
+    },
+    {
+      "original": "\"Couldn’t move this to the background. Try again.\"",
+      "chinese": "\"无法移到后台，请再试一次。\""
+    },
+    {
+      "original": "`Couldn’t open auto mode’s setup: \\$\\{([^{}]*)\\}\\. You can run /auto-mode-setup in Claude Code in a terminal instead\\.`",
+      "chinese": "`无法打开自动模式设置：${$1}。你也可以改在终端的 Claude Code 中运行 /auto-mode-setup。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Changes didn’t open while you were typing. Try again when you’re done.\"",
+      "chinese": "\"你在输入时没有打开更改。输入完再试一次。\""
+    },
+    {
+      "original": "\"Export opened in the editor. Choose where to save it.\"",
+      "chinese": "\"已在编辑器中打开导出内容，请选择保存位置。\""
+    },
+    {
+      "original": "text:\"Opened in the editor. Choose where to save it.\"",
+      "chinese": "text:\"已在编辑器中打开，请选择保存位置。\""
+    },
+    {
+      "original": "\"Saving a file is not available here. Export session copies it instead.\"",
+      "chinese": "\"这里无法保存文件，「导出会话阶段」会改为复制内容。\""
+    },
+    {
+      "original": "inAuto:{footer:\"In Auto mode, Claude makes most edits without asking.\"}",
+      "chinese": "inAuto:{footer:\"在自动模式下，Claude 大多数的编辑都不会先询问。\"}"
+    },
+    {
+      "original": "\"Sign-in is managed by your organization and must be completed in the terminal.\"",
+      "chinese": "\"登录由你的组织管理，必须在终端中完成。\""
+    },
+    {
+      "original": "\"Sign-in needed. Authenticate to connect.\"",
+      "chinese": "\"需要登录，请完成验证以连接。\""
+    },
+    {
+      "original": "\"Started on a computer with Remote Control. Its history may not open here.\"",
+      "chinese": "\"在使用远程控制的电脑上启动，它的记录可能无法在这里打开。\""
+    },
+    {
+      "original": "description:\"The session will be forked.\"",
+      "chinese": "description:\"会分支出新的会话阶段。\""
+    },
+    {
+      "original": "description:\"The session will be forked. The code will be unchanged.\"",
+      "chinese": "description:\"会分支出新的会话阶段，代码不会变动。\""
+    },
+    {
+      "original": "historyOff:\"This bookmark can't be saved because this session's history can't be found.\"",
+      "chinese": "historyOff:\"找不到这个会话阶段的记录，因此无法保存这个书签。\""
+    },
+    {
+      "original": "\"This message wasn’t sent, because the folder wasn’t trusted.\"",
+      "chinese": "\"这条消息没有发送，因为这个文件夹不受信任。\""
+    },
+    {
+      "original": "\"These messages weren’t sent, because the folder wasn’t trusted.\"",
+      "chinese": "\"这些消息没有发送，因为这个文件夹不受信任。\""
+    },
+    {
+      "original": "\"This message wasn’t sent, because no session started. Send it again once one has.\"",
+      "chinese": "\"这条消息没有发送，因为会话阶段还没开始。等会话阶段开始后再发一次。\""
+    },
+    {
+      "original": "sentence:\"Nothing was sent: this session can’t continue on your current sign-in. To continue it here, sign in again with the account or API key it began with, or start a new session. A copy sends this session’s earlier messages with your current sign-in.\"",
+      "chinese": "sentence:\"没有发送任何内容：这个会话阶段无法用你目前的登录继续。若要在这里继续，请改用它当初使用的账户或 API 密钥重新登录，或开始新的会话阶段。复制一份会用你目前的登录发送这个会话阶段较早的消息。\""
+    },
+    {
+      "original": "\"This session restarted before your answer was confirmed, so it may not have taken effect. If you chose Always deliver, it was not turned on.\"",
+      "chinese": "\"这个会话阶段在你的回答确认前就重新启动了，所以回答可能没有生效。如果你选了「一律转交」，它也没有开启。\""
+    },
+    {
+      "original": "\"Messages from other sessions that were still held were dropped, because this session stopped or restarted. If you still want one, ask its sender to send it again.\"",
+      "chinese": "\"仍被拦下、来自其他会话阶段的消息已被丢弃，因为这个会话阶段停止或重新启动了。如果你还需要其中某条，请让发送方重新发一次。\""
+    },
+    {
+      "original": "\"more-held\":\"Always deliver was not turned on, because another message was held while you were choosing. Choose it again to see how many messages it delivers.\"",
+      "chinese": "\"more-held\":\"「一律转交」没有开启，因为你在选择时又有另一条消息被拦下。再选一次即可查看它会转交几条消息。\""
+    },
+    {
+      "original": "\"Type /mcp to add and manage MCP servers.\"",
+      "chinese": "\"输入 /mcp 即可添加与管理 MCP 服务器。\""
+    },
+    {
+      "original": "`Press \\$\\{([A-Za-z0-9_$]+)\\}, then \\$\\{([A-Za-z0-9_$]+)\\}, or click`",
+      "chinese": "`按 ${$1} 再按 ${$2}，或直接点选`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"This folder isn’t trusted, so Claude Code doesn’t start a session here.\"",
+      "chinese": "\"这个文件夹不受信任，因此 Claude Code 不会在这里开始会话阶段。\""
+    },
+    {
+      "original": "\"This folder isn’t trusted, so its CLAUDE.md and settings aren’t loaded.\"",
+      "chinese": "\"这个文件夹不受信任，因此不会加载它的 CLAUDE.md 与设置。\""
+    },
+    {
+      "original": "(closeTooltip:[A-Za-z0-9_$]+\\?)\"Hide\":\"Hide until you reload the window\"",
+      "chinese": "$1\"隐藏\":\"隐藏到重新加载窗口为止\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
       "original": "\" for VS Code\"",
       "chinese": "\"（VS Code 版）\""
     },
@@ -10623,6 +12432,120 @@
     {
       "original": "\"Finish or close the open merge editor first. Choose Don't Save to keep the conflict markers that Claude needs.\"",
       "chinese": "\"请先完成或关闭打开中的合并编辑器。选择「不保存」可保留 Claude 需要的冲突标记。\""
+    },
+    {
+      "original": "\"Claude Code reads the folder’s .claude/settings.json and .mcp.json before each session, and any .mcp.json in the folders above it. They can run programs on your computer: hooks, environment variables, helper commands, and MCP servers. Trust the folder only if you created it or know who did.\"",
+      "chinese": "\"Claude Code 会在每个会话阶段开始前读取这个文件夹的 .claude/settings.json 与 .mcp.json，以及上层文件夹中的任何 .mcp.json。它们可以在你的电脑上运行程序：钩子、环境变量、辅助命令与 MCP 服务器。只有在这个文件夹是你自己创建的、或你清楚是谁创建的情况下，才信任它。\""
+    },
+    {
+      "original": "\"If you don’t trust it, Claude Code doesn’t start a session in this folder.\"",
+      "chinese": "\"如果你选择不信任，Claude Code 不会在这个文件夹中开始会话阶段。\""
+    },
+    {
+      "original": "\"Start a session without the trust check?\"",
+      "chinese": "\"要在不做信任检查的情况下开始会话阶段吗？\""
+    },
+    {
+      "original": "Claude Code couldn’t finish checking whether this folder is trusted. Sessions would leave out the folder’s settings, MCP servers, CLAUDE.md, commands, and skills, but your own hooks, helper commands, and MCP servers can still run code from the folder. Start only if you created it or know who did.\n\nIf you start, your answer lasts until you reload the window.",
+      "chinese": "Claude Code 无法完成确认这个文件夹是否受信任。会话阶段会略过文件夹里的设置、MCP 服务器、CLAUDE.md、命令与技能，但你自己的钩子、辅助命令与 MCP 服务器仍可能运行文件夹里的代码。只有在这个文件夹是你自己创建的、或你清楚是谁创建的情况下才开始。\n\n如果开始，你的选择会维持到重新加载窗口为止。"
+    },
+    {
+      "original": "\"Start session\"",
+      "chinese": "\"开始会话阶段\""
+    },
+    {
+      "original": "\"Don’t start\"",
+      "chinese": "\"不要开始\""
+    },
+    {
+      "original": "\"Start a session without this folder’s settings?\"",
+      "chinese": "\"要在不使用这个文件夹设置的情况下开始会话阶段吗？\""
+    },
+    {
+      "original": "`This folder is part of the repository at \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\))\\}\\. `",
+      "chinese": "`这个文件夹属于位于 ${$1} 的仓库。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "The answer holds for the whole repository.",
+      "chinese": "这个选择适用于整个仓库。"
+    },
+    {
+      "original": "The path holds hidden characters, shown as codes like \\\\u3000, so Claude Code can’t save trust for it here. Sessions would leave out the folder’s settings, MCP servers, CLAUDE.md, commands, and skills, but your own hooks, helper commands, and MCP servers can still run code from the folder. Start only if you created the folder or know who did. Claude Code asks once in each window.",
+      "chinese": "路径含有隐藏字符（会显示成 \\\\u3000 这类代码），因此 Claude Code 无法在这里保存信任设置。会话阶段会略过文件夹里的设置、MCP 服务器、CLAUDE.md、命令与技能，但你自己的钩子、辅助命令与 MCP 服务器仍可能运行文件夹里的代码。只有在这个文件夹是你自己创建的、或你清楚是谁创建的情况下才开始。Claude Code 在每个窗口会问一次。"
+    },
+    {
+      "original": "\"This folder isn’t trusted, so Claude Code doesn’t start a session here.\"",
+      "chinese": "\"这个文件夹不受信任，因此 Claude Code 不会在这里开始会话阶段。\""
+    },
+    {
+      "original": "\"This folder’s path holds hidden characters, so Claude Code can’t ask you to trust it here. To be asked, run claude in this folder in a terminal, then reload the window.\"",
+      "chinese": "\"这个文件夹的路径含有隐藏字符，Claude Code 无法在这里询问你是否信任它。若要被询问，请在终端中于这个文件夹运行 claude，然后重新加载窗口。\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} Reload the window to be asked again\\.`",
+      "chinese": "`${$1}重新加载窗口即可再被询问一次。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"This folder changed since you trusted it, so Claude Code doesn’t start a session here. Reload the window to be asked again.\"",
+      "chinese": "\"这个文件夹在你信任之后有了变动，因此 Claude Code 不会在这里开始会话阶段。重新加载窗口即可再被询问一次。\""
+    },
+    {
+      "original": "\"Claude Code couldn’t finish checking whether this folder is trusted, so it didn’t start a session. You can try again or reload the window to be asked again.\"",
+      "chinese": "\"Claude Code 无法完成确认这个文件夹是否受信任，因此没有开始会话阶段。你可以再试一次，或重新加载窗口以再被询问一次。\""
+    },
+    {
+      "original": "`Couldn’t sign out: \\$\\{",
+      "chinese": "`无法退出登录：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Reload the window to change the look of Claude Code. This interrupts Claude, stops background tasks, and clears unsent messages.\"",
+      "chinese": "\"重新加载窗口即可更改 Claude Code 的外观。这会中断 Claude、停止后台任务，并清除未发送的消息。\""
+    },
+    {
+      "original": "\"Reload window\"",
+      "chinese": "\"重新加载窗口\""
+    },
+    {
+      "original": "`Couldn’t turn on the new look\\. \\$\\{",
+      "chinese": "`无法开启新外观。${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Open settings.json\"",
+      "chinese": "\"打开 settings.json\""
+    },
+    {
+      "original": "\"Couldn’t open the changes. Try again.\"",
+      "chinese": "\"无法打开更改，请再试一次。\""
+    },
+    {
+      "original": "\"This tab is out of date. Close it and review the changes again.\"",
+      "chinese": "\"这个标签页已过时。请关闭后重新审阅更改。\""
+    },
+    {
+      "original": "\"This tab has no session yet. Try again after your first message.\"",
+      "chinese": "\"这个标签页还没有会话阶段。请在发送第一条消息后再试一次。\""
+    },
+    {
+      "original": "\"No open Claude Code session to review. Open one first.\"",
+      "chinese": "\"目前没有打开中的 Claude Code 会话阶段可审阅，请先打开一个。\""
+    },
+    {
+      "original": "\"No open Claude Code session to focus.\"",
+      "chinese": "\"目前没有打开中的 Claude Code 会话阶段可聚焦。\""
+    },
+    {
+      "original": "`Couldn't add to a group: over the \\$\\{([A-Za-z0-9_$]+)\\.toLocaleString\\(\"en-US\"\\)\\}-session limit\\. All of this project's session groups share that limit, which also counts sessions the list doesn't show\\. Remove sessions from a group, or delete a group, to make room\\.`",
+      "chinese": "`无法加入群组：已超过 ${$1.toLocaleString(\"en-US\")} 个会话阶段的上限。这个项目的所有会话阶段群组共用这个上限，列表没显示的会话阶段也会计入。请从群组中移除一些会话阶段，或删除一个群组来腾出空间。`",
+      "regex": true,
+      "flags": "g"
     }
   ]
 }

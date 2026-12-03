@@ -38,7 +38,25 @@ const keepOpt = s => (raw.split(s).length - 1 === 0) || keep(s);
 const keepRxOpt = re => ((raw.match(re) || []).length === 0) || keepRx(re);
 const tw = LANG === 'zh-TW';
 
+/** 2.1.335 起程式會用 [aria-label="..."] 當選擇器找元素：屬性翻了，選擇器就要翻成同一個字，
+ *  否則比對失效。檢查每個選擇器：成品中若還有英文選擇器，原始的英文屬性就必須原封不動。 */
+const ariaSelectorsConsistent = () => {
+    const re = /\[aria-label=\\?["']([^"'\\\]]+)\\?["']\]/g;
+    const labels = new Set();
+    let m;
+    while ((m = re.exec(raw))) labels.add(m[1]);
+    for (const label of labels) {
+        const esc = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const selLeft = (c.match(new RegExp(`\\[aria-label=\\\\?["']${esc}\\\\?["']\\]`, 'g')) || []).length;
+        const attr = `"aria-label":"${label}"`;
+        if (selLeft > 0 && c.split(attr).length !== raw.split(attr).length) return false;
+    }
+    return true;
+};
+
 const checks = [
+    ['值', ariaSelectorsConsistent(), 'aria-label 選擇器與屬性一致（屬性翻了選擇器也要翻）'],
+    ['值', keepOpt('[aria-label="Stop"]'), '送出鈕 aria-label "Stop" 選擇器保持英文'],
     // ── 工具識別字與 Monaco 內部表 ─────────────────────────
     ['值', keep('question,"Other")'), 'AskUserQuestion 的 "Other" 保持英文'],
     ['值', keepRx(/=\"ExitPlanMode\",[A-Za-z0-9_$]+=\"Edit\",[A-Za-z0-9_$]+=\"Write\"/g), '工具識別常數 Edit／Write 保持英文'],
@@ -61,7 +79,8 @@ const checks = [
     ['值', keepRxOpt(/\("accessibilitySignals\.save","Save"\)/g), 'Monaco 無障礙訊號 Save 保持英文'],
 
     // ── 權限、勾點、沙箱、技能的行為鍵 ───────────────────
-    ['值', keep('"Free space"'), '上下文用量類別 "Free space" 比較保持英文'],
+    // 2.1.335 起用量類別改寫，"Free space" 不再出現：有就必須維持英文
+    ['值', keepOpt('"Free space"'), '上下文用量類別 "Free space" 比較保持英文'],
     ['值', keep('{allow:[],ask:[],deny:[]}'), '權限行為鍵 allow/ask/deny 保持英文'],
     ['值', keep('value:"auto-allow"') && keep('value:"regular"'), '沙箱模式 value 保持英文'],
     ['值', keep('["on","name-only","user-invocable-only","off"]'), '技能狀態鍵陣列保持英文'],
@@ -76,7 +95,8 @@ const checks = [
     ['值', keep('==="Saving a file is not available here"'), '匯出比較值保持英文'],
     ['值', keepOpt('.includes("Unsupported control request subtype")'), '控制請求比較值保持英文'],
     ['值', keepOpt('.includes("not available in a cloud-hosted session")'), '雲端對話階段比較值保持英文'],
-    ['值', keep('empty_remote_control_session:"This Remote Control session'), '遠端控制訊息對照表保持英文（反查用）'],
+    // 2.1.335 起句子改成 That … 開頭
+    ['值', keepRx(/empty_remote_control_session:"(?:This|That) Remote Control session/g), '遠端控制訊息對照表保持英文（反查用）'],
     ['值', keep('.startsWith("Browser extension is not connected:")'), 'Chrome 錯誤比對用的 CLI 原文保持英文'],
     ['值', keep('.startsWith("Marketplace ")'), '外掛錯誤比對用的 CLI 原文保持英文'],
     ['值', keep('"No conversation found with session ID:"') && keep('"Failed to resume session"'), '續接對話失敗的比對值保持英文'],
@@ -84,7 +104,7 @@ const checks = [
     ['值', keep('this.name="ActionFailed"'), '外掛操作錯誤的 Error.name 保持英文'],
 
     // ── 反查表：Object.keys(Ml).find((J)=>Ml[J]===$) 以值回推鍵，翻了反查就失效 ──
-    ['值', keep('empty_session:"This session has no conversation to open here yet.'), '工作階段無法開啟的反查表保持英文'],
+    ['值', keepRx(/empty_session:"(?:This session has no conversation|That cloud session has no messages) to open here yet./g), '工作階段無法開啟的反查表保持英文'],
     // 表名是 minify 出來的、每次改版都會變，用反向參照比對而不是寫死名字
     ['值', keepRx(/Object\.keys\(([A-Za-z0-9_$]+)\)\.find\(\([A-Za-z0-9_$]+\)=>\1\[[A-Za-z0-9_$]+\]===[A-Za-z0-9_$]+\)/g), '以值回推鍵的反查仍以英文原文比對'],
 
@@ -133,8 +153,10 @@ const checks = [
     // 所以不盯特定譯文，只確認「還沒翻的形狀」一個都不剩。
     ['顯示', !/\)return"soon"/.test(c) && !/`at \$\{[^{}]*\}`/.test(c) && !/`in \$\{[A-Za-z_$][\w$]*\}[mhd]`/.test(c), '重設時間格式已翻譯'],
     // 時間與日期本身也要是中文（週一、下午），否則會出現「重設時間：Mon, Nov 23 8:00 PM」
+    // 2.1.335 起日期格式化改成預設參數 (…,n=Date.now(),o="en-US")，兩種寫法擇一即可
     ['顯示', new RegExp(`\\[[A-Za-z0-9_$]+\\],"${LANG}",`).test(c)
-        && new RegExp(`\\("${LANG}",[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\?[A-Za-z0-9_$]+:\\{`).test(c), '時間與日期改用中文語系顯示'],
+        && (new RegExp(`\\("${LANG}",[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\?[A-Za-z0-9_$]+:\\{`).test(c)
+            || new RegExp(`=Date\\.now\\(\\),[A-Za-z0-9_$]+="${LANG}"\\)`).test(c)), '時間與日期改用中文語系顯示'],
     ['顯示', n(tw ? '概估值 · 僅計入' : '概估值 · 仅计入') >= 1, '用量面板的概估說明已翻譯'],
     ['顯示', n(tw ? '"修正這一項"' : '"修正这一项"') >= 1, '用量修正按鈕已翻譯'],
     ['顯示', n(tw ? '"權限規則"' : '"权限规则"') >= 1, '權限規則標題已翻譯'],
@@ -146,9 +168,11 @@ const checks = [
     ['顯示', n(tw ? '" 個背景任務 · ' : '" 个后台任务 · ') === 1, '背景任務標題已翻譯'],
     ['顯示', n('移除 from') === 0, '權限規則移除訊息不再中英混雜'],
     ['顯示', n(tw ? '{title:"沙箱",onClose:' : '{title:"沙箱",onClose:') === 1, '沙箱對話框標題已翻譯'],
-    ['顯示', n(tw ? '{title:"匯出對話",onClose:' : '{title:"导出对话",onClose:') === 1, '匯出對話框標題已翻譯'],
+    // 2.1.335 起標題改成 Export session（匯出對話階段）
+    ['顯示', n(tw ? '{title:"匯出對話",onClose:' : '{title:"导出对话",onClose:') + n(tw ? '{title:"匯出對話階段",onClose:' : '{title:"导出会话阶段",onClose:') === 1, '匯出對話框標題已翻譯'],
     ['顯示', n(tw ? '{title:"狀態",onClose:' : '{title:"状态",onClose:') === 1, '狀態對話框標題已翻譯'],
-    ['顯示', n(tw ? 'formLabel,children:"擴充功能"' : 'formLabel,children:"扩展"') === 1, 'Claude in Chrome 對話框欄位已翻譯'],
+    // 2.1.335 起欄位標題多了 role:"heading","aria-level":4
+    ['顯示', n(tw ? 'formLabel,children:"擴充功能"' : 'formLabel,children:"扩展"') + n(tw ? '"aria-level":4,children:"擴充功能"' : '"aria-level":4,children:"扩展"') === 1, 'Claude in Chrome 對話框欄位已翻譯'],
     ['顯示', n(tw ? '的安全防護機制標記了' : '的安全防护机制标记了') >= 2, '安全防護訊息已翻譯'],
     ['顯示', n('你可能是第一次') === 3, '安全防護「第一次遇到」三句已翻譯'],
     ['顯示', n('invisible characters`') === 0, '隱藏字元提示已翻譯'],

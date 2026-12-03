@@ -34,4 +34,5 @@ const ignore = new Set((pack.scanIgnore || []).map(normalizePlaceholders));
 const all = findUntranslated(c);
 const list = all.filter(s => !ignore.has(normalizePlaceholders(s)));
 console.log(`[${LANG}] ${path.basename(path.dirname(path.dirname(BAK)))}：需處理 ${list.length} 條（掃出 ${all.length}，刻意不翻 ${all.length - list.length}）`);
-list.slice(0, 80).forEach((s, i) => console.log(` ${i + 1}. ${JSON.stringify(s)}`));
+// 平常只印前 80 條；設 SCAN_ALL=1 印完整清單（給 occ.js 分析用）
+list.slice(0, process.env.SCAN_ALL ? list.length : 80).forEach((s, i) => console.log(` ${i + 1}. ${JSON.stringify(s)}`));

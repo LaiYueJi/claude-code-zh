@@ -57,6 +57,12 @@ const ariaSelectorsConsistent = () => {
 const checks = [
     ['值', ariaSelectorsConsistent(), 'aria-label 選擇器與屬性一致（屬性翻了選擇器也要翻）'],
     ['值', keepOpt('[aria-label="Stop"]'), '送出鈕 aria-label "Stop" 選擇器保持英文'],
+    // 程式碼審查工具拿 "No findings reported." 和工具輸出比對，通用規則 "No"→"否" 不能吃到這裡
+    ['值', keepRxOpt(/\$\{[A-Za-z0-9_$]+\|\|"No"\} \$\{[A-Za-z0-9_$]+\([A-Za-z0-9_$]+,"finding"\)\} reported\./g), '程式碼審查 "No findings reported." 比較值保持英文'],
+    // 工作通知的種類 kind:"Command"/"Agent" 會被 === 比對
+    ['值', keepRxOpt(/kind:[A-Za-z0-9_$]+\?"Command":"Agent"/g), '工作通知種類 Command/Agent 保持英文'],
+    // Artifact 結果判斷用 startsWith 比對 "Published "
+    ['值', keepOpt('["Published ","Created a new Artifact at http"'), 'Artifact 結果前綴 "Published " 保持英文'],
     // ── 工具識別字與 Monaco 內部表 ─────────────────────────
     ['值', keep('question,"Other")'), 'AskUserQuestion 的 "Other" 保持英文'],
     ['值', keepRx(/=\"ExitPlanMode\",[A-Za-z0-9_$]+=\"Edit\",[A-Za-z0-9_$]+=\"Write\"/g), '工具識別常數 Edit／Write 保持英文'],
@@ -163,9 +169,14 @@ const checks = [
     ['顯示', n(tw ? 'value:"command",label:"指令"' : 'value:"command",label:"命令"') === 1, '勾點類型選項已翻譯'],
     ['顯示', n(tw ? '{allow:"允許",ask:"詢問",deny:"拒絕"}' : '{allow:"允许",ask:"询问",deny:"拒绝"}') === 1, '權限行為標籤已翻譯'],
     ['顯示', n(',"agent")') === 0 && n('"hook":"hooks"') === 0, '代理與勾點數量不再輸出英文單複數'],
-    ['顯示', n(tw ? '"回溯程式碼與對話"' : '"回溯代码与对话"') === 1, '回溯選項已翻譯'],
+    // 2.1.337 起選項改成 Code and conversation（程式碼與對話）
+    ['顯示', n(tw ? '"回溯程式碼與對話"' : '"回溯代码与对话"') + n(tw ? 'label:"程式碼與對話"' : 'label:"代码与对话"') === 1, '回溯選項已翻譯'],
     ['顯示', n(tw ? '到剪貼簿`' : '到剪贴板`') === 1, '複製按鈕 aria-label 已翻譯'],
-    ['顯示', n(tw ? '" 個背景任務 · ' : '" 个后台任务 · ') === 1, '背景任務標題已翻譯'],
+    // 2.1.337 起「點選任務…」改由函式產生：" 個背景任務",X("任務")
+    ['顯示', n(tw ? '" 個背景任務 · ' : '" 个后台任务 · ') + n(tw ? '" 個背景任務",' : '" 个后台任务",') === 1, '背景任務標題已翻譯'],
+    // 函式名每版會變（2.1.335 是 ok，2.1.337 是 Jm），規則不能寫死
+    ['顯示', n('"Safety check",`') === 0, '權限說明的粗體標題已翻譯'],
+    ['顯示', n('return"Opened";let') === 0 && n('?"Updated":"Created"') === 0, 'Artifact 工具的結果狀態已翻譯'],
     ['顯示', n('移除 from') === 0, '權限規則移除訊息不再中英混雜'],
     ['顯示', n(tw ? '{title:"沙箱",onClose:' : '{title:"沙箱",onClose:') === 1, '沙箱對話框標題已翻譯'],
     // 2.1.335 起標題改成 Export session（匯出對話階段）

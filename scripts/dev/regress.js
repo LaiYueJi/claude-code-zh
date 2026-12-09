@@ -19,7 +19,7 @@ const grab = (s) => {
     }
     return m;
 };
-const so = grab(fs.readFileSync(SRC_OLD, 'utf8'));
+const so = grab(require('../../lib/translator').decodeUnicodeEscapes(fs.readFileSync(SRC_OLD, 'utf8')));
 const oo = grab(fs.readFileSync(OUT_OLD, 'utf8'));
 const on = grab(fs.readFileSync(OUT_NEW, 'utf8'));
 for (const [t, n] of so) {

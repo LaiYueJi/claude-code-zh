@@ -12,7 +12,7 @@ const fs = require('fs');
 const [PACK, OLD, NEW] = process.argv.slice(2);
 const pack = JSON.parse(fs.readFileSync(PACK, 'utf8'));
 function hits(file) {
-    let c = fs.readFileSync(file, 'utf8');
+    let c = require('../../lib/translator').decodeUnicodeEscapes(fs.readFileSync(file, 'utf8'));
     return pack.translations.map((r) => {
         if (r.regex) {
             const n = (c.match(new RegExp(r.original, r.flags || 'g')) || []).length;

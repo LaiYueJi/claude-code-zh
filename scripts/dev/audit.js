@@ -15,7 +15,7 @@ const path = require('path');
 const [ROOT, SRC, RULES] = process.argv.slice(2);
 const data = JSON.parse(fs.readFileSync(RULES, 'utf8'));
 const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'translations', 'zh-TW.json'), 'utf8'));
-const orig = fs.readFileSync(SRC, 'utf8');
+const orig = require('../../lib/translator').decodeUnicodeEscapes(fs.readFileSync(SRC, 'utf8'));
 let pre = orig;
 for (const r of pack.translations) {
     if (r.regex) pre = pre.replace(new RegExp(r.original, r.flags || 'g'), r.chinese);

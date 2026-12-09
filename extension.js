@@ -1154,6 +1154,8 @@ async function scanUntranslated(locator, translator, backup, config, quiet) {
 
         let base = backup.readBackup(mainFilePath);
         if (base == null) base = fs.readFileSync(mainFilePath, 'utf8');
+        // 失效規則的判斷要對著「還原跳脫後」的原文，和實際套用時看到的一致
+        base = Translator.decodeUnicodeEscapes(base);
         const translated = await translator.translate(base);
         const all = findUntranslated(translated);
         // 翻譯包裡列為「刻意不翻」的先濾掉，只留下真正需要處理的

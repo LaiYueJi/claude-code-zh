@@ -7,7 +7,7 @@
  */
 const fs = require("fs");
 const pack = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
-let c = fs.readFileSync(process.argv[3], "utf8");
+let c = require('../../lib/translator').decodeUnicodeEscapes(fs.readFileSync(process.argv[3], "utf8"));
 for (const r of pack.translations) {
     if (r.regex) c = c.replace(new RegExp(r.original, r.flags || "g"), r.chinese);
     else c = c.replaceAll(r.original, r.chinese);

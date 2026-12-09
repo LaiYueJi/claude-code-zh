@@ -14,7 +14,7 @@ const [ROOT, SRC, LANG] = process.argv.slice(2);
 
 const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'translations', LANG + '.json'), 'utf8'));
 const rules = pack.hostTranslations || [];
-const orig = fs.readFileSync(SRC, 'utf8');
+const orig = require('../../lib/translator').decodeUnicodeEscapes(fs.readFileSync(SRC, 'utf8'));
 
 let content = orig, zero = 0, many = 0;
 for (const r of rules) {

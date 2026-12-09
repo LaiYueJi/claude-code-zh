@@ -31,8 +31,9 @@ function literals(seg) {
 const texty = t => /[A-Za-z]{2}/.test(t) && !/^[a-z0-9_$.:\-\/#@]+$/.test(t) && !/_[A-Za-z0-9]{6}$/.test(t)
     && !/^[a-z]+[A-Z][A-Za-z0-9]*$/.test(t) && !(/[{};=]|=>/.test(t.replace(/\$\{[^{}]*\}/g, '')) && !/ [a-z]+ /.test(t));
 
-const oldSet = new Set([...literals(fs.readFileSync(OLD, 'utf8')).keys()].map(s => s.replace(/\$\{[^{}]*\}/g, '${}')));
-const src = fs.readFileSync(NEW, 'utf8');
+const dec = require('../../lib/translator').decodeUnicodeEscapes;
+const oldSet = new Set([...literals(dec(fs.readFileSync(OLD, 'utf8'))).keys()].map(s => s.replace(/\$\{[^{}]*\}/g, '${}')));
+const src = dec(fs.readFileSync(NEW, 'utf8'));
 const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'translations', 'zh-TW.json'), 'utf8'));
 let c = src;
 for (const r of pack.translations) {

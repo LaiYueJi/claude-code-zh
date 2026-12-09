@@ -16,7 +16,7 @@
 const fs = require('fs'), path = require('path');
 const [ROOT, LANG, SRC, TAG = ''] = process.argv.slice(2);
 const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'translations', LANG + '.json'), 'utf8'));
-const raw = fs.readFileSync(SRC, 'utf8');
+const raw = require('../../lib/translator').decodeUnicodeEscapes(fs.readFileSync(SRC, 'utf8'));
 let c = raw;
 for (const r of pack.translations) {
     if (r.regex) c = c.replace(new RegExp(r.original, r.flags || 'g'), r.chinese);
@@ -69,7 +69,8 @@ const checks = [
     ['值', keep('["Edit","Write","MultiEdit"]'), '工具名陣列保持英文'],
     ['值', keep('["Read","Grep","Search"'), '唯讀工具 Set 保持英文'],
     ['值', keepOpt('"Const","Continue","CSByte"'), 'Monaco VB 關鍵字表保持英文'],
-    ['值', keepRx(/=\"Agent\";var [A-Za-z0-9_$]+=/g), 'Agent 工具識別常數保持英文'],
+    // 2.1.340 起宣告改用逗號串接（var Kr="Agent",p2t=…），兩種寫法都要認
+    ['值', keepRx(/var [A-Za-z0-9_$]+="Agent"[;,]/g), 'Agent 工具識別常數保持英文'],
     ['值', keepRx(/name="Bash";(?:[A-Za-z]+=[^;{}]*;)*commandLabel="bash"/g), 'Bash 工具類別 name 保持英文'],
     ['值', keepRx(/name="PowerShell";commandLabel="PowerShell"/g), 'PowerShell 工具類別 name 保持英文'],
     ['值', keepRx(/name="WebFetch"/g), 'WebFetch 工具類別 name 保持英文'],
@@ -108,6 +109,11 @@ const checks = [
     ['值', keep('"No conversation found with session ID:"') && keep('"Failed to resume session"'), '續接對話失敗的比對值保持英文'],
     ['值', keep('"Tool permission request failed"'), '工具權限錯誤的比對值保持英文'],
     ['值', keep('this.name="ActionFailed"'), '外掛操作錯誤的 Error.name 保持英文'],
+    // 2.1.340：工具結果狀態回傳 "Needs sign-in"，之後用 === 比對決定要不要畫登入卡
+    ['值', keepOpt('?"Needs sign-in":"Failed"') && keepRxOpt(/[A-Za-z0-9_$]+==="Needs sign-in"\?/g), '工具結果狀態 "Needs sign-in" 回傳值與比較值保持英文'],
+    ['值', keepOpt('["failed","blocked","need sign-in","needed sign-in"'), '工具結果狀態清單保持英文'],
+    // 拿 startsWith 比對 CLI 送來的訊息開頭，再換成介面自己的說明
+    ['值', keepOpt('"The window reloaded during plan mode","The editor restarted its extensions during plan mode"]'), '規劃模式中斷訊息的比對前綴保持英文'],
 
     // ── 反查表：Object.keys(Ml).find((J)=>Ml[J]===$) 以值回推鍵，翻了反查就失效 ──
     ['值', keepRx(/empty_session:"(?:This session has no conversation|That cloud session has no messages) to open here yet./g), '工作階段無法開啟的反查表保持英文'],

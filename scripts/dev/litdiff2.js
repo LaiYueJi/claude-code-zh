@@ -20,9 +20,10 @@ const grab = (s) => {
     }
     return set;
 };
-const a = grab(fs.readFileSync(OLD, 'utf8'));
+const dec = require('../../lib/translator').decodeUnicodeEscapes;
+const a = grab(dec(fs.readFileSync(OLD, 'utf8')));
 const out = fs.readFileSync(OUT, 'utf8');
-const b = grab(fs.readFileSync(NEW, 'utf8'));
+const b = grab(dec(fs.readFileSync(NEW, 'utf8')));
 const rows = [];
 for (const t of b) {
     if (a.has(t)) continue;

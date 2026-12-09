@@ -25,7 +25,7 @@ m._compile(src, m.filename);
 
 const { findUntranslated, normalizePlaceholders } = m.exports.__scan;
 const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'translations', LANG + '.json'), 'utf8'));
-let c = fs.readFileSync(BAK, 'utf8');
+let c = require('../../lib/translator').decodeUnicodeEscapes(fs.readFileSync(BAK, 'utf8'));
 for (const r of pack.translations) {
     if (r.regex) c = c.replace(new RegExp(r.original, r.flags || 'g'), r.chinese);
     else c = c.replaceAll(r.original, r.chinese);

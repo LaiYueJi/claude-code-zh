@@ -8,7 +8,7 @@
  */
 const fs = require('fs');
 const [SRC, OUT] = process.argv.slice(2);
-const src = fs.readFileSync(SRC, 'utf8'), out = fs.readFileSync(OUT, 'utf8');
+const src = require('../../lib/translator').decodeUnicodeEscapes(fs.readFileSync(SRC, 'utf8')), out = fs.readFileSync(OUT, 'utf8');
 const sel = new Map();
 const re = /\[aria-label=\\?["']([^"'\\\]]+)\\?["']\]/g;
 let m;

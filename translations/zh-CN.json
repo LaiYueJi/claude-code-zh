@@ -1,5 +1,5 @@
 {
-  "version": "2.4.42",
+  "version": "2.4.43",
   "description": "Claude Code for VS Code 简体中文翻译规则",
   "locale": "zh-CN",
   "updatedAt": "2026-12-10",
@@ -52,6 +52,7 @@
     "OpenVSX",
     "Option",
     "Other",
+    "Pasted text",
     "Permission to use ${t} with command ${a} has been denied.",
     "PowerShell",
     "Private Key",
@@ -14262,6 +14263,186 @@
       "flags": "g"
     },
     {
+      "original": "\"Couldn’t load the tags.\"",
+      "chinese": "\"无法加载标签。\""
+    },
+    {
+      "original": "\"Some tags couldn’t be loaded.\"",
+      "chinese": "\"部分标签无法加载。\""
+    },
+    {
+      "original": "\"Couldn’t change the tags. Choose again.\"",
+      "chinese": "\"无法更改标签，请重新选择。\""
+    },
+    {
+      "original": "\"There are more values. Search to find them.\"",
+      "chinese": "\"还有更多标签值，请通过搜索查找。\""
+    },
+    {
+      "original": "\"There are more matches. Type more to narrow them down.\"",
+      "chinese": "\"还有更多匹配项，请多输入一些文字来缩小范围。\""
+    },
+    {
+      "original": "\"Loading tags…\"",
+      "chinese": "\"正在加载标签…\""
+    },
+    {
+      "original": "`No tags match “\\$\\{([A-Za-z0-9_$]+\\?\\.query\\?\\?[A-Za-z0-9_$]+)\\}”\\.`",
+      "chinese": "`没有符合“${$1}”的标签。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Your organization’s tags don’t have any values yet. If you expected some, ask your admin.\"",
+      "chinese": "\"你所在组织的标签还没有任何值。如果你认为应该有，请询问管理员。\""
+    },
+    {
+      "original": "`A session can have up to \\$\\{([A-Za-z0-9_$]+)\\} tags\\. Clear one to add another\\.`",
+      "chinese": "`每个会话最多可以有 ${$1} 个标签。请先清除一个再添加。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\?[A-Za-z0-9_$]+:[A-Za-z0-9_$]+\\?[A-Za-z0-9_$]+:[A-Za-z0-9_$]+\\?)\"Searching…\":",
+      "chinese": "$1\"正在搜索…\":",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(className:[A-Za-z0-9_$]+\\.loading,children:)\"Searching…\"\\}",
+      "chinese": "$1\"正在搜索…\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "title:\"Choose a tag for this session\"",
+      "chinese": "title:\"为这个会话选择标签\""
+    },
+    {
+      "original": "placeholder:\"Search tags\"",
+      "chinese": "placeholder:\"搜索标签\""
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\(\\[\\],)\"Tags are cleared\"\\)",
+      "chinese": "$1\"已清除标签\")",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(children:[A-Za-z0-9_$]+\\(\"span\",\\{children:)\"Clear tags\"\\}",
+      "chinese": "$1\"清除标签\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.name,[A-Za-z0-9_$]+\\))\\} is now \\$\\{([A-Za-z0-9_$]+\\.value)\\}`",
+      "chinese": "`${$1} 已设为 ${$2}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.name,[A-Za-z0-9_$]+\\))\\} is cleared`",
+      "chinese": "`已清除 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Showing all values of \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.name,[A-Za-z0-9_$]+\\))\\}`",
+      "chinese": "`正在显示 ${$1} 的所有值`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(more_values===!0\\?)\"See more\":\"See all\"",
+      "chinese": "$1\"显示更多\":\"显示全部\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"aria-label\":`\\$\\{([A-Za-z0-9_$]+)\\} values of \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "\"aria-label\":`${$1} ${$2} 的值`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:`Clear \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "children:`清除 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Your prompt is \\$\\{([A-Za-z0-9_$]+<1e5\\?[A-Za-z0-9_$]+:[A-Za-z0-9_$]+\\.toLocaleString\\(\"en-US\"\\))\\} \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"character\"\\)\\} over the limit of \\$\\{([A-Za-z0-9_$]+)\\} · shorten it to send`",
+      "chinese": "`你的提示词比 ${$2} 字符的上限多了 ${$1} 个字符 · 请缩短后再发送`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`That paste is \\$\\{(Math\\.ceil\\(\\([A-Za-z0-9_$]+-[A-Za-z0-9_$]+\\)/1000\\))\\} KB over the limit of \\$\\{(Math\\.floor\\([A-Za-z0-9_$]+/1000\\))\\} KB for this message · nothing was added, paste less or @-mention a file`",
+      "chinese": "`这次粘贴的内容比这条消息 ${$2} KB 的上限多了 ${$1} KB · 没有加入任何内容，请少粘一些，或用 @ 提及文件`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\()\"Attached Pasted text\"\\)",
+      "chinese": "$1\"已附加粘贴的文本\")",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+=)\"Attachments didn’t come back\\.\"",
+      "chinese": "$1\"附件没有一起放回。\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Your unsent text is back in the message box\\. \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`你尚未发送的文本已放回消息框。${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\([A-Za-z0-9_$]+===1\\?[A-Za-z0-9_$]+:[A-Za-z0-9_$]+\\)\\+\\([A-Za-z0-9_$]+\\?)` \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "$1`${$2}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\"This message wasn’t sent, because no session started.\",\"These messages weren’t sent, because no session started.\")",
+      "chinese": "(\"这条消息没有发送，因为没有启动会话。\",\"这些消息没有发送，因为没有启动会话。\")"
+    },
+    {
+      "original": "sentence:\"Nothing was sent: This session can’t continue on your current sign-in. You can sign in with the account or API key it began with, or start a new session. A copy sends this session’s earlier messages with your current sign-in, and its organization’s admins may be able to read them.\"",
+      "chinese": "sentence:\"没有发送任何内容：这个会话无法用你当前的登录继续。你可以改用它当初使用的账户或 API 密钥登录，或开始新会话。复制一份会用你当前的登录发送这个会话较早的消息，而该登录所属组织的管理员可能可以读取这些消息。\""
+    },
+    {
+      "original": "`All that follows is the request: ${",
+      "chinese": "`以下是请求内容：${"
+    },
+    {
+      "original": "\"Shift\\+Tab in the message box goes to the request\\.\"",
+      "chinese": "\"在消息框中按 Shift+Tab 可回到请求。\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`:\"No results\",([A-Za-z0-9_$]+&&[A-Za-z0-9_$]+\\(\"span\",\\{className:[A-Za-z0-9_$]+\\.note,children:)` Older \\$\\{([A-Za-z0-9_$]+)\\} are not searched`\\}",
+      "chinese": "`:\"没有结果\",$1` · 不会搜索较旧的${$2===\"steps\"?\"步骤\":\"消息\"}`}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(closeTooltip:)\"Hide\",(children:)",
+      "chinese": "$1\"隐藏\",$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(if\\([A-Za-z0-9_$]+\\)[A-Za-z0-9_$]+\\()\"Folder trusted\"(\\);else)",
+      "chinese": "$1\"已信任文件夹\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
       "original": "\" for VS Code\"",
       "chinese": "\"（VS Code 版）\""
     },
@@ -14726,6 +14907,20 @@
     {
       "original": "\\?`“\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,60\\))\\}”`:\"this session\"",
       "chinese": "?`“${$1}”`:\"这个会话\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"If you don’t trust it, Claude Code doesn’t start a session in this folder. To be asked again, choose Review trust in the Claude Code panel or reload the window.\"",
+      "chinese": "\"如果你选择不信任，Claude Code 不会在这个文件夹中开始会话。若要再被询问一次，请在 Claude Code 面板中选择「查看信任设置」，或重新加载窗口。\""
+    },
+    {
+      "original": "\"Claude Code couldn’t check whether this folder is trusted, so it didn’t start a session.\"",
+      "chinese": "\"Claude Code 无法确认这个文件夹是否受信任，因此没有启动会话。\""
+    },
+    {
+      "original": "`This removes \\$\\{([A-Za-z0-9_$]+)\\} from this computer\\. You can’t undo this\\. Files that Claude changed stay as they are\\.`,\"Delete\"\\)!==\"Delete\"\\)",
+      "chinese": "`这会从这台电脑移除${$1}，而且无法撤销。Claude 修改过的文件会保持原样。`,\"删除\")!==\"删除\")",
       "regex": true,
       "flags": "g"
     }

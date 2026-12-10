@@ -1,5 +1,5 @@
 {
-  "version": "2.4.42",
+  "version": "2.4.43",
   "description": "Claude Code for VS Code 繁體中文翻譯規則",
   "locale": "zh-TW",
   "updatedAt": "2026-12-10",
@@ -52,6 +52,7 @@
     "OpenVSX",
     "Option",
     "Other",
+    "Pasted text",
     "Permission to use ${t} with command ${a} has been denied.",
     "PowerShell",
     "Private Key",
@@ -14262,6 +14263,186 @@
       "flags": "g"
     },
     {
+      "original": "\"Couldn’t load the tags.\"",
+      "chinese": "\"無法載入標籤。\""
+    },
+    {
+      "original": "\"Some tags couldn’t be loaded.\"",
+      "chinese": "\"部分標籤無法載入。\""
+    },
+    {
+      "original": "\"Couldn’t change the tags. Choose again.\"",
+      "chinese": "\"無法變更標籤，請重新選擇。\""
+    },
+    {
+      "original": "\"There are more values. Search to find them.\"",
+      "chinese": "\"還有更多標籤值，請用搜尋找出來。\""
+    },
+    {
+      "original": "\"There are more matches. Type more to narrow them down.\"",
+      "chinese": "\"還有更多相符項目，請多輸入一些文字來縮小範圍。\""
+    },
+    {
+      "original": "\"Loading tags…\"",
+      "chinese": "\"正在載入標籤…\""
+    },
+    {
+      "original": "`No tags match “\\$\\{([A-Za-z0-9_$]+\\?\\.query\\?\\?[A-Za-z0-9_$]+)\\}”\\.`",
+      "chinese": "`沒有符合「${$1}」的標籤。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Your organization’s tags don’t have any values yet. If you expected some, ask your admin.\"",
+      "chinese": "\"你的組織的標籤還沒有任何值。如果你認為應該要有，請詢問管理員。\""
+    },
+    {
+      "original": "`A session can have up to \\$\\{([A-Za-z0-9_$]+)\\} tags\\. Clear one to add another\\.`",
+      "chinese": "`每個對話階段最多可以有 ${$1} 個標籤。請先清除一個再新增。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\?[A-Za-z0-9_$]+:[A-Za-z0-9_$]+\\?[A-Za-z0-9_$]+:[A-Za-z0-9_$]+\\?)\"Searching…\":",
+      "chinese": "$1\"正在搜尋…\":",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(className:[A-Za-z0-9_$]+\\.loading,children:)\"Searching…\"\\}",
+      "chinese": "$1\"正在搜尋…\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "title:\"Choose a tag for this session\"",
+      "chinese": "title:\"為這個對話階段選擇標籤\""
+    },
+    {
+      "original": "placeholder:\"Search tags\"",
+      "chinese": "placeholder:\"搜尋標籤\""
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\(\\[\\],)\"Tags are cleared\"\\)",
+      "chinese": "$1\"已清除標籤\")",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(children:[A-Za-z0-9_$]+\\(\"span\",\\{children:)\"Clear tags\"\\}",
+      "chinese": "$1\"清除標籤\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.name,[A-Za-z0-9_$]+\\))\\} is now \\$\\{([A-Za-z0-9_$]+\\.value)\\}`",
+      "chinese": "`${$1} 已設為 ${$2}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.name,[A-Za-z0-9_$]+\\))\\} is cleared`",
+      "chinese": "`已清除 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Showing all values of \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.name,[A-Za-z0-9_$]+\\))\\}`",
+      "chinese": "`正在顯示 ${$1} 的所有值`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(more_values===!0\\?)\"See more\":\"See all\"",
+      "chinese": "$1\"顯示更多\":\"顯示全部\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"aria-label\":`\\$\\{([A-Za-z0-9_$]+)\\} values of \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "\"aria-label\":`${$1} ${$2} 的值`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:`Clear \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "children:`清除 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Your prompt is \\$\\{([A-Za-z0-9_$]+<1e5\\?[A-Za-z0-9_$]+:[A-Za-z0-9_$]+\\.toLocaleString\\(\"en-US\"\\))\\} \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"character\"\\)\\} over the limit of \\$\\{([A-Za-z0-9_$]+)\\} · shorten it to send`",
+      "chinese": "`你的提示詞比 ${$2} 字元的上限多了 ${$1} 個字元 · 請縮短後再送出`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`That paste is \\$\\{(Math\\.ceil\\(\\([A-Za-z0-9_$]+-[A-Za-z0-9_$]+\\)/1000\\))\\} KB over the limit of \\$\\{(Math\\.floor\\([A-Za-z0-9_$]+/1000\\))\\} KB for this message · nothing was added, paste less or @-mention a file`",
+      "chinese": "`這次貼上的內容比這則訊息 ${$2} KB 的上限多了 ${$1} KB · 沒有加入任何內容，請少貼一些，或用 @ 提及檔案`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\()\"Attached Pasted text\"\\)",
+      "chinese": "$1\"已附加貼上的文字\")",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+=)\"Attachments didn’t come back\\.\"",
+      "chinese": "$1\"附件沒有一起放回。\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Your unsent text is back in the message box\\. \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`你尚未送出的文字已放回訊息框。${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\([A-Za-z0-9_$]+===1\\?[A-Za-z0-9_$]+:[A-Za-z0-9_$]+\\)\\+\\([A-Za-z0-9_$]+\\?)` \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "$1`${$2}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\"This message wasn’t sent, because no session started.\",\"These messages weren’t sent, because no session started.\")",
+      "chinese": "(\"這則訊息沒有送出，因為沒有開始對話階段。\",\"這些訊息沒有送出，因為沒有開始對話階段。\")"
+    },
+    {
+      "original": "sentence:\"Nothing was sent: This session can’t continue on your current sign-in. You can sign in with the account or API key it began with, or start a new session. A copy sends this session’s earlier messages with your current sign-in, and its organization’s admins may be able to read them.\"",
+      "chinese": "sentence:\"沒有送出任何內容：這個對話階段無法用你目前的登入繼續。你可以改用它當初使用的帳戶或 API 金鑰登入，或開始新的對話階段。複製一份會用你目前的登入送出這個對話階段較早的訊息，而該登入所屬組織的管理員可能可以讀取這些訊息。\""
+    },
+    {
+      "original": "`All that follows is the request: ${",
+      "chinese": "`以下是請求內容：${"
+    },
+    {
+      "original": "\"Shift\\+Tab in the message box goes to the request\\.\"",
+      "chinese": "\"在訊息框中按 Shift+Tab 可回到請求。\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`:\"No results\",([A-Za-z0-9_$]+&&[A-Za-z0-9_$]+\\(\"span\",\\{className:[A-Za-z0-9_$]+\\.note,children:)` Older \\$\\{([A-Za-z0-9_$]+)\\} are not searched`\\}",
+      "chinese": "`:\"沒有結果\",$1` · 不會搜尋較舊的${$2===\"steps\"?\"步驟\":\"訊息\"}`}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(closeTooltip:)\"Hide\",(children:)",
+      "chinese": "$1\"隱藏\",$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(if\\([A-Za-z0-9_$]+\\)[A-Za-z0-9_$]+\\()\"Folder trusted\"(\\);else)",
+      "chinese": "$1\"已信任資料夾\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
       "original": "\" for VS Code\"",
       "chinese": "\"（VS Code 版）\""
     },
@@ -14726,6 +14907,20 @@
     {
       "original": "\\?`“\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,60\\))\\}”`:\"this session\"",
       "chinese": "?`「${$1}」`:\"這個對話階段\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"If you don’t trust it, Claude Code doesn’t start a session in this folder. To be asked again, choose Review trust in the Claude Code panel or reload the window.\"",
+      "chinese": "\"如果你選擇不信任，Claude Code 不會在這個資料夾中開始對話階段。若要再被詢問一次，請在 Claude Code 面板中選擇「檢視信任設定」，或重新載入視窗。\""
+    },
+    {
+      "original": "\"Claude Code couldn’t check whether this folder is trusted, so it didn’t start a session.\"",
+      "chinese": "\"Claude Code 無法確認這個資料夾是否受信任，因此沒有開始對話階段。\""
+    },
+    {
+      "original": "`This removes \\$\\{([A-Za-z0-9_$]+)\\} from this computer\\. You can’t undo this\\. Files that Claude changed stay as they are\\.`,\"Delete\"\\)!==\"Delete\"\\)",
+      "chinese": "`這會從這台電腦移除${$1}，而且無法復原。Claude 修改過的檔案會維持原樣。`,\"刪除\")!==\"刪除\")",
       "regex": true,
       "flags": "g"
     }

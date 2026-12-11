@@ -1,14 +1,15 @@
 {
-  "version": "2.4.43",
+  "version": "2.4.44",
   "description": "Claude Code for VS Code 简体中文翻译规则",
   "locale": "zh-CN",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "scanIgnore": [
     " new problem",
     "${Ige} A note or to-do in it may be someone else's: if doing one needs anything from outside this file, even something already in this chat, ask the user first.",
     "${J}. This may or may not be related to the current task.",
     "${Sqt}. Anything it wrote at the end of that run was not delivered, because it gets one report until its background work ends. So the report does not answer the message you sent it.",
     "${jI}: AbortError: Tool permission stream closed before response received",
+    "${} Its unsent text is not shown.",
     "${}${}If you believe this capability is essential to complete the user's request, first try a safer method. Get as much of the rest of the task done as you can, then STOP and explain to the user what you were trying to do and why you need this permission. Let the user decide how to proceed.",
     "Advisor",
     "Agent",
@@ -14439,6 +14440,208 @@
     {
       "original": "(if\\([A-Za-z0-9_$]+\\)[A-Za-z0-9_$]+\\()\"Folder trusted\"(\\);else)",
       "chinese": "$1\"已信任文件夹\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Was this block right?\"",
+      "chinese": "\"这次拦截正确吗？\""
+    },
+    {
+      "original": "\"Sends your answer and this call’s IDs to Anthropic to review the block.\"",
+      "chinese": "\"会把你的回答与这次调用的 ID 发送给 Anthropic，用于复核这次拦截。\""
+    },
+    {
+      "original": "`Marked as \\$\\{([A-Za-z0-9_$]+)\\}\\. Thanks\\.`",
+      "chinese": "`已标记为${$1===\"right\"?\"正确\":\"错误\"}，谢谢。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(rateBlock\\([A-Za-z0-9_$]+,[A-Za-z0-9_$]+,\"wrong\"\\),children:)\"No, it was wrong\"",
+      "chinese": "$1\"不，拦错了\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(openFeedbackDialog\\(\"block_rating\"\\),children:)\"Add details\"",
+      "chinese": "$1\"补充说明\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Choose \\$\\{([A-Za-z0-9_$]+\\.name\\.replaceAll\\(\"_\",\" \"\\))\\} to send`",
+      "chinese": "`选择要发送的${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Choose tags to send\"",
+      "chinese": "\"选择要发送的标签\""
+    },
+    {
+      "original": "(title:[A-Za-z0-9_$]+\\?[A-Za-z0-9_$]+:)\"Choose a tag for this session\"",
+      "chinese": "$1\"为这个会话选择标签\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Your organization uses it to track costs.\"",
+      "chinese": "\"你所在的组织用它来追踪费用。\""
+    },
+    {
+      "original": "\"Couldn’t set your organization’s tags, so this message goes without them. Run /tags to add them to your next message.\"",
+      "chinese": "\"无法设置你所在组织的标签，因此这条消息不会带上标签。运行 /tags 可为下一条消息加上标签。\""
+    },
+    {
+      "original": "\"A tag your organization requires has no values yet, so this message goes without it.\"",
+      "chinese": "\"你所在组织要求的某个标签还没有任何值，因此这条消息不会带上它。\""
+    },
+    {
+      "original": "\"Your API key works here only after you approve it. Start the Claude Code CLI (install it if needed) in a terminal where ANTHROPIC_API_KEY is set, and approve the key it shows if that key is yours. If it doesn’t ask, turn on “Use custom API key” in its /config.\"",
+      "chinese": "\"你的 API 密钥要先经过批准才能在这里使用。请在已设置 ANTHROPIC_API_KEY 的终端中启动 Claude Code CLI（如有需要请先安装），如果它显示的密钥是你的，就批准它。如果它没有询问，请在它的 /config 中开启“Use custom API key”。\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} Then select Cancel and send your message again\\. Or sign in below\\.`",
+      "chinese": "`${$1}接着选择“取消”，再重新发送消息；或在下方登录。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(advice:)`\\$\\{([A-Za-z0-9_$]+)\\} Then send your message again\\.`",
+      "chinese": "$1`${$2}然后再重新发送消息。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Your sign-in ended. Sign in again to continue.\"",
+      "chinese": "\"你的登录已结束，请重新登录以继续。\""
+    },
+    {
+      "original": "`Subscribe to \\$\\{(JSON\\.stringify\\([A-Za-z0-9_$]+\\))\\} events from the MCP server \\$\\{(JSON\\.stringify\\([A-Za-z0-9_$]+\\))\\}\\?`",
+      "chinese": "`要订阅 MCP 服务器 ${$2} 的 ${$1} 事件吗？`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\([A-Za-z0-9_$]+,\\{inputs:[A-Za-z0-9_$]+,name:)\"Message\"",
+      "chinese": "$1\"消息\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\([A-Za-z0-9_$]+,\\{inputs:[A-Za-z0-9_$]+,name:)\"Request\"",
+      "chinese": "$1\"请求\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Scroll to the end of the \\$\\{([A-Za-z0-9_$]+)\\.toLowerCase\\(\\)\\} before approving it\\.`",
+      "chinese": "`请先滚动到${$1}结尾，再决定是否批准。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(className:[A-Za-z0-9_$]+\\.label,children:)\"Current\"\\}",
+      "chinese": "$1\"当前\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(className:[A-Za-z0-9_$]+\\.label,children:[A-Za-z0-9_$]+\\.replaces\\?)\"New\":\"Claude’s wording\"",
+      "chinese": "$1\"新的\":\"Claude 的措辞\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\([A-Za-z0-9_$]+\\)=>[A-Za-z0-9_$]+&&\\([A-Za-z0-9_$]+\\?)\"Open again\":`\\$\\{([A-Za-z0-9_$]+)\\} on claude\\.ai`\\)",
+      "chinese": "$1\"再次打开\":`在 claude.ai 上${$2}`)",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+===\"save\"\\?[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\?)\"Update\":\"(?:Add|加入|添加)\"(\\):[A-Za-z0-9_$]+===\"undo\"\\?[A-Za-z0-9_$]+\\()\"Undo\"\\)",
+      "chinese": "$1\"更新\":\"添加\"$2\"撤销\")",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "waitingForAdd:\"Select Add in your browser to finish.\"",
+      "chinese": "waitingForAdd:\"请在浏览器中选择“Add”以完成。\""
+    },
+    {
+      "original": "waitingForUpdate:\"Select Update in your browser to finish.\"",
+      "chinese": "waitingForUpdate:\"请在浏览器中选择“Update”以完成。\""
+    },
+    {
+      "original": "waitingForUndo:\"Select Undo in your browser to finish.\"",
+      "chinese": "waitingForUndo:\"请在浏览器中选择“Undo”以完成。\""
+    },
+    {
+      "original": "\"This project’s memories moved to a Claude account, so Claude isn’t using this memory folder. See Settings on claude.ai, or /memory in a terminal.\"",
+      "chinese": "\"这个项目的记忆已移到 Claude 账户，因此 Claude 没有使用这个记忆文件夹。请查看 claude.ai 上的设置，或在终端中运行 /memory。\""
+    },
+    {
+      "original": "`\\$\\{(Math\\.round\\([A-Za-z0-9_$]+\\))\\}% of context remaining\\$\\{([A-Za-z0-9_$]+)\\?\"\":\" until auto-compact\"\\}\\.`",
+      "chinese": "`${$1}% 的剩余上下文空间${$2?\"\":\"，用尽后将自动压缩 (auto-compact)\"}。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Send /rewind to go back, or start a new session.\"",
+      "chinese": "\"发送 /rewind 回到之前的状态，或开始新会话。\""
+    },
+    {
+      "original": "`It will be dropped if it waits too long \\(5 minutes by default\\)\\.\\nTo deliver messages without review, \\$\\{([A-Za-z0-9_$]+)\\}\\. Claude may then act on messages before you have read them\\.\\nTo make later messages wait longer instead, set \"dialogExpiry\" to \"10m\" or \"never\" in that file\\.`",
+      "chinese": "`等待太久（默认 5 分钟）就会被丢弃。\n若要不经审核直接转交消息，请${$1}。这样 Claude 可能在你读到消息之前就依消息行动。\n若想让之后的消息等久一点，请在同一个文件里把 \"dialogExpiry\" 设为 \"10m\" 或 \"never\"。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`This session or the sender bypasses permission prompts and the other does not, so Claude hasn\\'t seen it\\. \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`这个会话与发送方之中，一方跳过权限询问、另一方没有，因此 Claude 还没看到这条消息。${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`This session bypasses permission prompts and the sender did not state its permission mode, so Claude hasn\\'t seen it\\. \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`这个会话跳过权限询问，而发送方没有说明它的权限模式，因此 Claude 还没看到这条消息。${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Your \"crossSessionInbound\" setting is \"hold\", so Claude hasn\\'t seen it\\.\\nTo deliver messages without review, \\$\\{([A-Za-z0-9_$]+)\\}\\. Claude may then act on messages before you have read them\\.`",
+      "chinese": "`你的 \"crossSessionInbound\" 设置是 \"hold\"，因此 Claude 还没看到这条消息。\n若要不经审核直接转交消息，请${$1}。这样 Claude 可能在你读到消息之前就依消息行动。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`This project sets \"crossSessionInbound\" to \"hold\" in \\.claude/settings\\.json or \\.claude/settings\\.local\\.json, so Claude hasn\\'t seen it\\. A project can be stricter than your own setting\\.\\nTo deliver messages without review, remove that setting there and \\$\\{([A-Za-z0-9_$]+)\\}\\. Claude may then act on messages before you have read them\\.`",
+      "chinese": "`这个项目在 .claude/settings.json 或 .claude/settings.local.json 中把 \"crossSessionInbound\" 设为 \"hold\"，因此 Claude 还没看到这条消息。项目设置可以比你自己的设置更严格。\n若要不经审核直接转交消息，请先从那里移除这个设置，再${$1}。这样 Claude 可能在你读到消息之前就依消息行动。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Your organization set \"crossSessionInbound\" to \"hold\", so Claude hasn't seen it. Ask your admin to change that setting.`",
+      "chinese": "`你所在的组织把 \"crossSessionInbound\" 设为 \"hold\"，因此 Claude 还没看到这条消息。请向管理员要求修改这个设置。`"
+    },
+    {
+      "original": "`Your user settings, this project's settings, or --settings has an unrecognized \"crossSessionInbound\" value, so Claude hasn't seen it.\nSet that value to \"accept\", \"hold\", or \"refuse\".`",
+      "chinese": "`你的用户设置、这个项目的设置或 --settings 中有无法识别的 \"crossSessionInbound\" 值，因此 Claude 还没看到这条消息。\n请把它设为 \"accept\"、\"hold\" 或 \"refuse\"。`"
+    },
+    {
+      "original": "`Claude hasn't seen it. The \"crossSessionInbound\" setting controls which messages are held.`",
+      "chinese": "`Claude 还没看到这条消息。哪些消息会被拦下，由 \"crossSessionInbound\" 设置决定。`"
+    },
+    {
+      "original": "(text:)`\\$\\{([A-Za-z0-9_$]+)\\} for your review\\.`",
+      "chinese": "$1`${$2}，等你审核。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"denied\":return)\": you denied it\"",
+      "chinese": "$1\"：你拒绝了它\"",
       "regex": true,
       "flags": "g"
     },

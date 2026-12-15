@@ -1,8 +1,8 @@
 {
-  "version": "2.4.44",
+  "version": "2.4.45",
   "description": "Claude Code for VS Code 简体中文翻译规则",
   "locale": "zh-CN",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-15",
   "scanIgnore": [
     " new problem",
     "${Ige} A note or to-do in it may be someone else's: if doing one needs anything from outside this file, even something already in this chat, ask the user first.",
@@ -14642,6 +14642,184 @@
     {
       "original": "(case\"denied\":return)\": you denied it\"",
       "chinese": "$1\"：你拒绝了它\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`MCP server “\\$\\{([A-Za-z0-9_$]+)\\}” asks you to open a link`",
+      "chinese": "`MCP 服务器“${$1}”要求你打开链接`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"This site’s name may imitate another site.\"",
+      "chinese": "\"这个网站的名称可能在仿冒其他网站。\""
+    },
+    {
+      "original": "(onClick:\\(\\)=>[A-Za-z0-9_$]+\\(\\{action:\"accept\"\\}\\),children:)\"I’m done, continue\"\\}\\),([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\\{declines:!0,onClick:\\(\\)=>[A-Za-z0-9_$]+\\(\\{action:\"decline\"\\}\\),children:)\"Decline\"",
+      "chinese": "$1\"我已完成，继续\"}),$2\"拒绝\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`MCP server “\\$\\{([A-Za-z0-9_$]+)\\}” asks for your input`",
+      "chinese": "`MCP 服务器“${$1}”需要你输入信息`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(return [A-Za-z0-9_$]+===\"resolve\"\\?)\"Resolve as you\":([A-Za-z0-9_$]+===\"summary\"\\|\\|[A-Za-z0-9_$]+===\"reply\"&&[A-Za-z0-9_$]+===void 0\\?)\"Comment as you\":([A-Za-z0-9_$]+===\"rerun\"\\?)\"Re-run as you\":\"Reply as you\"",
+      "chinese": "$1\"以你的身份标记为已解决\":$2\"以你的身份评论\":$3\"以你的身份重新运行\":\"以你的身份回复\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\[\"Resolve thread \",([A-Za-z0-9_$]+),\" on \",([A-Za-z0-9_$]+),\", as you\\?\"\\]",
+      "chinese": "[\"要以你的身份在 \",$2,\" 上将讨论 \",$1,\" 标记为已解决吗？\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\[\"Run \",([A-Za-z0-9_$]+),\" again on \",([A-Za-z0-9_$]+),\", as you\\?\"\\]",
+      "chinese": "[\"要以你的身份在 \",$2,\" 上重新运行 \",$1,\" 吗？\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+=[A-Za-z0-9_$]+===void 0\\?)\"Comment\":\"Reply\"(;return [A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\\{children:\\[[A-Za-z0-9_$]+\\(\"div\",\\{className:[A-Za-z0-9_$]+\\.permissionRequestHeader,children:\\[)\"Post this \",([A-Za-z0-9_$]+)\\.toLowerCase\\(\\),\" on \",([A-Za-z0-9_$]+),\", as you\\?\"\\]",
+      "chinese": "$1\"评论\":\"回复\"$2\"要以你的身份在 \",$4,\" 上发布这条\",$3,\"吗？\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(shown:)\"Older messages shown\",(none:)\"Older messages aren’t saved in this session\",(failed:)\"Couldn’t load older messages\\. Try again\\.\"",
+      "chinese": "$1\"已显示较早的消息\",$2\"这个会话没有保存较早的消息\",$3\"无法加载较早的消息，请再试一次。\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(===\"loading\"\\?)\"Loading older messages…\":\"Show older messages\"",
+      "chinese": "$1\"正在加载较早的消息…\":\"显示较早的消息\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"No changes found. Shell commands aren’t tracked.\"",
+      "chinese": "\"未找到更改。Shell 命令的更改不会被跟踪。\""
+    },
+    {
+      "original": "\\[([A-Za-z0-9_$]+\\.skippedForFailedBackup),\" \",[A-Za-z0-9_$]+\\(\\1,\"file\"\\),\" won’t be restored or deleted, because a backup failed\\.\"\\]",
+      "chinese": "[$1,\" 个文件因为备份失败，不会被还原或删除。\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"More files would change than were listed. Open Rewind again to see them.\"",
+      "chinese": "\"会更改的文件比列出的还多。请重新打开回溯查看。\""
+    },
+    {
+      "original": "\"the tracked path is (or became) a link or other non-regular file, its directory changed since the checkpoint, it is on another computer and the session was resumed, it is behind a link in a folder that sandboxed commands can write, its backup could not be safely read, or a file could not be backed up (files created since may be kept too)\"",
+      "chinese": "\"其路径是（或后来变成）链接或其他非常规文件、所在文件夹在检查点之后有变动、文件在另一台电脑上而会话是恢复进行的、路径途经的链接位于沙箱命令可写入的文件夹里、备份无法安全读取，或是有文件无法备份（之后创建的文件也可能会保留）\""
+    },
+    {
+      "original": "\"This folder’s memories moved to a Claude account, so Claude isn’t using the local files. See Settings on claude.ai, or /memory in a terminal.\"",
+      "chinese": "\"这个文件夹的记忆已移到 Claude 账户，因此 Claude 没有使用本地文件。请查看 claude.ai 上的设置，或在终端中运行 /memory。\""
+    },
+    {
+      "original": "\"Allowing lets Claude try again.\"",
+      "chinese": "\"允许后，Claude 会再试一次。\""
+    },
+    {
+      "original": "`Claude is requesting permission to \\$\\{([^{}]*)\\}\\.\\$\\{([A-Za-z0-9_$]+)\\.isNonBlocking\\?` \\$\\{([A-Za-z0-9_$]+)\\}`:\"\"\\}`",
+      "chinese": "`Claude 正在请求${$1}的权限。${$2.isNonBlocking?`${$3}`:\"\"}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(foot:[A-Za-z0-9_$]+>=0&&)`To allow it, add a permission rule for \\$\\{([A-Za-z0-9_$]+)\\}\\.`",
+      "chinese": "$1`若要允许，请为 ${$2} 添加权限规则。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`This server \\$\\{([A-Za-z0-9_$]+\\.waits\\.value)\\?\"needs\":\"needed\"\\} you to sign in\\.`",
+      "chinese": "`这个服务器${$1?\"需要\":\"之前需要\"}你登录。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(children:)`A hook blocked \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "$1`钩子拦下了${$2===\"a background message\"?\"一条后台消息\":\"这条提示\"}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Prompt cache expires in about \\$\\{([A-Za-z0-9_$]+)\\} min\\.`",
+      "chinese": "`提示缓存约 ${$1} 分钟后过期。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"After that, your next message can be slower and cost more.\"",
+      "chinese": "\"之后，你的下一条消息可能会比较慢、费用也比较高。\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} · Session label: \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`${$1} · 会话阶段标签：${$2}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\?)\"Listening…\":\"Starting…\"",
+      "chinese": "$1\"聆听中…\":\"正在启动…\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(parked:)\"Waiting on background work\"",
+      "chinese": "$1\"正在等待后台工作\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`This path can\\'t be @-mentioned, because Claude Code would read it as a different mention: \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "`无法 @ 提及这个路径，因为 Claude Code 会把它当成另一个提及：${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.seconds\\))\\} · until \\$\\{([A-Za-z0-9_$]+\\.time)\\}`",
+      "chinese": "`${$1} · 直到 ${$2}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "label:\"Command\",children:([A-Za-z0-9_$]+\\(\"span\",\\{ref:[A-Za-z0-9_$]+,\"data-count\":\"\",\"data-request\":\"\",\"data-command-fold\":[A-Za-z0-9_$]+\\?\\?\"\",\"data-below-status\":[A-Za-z0-9_$]+\\|\\|void 0,children:\\[)\"Command\",",
+      "chinese": "label:\"指令\",children:$1\"命令\",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(label:`\\$\\{([A-Za-z0-9_$]+)\\}\\$\\{/\\[\\.\\?!\\]\\$/\\.test\\(\\2\\)\\?\"\":)\"\\.\"\\} Full text`",
+      "chinese": "$1\"。\"}完整内容`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(role:\"group\",\"aria-label\":`\\$\\{[A-Za-z0-9_$]+\\?)\"Stopped: \":([A-Za-z0-9_$]+\\?)\"Not applied: \"",
+      "chinese": "$1\"已停止：\":$2\"未应用：\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(&&![A-Za-z0-9_$]+\\?)\"New file\":\"Text of\"\\} \\$\\{([A-Za-z0-9_$]+)\\}`:`Diff of \\$\\{\\2\\}: \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\))\\}`",
+      "chinese": "$1\"新文件\":\"文件内容\"}：${$2}`:`${$2} 的差异：${$3}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(tagListingFailed===!0\\?)`\\$\\{([A-Za-z0-9_$]+)\\} may already be at the latest version; its released versions couldn\\'t be checked\\.`",
+      "chinese": "$1`${$2} 可能已是最新版本；无法检查它已发布的版本。`",
       "regex": true,
       "flags": "g"
     },

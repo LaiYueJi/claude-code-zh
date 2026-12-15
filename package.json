@@ -300,7 +300,7 @@
   },
   "scripts": {
     "verify": "node scripts/verify-release.js",
-    "build": "npm run verify && vsce package --no-dependencies"
+    "build": "npm run verify && vsce package --no-dependencies && node scripts/prune-vsix.js"
   },
   "devDependencies": {
     "@vscode/vsce": "^3.7.1"

@@ -303,6 +303,6 @@
     "build": "npm run verify && vsce package --no-dependencies && node scripts/prune-vsix.js"
   },
   "devDependencies": {
-    "@vscode/vsce": "^3.7.1"
+    "@vscode/vsce": "^4.1.1"
   }
 }

@@ -1,6 +1,6 @@
 name: Release VSIX
 
-# 推送 v* 標籤時：驗證 → 打包 .vsix → 發佈到對應的 GitHub Release。
+# 推送 v* 標籤時：驗證 → 打包 .vsix → 發佈到對應的 GitHub Release → 上架 VS Code 商店。
 # 也可手動觸發（workflow_dispatch），用來重跑某個既有標籤的發佈。
 on:
   push:
@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # 上架商店用的「受信任發佈」（OIDC）要向 GitHub 取身分權杖
 
 jobs:
   release:
@@ -27,7 +28,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22" # vsce 4.x 需要 Node 22 以上
           cache: npm
 
       - name: 由標籤推導版本號
@@ -50,6 +51,13 @@ jobs:
       - name: 打包 VSIX
         run: npx @vscode/vsce package --no-dependencies -o "claude-code-zh-${{ steps.ver.outputs.version }}.vsix"
 
+      - name: 保留 VSIX 為建置產物
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-code-zh-${{ steps.ver.outputs.version }}
+          path: claude-code-zh-*.vsix
+          if-no-files-found: error
+
       - name: 發佈 Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -69,9 +77,12 @@ jobs:
           fi
           gh release upload "$TAG" "$VSIX" --clobber --repo "$GITHUB_REPOSITORY"
 
-      - name: 保留 VSIX 為建置產物
-        uses: actions/upload-artifact@v4
-        with:
-          name: claude-code-zh-${{ steps.ver.outputs.version }}
-          path: claude-code-zh-*.vsix
-          if-no-files-found: error
+      # 上架 VS Code 商店：受信任發佈（OIDC），以 GitHub 身分換取 15 分鐘的臨時憑證，不存任何權杖。
+      # 前提：商店發行者頁 → Trusted Publishing 已建立原則
+      #       （Repository owner＝LaiYueJi、Repository＝claude-code-zh、Workflow＝release.yml、Environment 留空）。
+      # 指定 vsce 4.x：手動重跑舊標籤時，該標籤的 package-lock 可能還是不支援 --oidc 的 3.x。
+      # --skip-duplicate：該版本已在商店上時直接略過，重跑不會失敗。
+      - name: 上架 VS Code 商店
+        env:
+          VSIX: claude-code-zh-${{ steps.ver.outputs.version }}.vsix
+        run: npx --yes @vscode/vsce@^4.1.1 publish --oidc --skip-duplicate --packagePath "$VSIX"

@@ -36,10 +36,16 @@ const AUTO_RELOAD_GUARD_MS = 60 * 1000;
 const LITERAL_PROPS = ['title', 'placeholder', 'aria-label', 'ariaLabel', 'label', 'tooltip', 'heading', 'subheading', 'children', 'name'];
 // name 於 2.4.16 納入：對話階段清單的分組標題寫成 name:"Archived sessions"，掛在其他屬性上的掃描一條都看不到。
 // 代價是 Monaco 與 markdown 的內部識別字（blockQuote、cmd.id…）也掛在 name 上，因此 name 的值必須是詞組（含空白）才算文案。
-const PHRASE_ONLY_PROPS = new Set(['name']);
+const PHRASE_ONLY_PROPS = new Set(['name', 'description']);
 // 變數參照掃描（prop:變數名）額外納入 description：
 // Monaco 內嵌大量 description:"色彩說明…" 字面值會造成洪水，故 description 僅用於變數參照，靠片語過濾把關。
 const VAR_PROPS = LITERAL_PROPS.concat('description');
+// description 字面值於 2.4.46 起也掃：模式選單與命令選單的說明都寫成 description:"…"，
+// 不掃就一條都看不到（模式選單 6 條說明因此漏翻了很多版）。
+// Claude Code 2.1.332 起 Monaco 拆到 monaco.js，index.js 不再有那批色彩說明；
+// 仍內嵌 Monaco 的舊版（檔內有 editorWorkerService）照舊不掃，以免洪水。
+const DESC_PROP = 'description';
+const MONACO_MARK = 'editorWorkerService';
 // 會把文案直接當引數傳進去的介面函式：showNotification(`…`) 這類寫法不掛在屬性上，
 // 只認 prop: 一律看不到（2.1.229 的意見回饋提示即是如此）。
 const UI_CALLS = ['showNotification'];
@@ -993,7 +999,8 @@ function readArrayElements(span) {
  * 一律以「屬性名」為錨點，這是雜訊壓得住的關鍵：同樣的字串出現在其他位置不看。
  */
 function findPropValueStrings(translatedContent, results) {
-    const names = LITERAL_PROPS.map(p => p.replace(/-/g, '\\-')).join('|');
+    const props = translatedContent.includes(MONACO_MARK) ? LITERAL_PROPS : LITERAL_PROPS.concat(DESC_PROP);
+    const names = props.map(p => p.replace(/-/g, '\\-')).join('|');
     // 屬性名可能帶引號（"aria-label":"…"）；前方需為非識別字字元，以免 xxxLabel: 之類誤命中。
     // 另一種錨點是介面函式的引數位置（showNotification(…)），值的寫法與屬性完全相同，共用同一套解析。
     const re = new RegExp('(?<![A-Za-z0-9_$])(?:"?(' + names + ')"?\\s*:|(?:' + UI_CALLS.join('|') + ')\\s*\\()', 'g');

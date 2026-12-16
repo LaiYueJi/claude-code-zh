@@ -26,5 +26,6 @@ if (!stale.length) {
 }
 
 for (const f of stale) fs.unlinkSync(path.join(ROOT, f.name));
-console.log(`已刪除 ${stale.length} 個舊版 vsix（${stale[stale.length - 1].ver.join('.')}～${stale[0].ver.join('.')}）`);
+const oldest = stale[stale.length - 1].ver.join('.'), newest = stale[0].ver.join('.');
+console.log(`已刪除 ${stale.length} 個舊版 vsix（${oldest === newest ? oldest : `${oldest}～${newest}`}）`);
 console.log(`保留：${files.slice(0, KEEP).map(f => f.ver.join('.')).join('、')}`);

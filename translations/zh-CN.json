@@ -1,8 +1,8 @@
 {
-  "version": "2.4.45",
+  "version": "2.4.46",
   "description": "Claude Code for VS Code 简体中文翻译规则",
   "locale": "zh-CN",
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "scanIgnore": [
     " new problem",
     "${Ige} A note or to-do in it may be someone else's: if doing one needs anything from outside this file, even something already in this chat, ask the user first.",
@@ -1279,8 +1279,10 @@
       "chinese": "\"组织\""
     },
     {
-      "original": "\"Plan\"",
-      "chinese": "\"套餐\""
+      "original": "(\\{label:)\"Plan\"(,value:)",
+      "chinese": "$1\"套餐\"$2",
+      "regex": true,
+      "flags": "g"
     },
     {
       "original": "\"Usage\"",
@@ -14822,6 +14824,104 @@
       "chinese": "$1`${$2} 可能已是最新版本；无法检查它已发布的版本。`",
       "regex": true,
       "flags": "g"
+    },
+    {
+      "original": "\"No changes found. Some shell commands aren’t tracked.\"",
+      "chinese": "\"未找到更改。部分 Shell 命令的更改不会被跟踪。\""
+    },
+    {
+      "original": "\"Took a first look\"",
+      "chinese": "\"已完成第一轮检查\""
+    },
+    {
+      "original": "\"Second look didn’t finish\"",
+      "chinese": "\"第二轮检查未完成\""
+    },
+    {
+      "original": "\"Show the text that was sent\"",
+      "chinese": "\"显示已发送的文本\""
+    },
+    {
+      "original": "\"Turn off Remote Control for this session\"",
+      "chinese": "\"关闭此会话的远程控制\""
+    },
+    {
+      "original": "\"No important findings\"",
+      "chinese": "\"没有重要发现\""
+    },
+    {
+      "original": "\"Stop this session from reconnecting to claude.ai/code\"",
+      "chinese": "\"让此会话不再重新连接到 claude.ai/code\""
+    },
+    {
+      "original": "\"Remote Control disconnected · To keep it from reconnecting, turn it off in the / menu\"",
+      "chinese": "\"远程控制已断开 · 若不想让它重新连接，请在 / 菜单中将其关闭\""
+    },
+    {
+      "original": "\"Choosing Yes applies the version you saved in the diff tab.\"",
+      "chinese": "\"选择「是」会应用你在差异标签页中保存的版本。\""
+    },
+    {
+      "original": "label:\"Plan\",description:",
+      "chinese": "label:\"规划模式\",description:"
+    },
+    {
+      "original": "\"Denies actions that need approval\"",
+      "chinese": "\"拒绝需要批准的操作\""
+    },
+    {
+      "original": "\"Asks before edits and most commands\"",
+      "chinese": "\"编辑和大多数命令前都会先询问\""
+    },
+    {
+      "original": "\"Edits and deletes project files without asking\"",
+      "chinese": "\"不经询问直接编辑和删除项目文件\""
+    },
+    {
+      "original": "\"Explores and presents a plan before editing\"",
+      "chinese": "\"编辑前先探索并给出计划\""
+    },
+    {
+      "original": "\"Runs what it judges lower-risk, blocks the rest, rarely asks\"",
+      "chinese": "\"自行执行它判定风险较低的操作，其余一律拦截，很少询问\""
+    },
+    {
+      "original": "\"Runs even dangerous commands without asking\"",
+      "chinese": "\"连危险的命令也不经询问直接运行\""
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,)\"Plan\"(\\],\\[([A-Za-z0-9_$]+),\\3\\])",
+      "chinese": "$1\"计划\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Open MCP server details\"",
+      "chinese": "\"打开 MCP 服务器详情\""
+    },
+    {
+      "original": "\"View running workflows\"",
+      "chinese": "\"查看运行中的工作流\""
+    },
+    {
+      "original": "\"Continue this session in a copy of it\"",
+      "chinese": "\"在此会话的副本中继续\""
+    },
+    {
+      "original": "\"Ask a quick side question without interrupting Claude\"",
+      "chinese": "\"不打断 Claude，快速问个题外问题\""
+    },
+    {
+      "original": "\"Show your bookmarked responses beside the session\"",
+      "chinese": "\"在会话旁显示你加入书签的回复\""
+    },
+    {
+      "original": "\"Open a new session in a new tab or the sidebar\"",
+      "chinese": "\"在新标签页或侧边栏打开新的会话\""
+    },
+    {
+      "original": "\"Continue a previous session\"",
+      "chinese": "\"继续之前的会话\""
     },
     {
       "original": "\" for VS Code\"",

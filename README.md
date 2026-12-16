@@ -1,5 +1,11 @@
 # 🌏 Claude Code for VS Code 繁體／簡體中文語言包
 
+[![市集版本](https://vsmarketplacebadges.dev/version-short/LaiYueJi.claude-code-zh.svg?label=%E5%B8%82%E9%9B%86%E7%89%88%E6%9C%AC)](https://marketplace.visualstudio.com/items?itemName=LaiYueJi.claude-code-zh)
+[![安裝次數](https://vsmarketplacebadges.dev/installs-short/LaiYueJi.claude-code-zh.svg?label=%E5%AE%89%E8%A3%9D%E6%AC%A1%E6%95%B8)](https://marketplace.visualstudio.com/items?itemName=LaiYueJi.claude-code-zh)
+[![評分](https://vsmarketplacebadges.dev/rating-short/LaiYueJi.claude-code-zh.svg?label=%E8%A9%95%E5%88%86)](https://marketplace.visualstudio.com/items?itemName=LaiYueJi.claude-code-zh&ssr=false#review-details)
+[![GitHub 下載](https://img.shields.io/github/downloads/LaiYueJi/claude-code-zh/total?label=GitHub%20%E4%B8%8B%E8%BC%89)](https://github.com/LaiYueJi/claude-code-zh/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/LaiYueJi/claude-code-zh?label=Stars&style=flat)](https://github.com/LaiYueJi/claude-code-zh/stargazers)
+
 > 把 VS Code 裡 Claude Code 的英文介面換成中文。**繁體中文**與**簡體中文**各一套完整翻譯，自動跟隨系統語言，也可以隨時手動切換。
 
 Claude Code 的側邊欄、對話框、按鈕、通知原本全是英文。安裝這個擴充功能後，它們都會變成中文——不是機器轉換的簡繁互換，而是兩套分開處理、各自照該語系用語習慣的版本：
@@ -7,7 +13,7 @@ Claude Code 的側邊欄、對話框、按鈕、通知原本全是英文。安�
 - **繁體中文**：例如「外掛程式」「資料夾」「對話階段」「延伸思考」。
 - **簡體中文**：例如「插件」「文件夹」「会话」「扩展思考」。
 
-目前共 **3269 條**翻譯規則（繁簡各一套），涵蓋設定、權限、勾點、沙箱、記憶、外掛程式、用量統計等所有對話框；另有 **106 條**用於擴充主程式，翻譯「信任資料夾」對話框與由 VS Code 直接顯示的通知。
+目前共 **3293 條**翻譯規則（繁簡各一套），涵蓋設定、權限、勾點、沙箱、記憶、外掛程式、用量統計等所有對話框；另有 **106 條**用於擴充主程式，翻譯「信任資料夾」對話框與由 VS Code 直接顯示的通知。
 
 ## 🚀 安裝
 
@@ -112,7 +118,7 @@ A：可以。兩種語言共用同一份英文備份，切換時一律從英文�
 
 ```
 webview/index.js.bak（原始英文，基底）
-        │  前置規則 → 內建規則（依語言：zh-TW.json / zh-CN.json，各 3269 條）→ 後置規則
+        │  前置規則 → 內建規則（依語言：zh-TW.json / zh-CN.json，各 3293 條）→ 後置規則
         ▼
 webview/index.js（繁體或簡體中文）
 ```
@@ -143,6 +149,12 @@ Claude Code 幾乎每天改版，介面字串也跟著變。本擴充功能內�
 翻譯規則只會動「顯示用」的字串。程式拿來比較的值（例如工具識別字、狀態代碼、Monaco 編輯器的關鍵字表）一律保持英文，每次發版前都會跑一套行為不變式檢查，確認這些值沒有被誤翻。
 
 </details>
+
+## 📈 Star 趨勢
+
+覺得好用的話，歡迎到右上角按個 ⭐，讓更多人找到這個語言包。
+
+[![Star 趨勢圖](https://api.star-history.com/svg?repos=laiyueji/claude-code-zh&type=Date)](https://star-history.com/#LaiYueJi/claude-code-zh&Date)
 
 ## 📄 授權
 

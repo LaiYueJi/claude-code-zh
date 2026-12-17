@@ -7,6 +7,9 @@ const BackupManager = require('./lib/backup');
 const ConfigManager = require('./lib/config');
 const { LANGUAGES, ALL_MARKERS, getStrings } = require('./lib/i18n');
 const { Updater, RELEASE_PAGE, MARKETPLACE_PAGE } = require('./lib/updater');
+const { sectionsBetween, summaryOf, renderSections, readBundledChangelog, CHANGELOG_URL } = require('./lib/changelog');
+const { compareVersion } = require('./lib/pack');
+const path = require('path');
 
 // globalState 鍵
 const KEY_RESTORED = 'manuallyRestored';   // 使用者手動還原成原版 → 不再自動套用
@@ -17,6 +20,8 @@ const KEY_SEEN_UNTRANSLATED = 'seenUntranslated'; // 上次掃描時已知的漏
 const KEY_LAST_UPDATE_CHECK = 'lastUpdateCheck';  // 上次線上檢查更新的時間戳
 const KEY_SKIPPED_VERSION = 'skippedExtVersion';  // 使用者選擇略過的擴充功能版本
 const KEY_LAST_AUTO_RELOAD = 'lastAutoReload';    // 上次自動重載介面的時間戳（防無限重載）
+const KEY_OWN_VERSION = 'lastOwnVersion';         // 上次啟動時本擴充功能的版本（偵測市集自動更新）
+const KEY_CHANGELOG_SEEN = 'changelogShownFor';   // 已經用通知告知過的最新版本（同一版只通知一次）
 // ── 擴充主程式（extension.js）翻譯的狀態 ──
 // 改壞主程式會讓 Claude Code 整個無法啟用，所以寫入前後都要留下痕跡：
 // PENDING 記著「這次改寫還沒驗證過」，下次啟動時確認 Claude Code 能不能啟用；
@@ -102,6 +107,8 @@ function detectAppliedLanguage(content) {
 async function activate(context) {
     console.log('Claude Code 中文化擴充功能已啟用');
     extContext = context;
+    // 稍後的自動套用會改寫這個簽章，先記下來：舊版沒記錄擴充功能版本，要靠它得知更新前是哪一版
+    const prevSignature = context.globalState.get(KEY_LAST_TRANSLATION);
 
     const config = new ConfigManager();
     const locator = new Locator(config);
@@ -177,6 +184,11 @@ async function activate(context) {
     register('claudeCodeZh.resetTranslationPack', () =>
         resetTranslationPack(updater, locator, translator, backup, config));
 
+    register('claudeCodeZh.showChangelog', () => {
+        const own = getOwnVersion(), pack = translator.getPackVersion();
+        return showChangelog(updater, config, '', pack && compareVersion(pack, own) > 0 ? pack : own);
+    });
+
     // 主程式翻譯壞掉被自動停用後，用這個指令解除停用再試一次
     register('claudeCodeZh.retryHostTranslation', async () => {
         const s = S(config);
@@ -236,8 +248,10 @@ async function activate(context) {
         }, 2000);
     }
 
-    // ── 啟動後靜默檢查線上更新（翻譯包／擴充功能新版） ──
-    setTimeout(() => {
+    // ── 啟動後：擴充功能本身更新過就告知更新內容，再靜默檢查線上更新（翻譯包／擴充功能新版） ──
+    // 順序不能反：先記下「這一版已通知」，線上翻譯包若是同一版就不會再跳一次
+    setTimeout(async () => {
+        await notifyOwnUpdate(updater, config, prevSignature).catch(e => console.error(e));
         checkUpdates(updater, locator, translator, backup, config, true).catch(e => console.error(e));
     }, 8000);
 }
@@ -277,8 +291,15 @@ async function checkUpdates(updater, locator, translator, backup, config, quiet)
                     await applyTranslation(locator, translator, backup, config, true, true);
                     updateStatusBar(locator, backup, translator, config);
                 }
-                const choice = await vscode.window.showInformationMessage(
-                    s.updPackUpdated(result.from, result.to), s.btnReloadNow, s.btnLater);
+                await extContext.globalState.update(KEY_CHANGELOG_SEEN, result.to);
+                const summary = await changelogSummary(updater, config, result.to);
+                const msg = s.updPackUpdated(result.from, result.to, summary);
+                let choice = await vscode.window.showInformationMessage(msg, s.btnReloadNow, s.btnViewChanges, s.btnLater);
+                if (choice === s.btnViewChanges) {
+                    // 看完更新內容仍要重新載入才會生效，所以再問一次
+                    await showChangelog(updater, config, result.from, result.to);
+                    choice = await vscode.window.showInformationMessage(msg, s.btnReloadNow, s.btnLater);
+                }
                 if (choice === s.btnReloadNow) vscode.commands.executeCommand('workbench.action.reloadWindow');
             } else if (!quiet) {
                 vscode.window.showInformationMessage(s.updPackLatest(translator.getPackVersion()));
@@ -365,6 +386,88 @@ async function resetTranslationPack(updater, locator, translator, backup, config
     if (choice === s.btnReloadNow) vscode.commands.executeCommand('workbench.action.reloadWindow');
 }
 
+// ── 更新內容（CHANGELOG） ─────────────────────────────
+// 線上下載的那份放在記憶體裡，同一次啟動內按「查看更新內容」不必再下載一次
+let remoteChangelog = null;
+
+/**
+ * 取得含有指定版本的 CHANGELOG：內建那份有就直接用，沒有（翻譯包線上更新到較新版）才上網抓。
+ * 抓不到時回傳內建那份（可能沒有該版本）。
+ */
+async function loadChangelog(updater, version) {
+    const bundled = readBundledChangelog(extContext.extensionPath);
+    if (sectionsBetween(bundled, '', version).length) return bundled;
+    if (!remoteChangelog) remoteChangelog = await updater.fetchChangelog();
+    return remoteChangelog;
+}
+
+/** 通知用的一行摘要；更新紀錄只有繁體版，簡體介面不放摘要 */
+async function changelogSummary(updater, config, version) {
+    if (config.getEffectiveLanguage() !== 'zh-TW') return '';
+    try {
+        return summaryOf(sectionsBetween(await loadChangelog(updater, version), '', version)[0]);
+    } catch (e) {
+        return '';
+    }
+}
+
+/** 用 Markdown 預覽顯示 from（不含）到 to（含）的更新內容；取不到就開 GitHub 上的更新紀錄 */
+async function showChangelog(updater, config, from, to) {
+    const s = S(config);
+    let sections = [];
+    try {
+        sections = sectionsBetween(await loadChangelog(updater, to), from, to);
+        if (!sections.length) throw new Error(`CHANGELOG 沒有 ${to}`);
+    } catch (e) {
+        vscode.window.showWarningMessage(s.changelogFailed(e.message));
+        vscode.env.openExternal(vscode.Uri.parse(CHANGELOG_URL));
+        return;
+    }
+    const ranged = from && compareVersion(from, to) < 0;
+    const md = renderSections(sections, {
+        title: s.changelogTitle(ranged ? from : '', to),
+        note: s.changelogNote,
+        moreLabel: s.changelogMore,
+    });
+    const dir = extContext.globalStorageUri.fsPath;
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, 'changelog-view.md');
+    fs.writeFileSync(file, md, 'utf8');
+    const uri = vscode.Uri.file(file);
+    try {
+        await vscode.commands.executeCommand('markdown.showPreview', uri);
+    } catch (e) {
+        // 內建 Markdown 擴充功能被停用時退回直接開檔
+        await vscode.window.showTextDocument(uri, { preview: true });
+    }
+}
+
+/**
+ * 擴充功能本身更新過（通常是市集自動更新，VS Code 不會提示）→ 通知一次並提供「查看更新內容」。
+ * 第一次安裝、降版、或同一版已經由線上翻譯包更新通知過，都不再通知。
+ */
+async function notifyOwnUpdate(updater, config, prevSignature) {
+    const cur = getOwnVersion();
+    let prev = extContext.globalState.get(KEY_OWN_VERSION);
+    if (prev === cur) return;
+    await extContext.globalState.update(KEY_OWN_VERSION, cur);
+    // 2.4.47 以前沒記錄擴充功能版本：改從上次套用的翻譯包簽章（語言@版本#…）取得
+    if (!prev) prev = (/@(\d+(?:\.\d+)*)#/.exec(prevSignature || '') || [])[1];
+    if (!prev || compareVersion(cur, prev) <= 0) return;
+    if (config.get('showChangelogOnUpdate') === false) return;
+    const seen = extContext.globalState.get(KEY_CHANGELOG_SEEN);
+    if (seen && compareVersion(seen, cur) >= 0) return;
+    await extContext.globalState.update(KEY_CHANGELOG_SEEN, cur);
+
+    const s = S(config);
+    const from = seen && compareVersion(seen, prev) > 0 ? seen : prev;
+    const summary = await changelogSummary(updater, config, cur);
+    // 不 await 使用者的選擇：通知可能一直掛著，不能卡住後面的線上更新檢查
+    vscode.window.showInformationMessage(s.updExtUpdated(prev, cur, summary), s.btnViewChanges).then(choice => {
+        if (choice === s.btnViewChanges) showChangelog(updater, config, from, cur).catch(e => console.error(e));
+    });
+}
+
 /** 本擴充功能自身在 VS Code 中的擴充功能物件 */
 function getOwnExtension() {
     return (extContext && extContext.extension) || vscode.extensions.getExtension('LaiYueJi.claude-code-zh');
@@ -423,6 +526,7 @@ async function showQuickMenu(locator, translator, backup, config) {
         { label: '', kind: vscode.QuickPickItemKind.Separator },
         { label: s.menuCheckUpdateLabel, description: s.menuCheckUpdateDesc, cmd: 'claudeCodeZh.checkUpdate' },
         { label: s.menuResetPackLabel, description: s.menuResetPackDesc, cmd: 'claudeCodeZh.resetTranslationPack' },
+        { label: s.menuChangelogLabel, description: s.menuChangelogDesc, cmd: 'claudeCodeZh.showChangelog' },
         { label: '', kind: vscode.QuickPickItemKind.Separator },
         { label: s.menuPaletteLabel, description: s.menuPaletteDesc, cmd: 'claudeCodeZh.openCommandPalette' },
         { label: s.menuConfigLabel, description: s.menuConfigDesc, cmd: 'claudeCodeZh.openConfig' },

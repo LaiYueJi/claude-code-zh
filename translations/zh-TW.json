@@ -1,8 +1,8 @@
 {
-  "version": "2.4.46",
+  "version": "2.4.47",
   "description": "Claude Code for VS Code 繁體中文翻譯規則",
   "locale": "zh-TW",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "scanIgnore": [
     " new problem",
     "${Ige} A note or to-do in it may be someone else's: if doing one needs anything from outside this file, even something already in this chat, ask the user first.",
@@ -26,6 +26,7 @@
     "Claude Design",
     "Claude in Chrome",
     "Claude in Chrome [",
+    "Couldn't save \"Always deliver",
     "Ctrl",
     "Ctrl+D",
     "Cursor move argument object",
@@ -14922,6 +14923,188 @@
     {
       "original": "\"Continue a previous session\"",
       "chinese": "\"繼續先前的對話階段\""
+    },
+    {
+      "original": "\\[\"Delete \",([A-Za-z0-9_$]+)\\(([A-Za-z0-9_$]+),\"this memory\",\"these memories\"\\),\"\\?\"\\]",
+      "chinese": "[\"刪除\",$1($2,\"這則記憶\",\"這些記憶\"),\"？\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\[([A-Za-z0-9_$]+)\\(([A-Za-z0-9_$]+),\"It's\",\"They're\"\\),\" deleted from your Claude account, for every computer and cloud session that uses \",([A-Za-z0-9_$]+)\\(([A-Za-z0-9_$]+),\"it\",\"them\"\\),\"\\. Local copies on your computers stay\\.\"\\]",
+      "chinese": "[$1($2,\"這則記憶\",\"這些記憶\"),\"會從你的 Claude 帳戶刪除，使用\",$3($4,\"它\",\"它們\"),\"的所有電腦與雲端對話階段都將無法再使用。你電腦上的本機副本會保留。\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Check memory\"",
+      "chinese": "\"查看記憶\""
+    },
+    {
+      "original": "\"Check chat memory\"",
+      "chinese": "\"查看對話記憶\""
+    },
+    {
+      "original": "\"Read memory\"",
+      "chinese": "\"讀取記憶\""
+    },
+    {
+      "original": "\"Read chat memory\"",
+      "chinese": "\"讀取對話記憶\""
+    },
+    {
+      "original": "\"Update memory\"",
+      "chinese": "\"更新記憶\""
+    },
+    {
+      "original": "\"Check a preference\"",
+      "chinese": "\"查看偏好設定\""
+    },
+    {
+      "original": "\"Add to memory\"",
+      "chinese": "\"新增至記憶\""
+    },
+    {
+      "original": "[\"Delete memory\"]]",
+      "chinese": "[\"刪除記憶\"]]"
+    },
+    {
+      "original": "(\\.fileOpener\\.openContent\\([A-Za-z0-9_$]+,\\{tool:this\\.name,part:\"output\"\\}\\),children:)\"View\"",
+      "chinese": "$1\"檢視\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"1 task still running · Claude will continue when it finishes\"",
+      "chinese": "\"1 個背景工作仍在執行 · 完成後 Claude 就會繼續\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\.length\\} tasks still running · Claude will continue when one finishes`",
+      "chinese": "`${$1.length} 個背景工作仍在執行 · 其中一個完成後 Claude 就會繼續`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:([A-Za-z0-9_$]+)\\.command!==void 0\\?\"Run this command outside the sandbox\\?\":\\1\\.request!==void 0\\?\"Allow this request\\?\":",
+      "chinese": "children:$1.command!==void 0?\"要在沙箱外執行此指令嗎？\":$1.request!==void 0?\"允許此請求？\":",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "label:([A-Za-z0-9_$]+)\\.command!==void 0\\?\"Command\":\\1\\.request!==void 0\\?\"Request\":\"Host\"",
+      "chinese": "label:$1.command!==void 0?\"指令\":$1.request!==void 0?\"請求\":\"主機\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Checking whether a report can be sent…\"",
+      "chinese": "\"正在確認能否傳送報告…\""
+    },
+    {
+      "original": "\"Describe the issue\"",
+      "chinese": "\"描述問題\""
+    },
+    {
+      "original": "\"Nothing was sent. Read the notice in the form before you send again.\"",
+      "chinese": "\"未送出任何內容。請先閱讀表單中的說明，再重新送出。\""
+    },
+    {
+      "original": "\"No MCP servers loaded\"",
+      "chinese": "\"沒有載入任何 MCP 伺服器\""
+    },
+    {
+      "original": "\"Fix the config, then start a new session.\"",
+      "chinese": "\"請修正設定，然後開始新的對話階段。\""
+    },
+    {
+      "original": "([A-Za-z0-9_$]+)\\.hasQueueToPullBack\\?\"twice to stop\":\"to stop\"",
+      "chinese": "$1.hasQueueToPullBack?\"連按兩次停止\":\"停止\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:`Esc \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "children:`Esc 鍵：${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "{noAnswer:\"No answer\",declined:\"Declined\",sessionEnded:\"Session ended before an answer\",answered:\"Answered\",repliedInChat:\"Replied in chat\"}",
+      "chinese": "{noAnswer:\"未作答\",declined:\"已婉拒\",sessionEnded:\"對話階段在作答前結束\",answered:\"已作答\",repliedInChat:\"已在對話中回覆\"}"
+    },
+    {
+      "original": "\"Voice call connecting\":([A-Za-z0-9_$]+)\\.status===\"ending\"\\?void 0:\\1\\.status===\"reconnecting\"\\?`Voice call reconnecting\\$\\{\\1\\.muted\\?\", microphone muted\":\"\"\\}`:\\1\\.muted\\?\"Microphone muted\":\"Microphone on\"",
+      "chinese": "\"語音通話連線中\":$1.status===\"ending\"?void 0:$1.status===\"reconnecting\"?`語音通話重新連線中${$1.muted?\"，麥克風已靜音\":\"\"}`:$1.muted?\"麥克風已靜音\":\"麥克風已開啟\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\.set\\(([A-Za-z0-9_$]+),\"Opened\"\\);else if\\(([A-Za-z0-9_$]+)===!0\\)([A-Za-z0-9_$]+)\\.set\\(\\1,\"Created\"\\);else if\\(typeof ([A-Za-z0-9_$]+)===\"boolean\"\\)\\3\\.set\\(\\1,\\4\\?\"Updated\":\"Created\"\\)",
+      "chinese": ".set($1,\"已開啟\");else if($2===!0)$3.set($1,\"已建立\");else if(typeof $4===\"boolean\")$3.set($1,$4?\"已更新\":\"已建立\")",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\)return\"Opened\";return ([A-Za-z0-9_$]+)\\?\\.type_url\\?\"Created\":\\1\\?\\.url\\?\"Updated\":\"Saved\"\\}",
+      "chinese": ")return\"已開啟\";return $1?.type_url?\"已建立\":$1?.url?\"已更新\":\"已儲存\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Claude Code restarted after a crash.\"",
+      "chinese": "\"Claude Code 當機後已重新啟動。\""
+    },
+    {
+      "original": "\"Continuing the interrupted step.\"",
+      "chinese": "\"正在繼續被中斷的步驟。\""
+    },
+    {
+      "original": "\"Claude Code stopped unexpectedly and will try to continue. If it doesn’t, send a message.\"",
+      "chinese": "\"Claude Code 意外停止，正在嘗試繼續。如果沒有繼續，請送出一則訊息。\""
+    },
+    {
+      "original": "&&\"Installed elsewhere\"",
+      "chinese": "&&\"已在其他專案安裝\""
+    },
+    {
+      "original": "`Switched to \\$\\{([A-Za-z0-9_$]+)\\.displayName\\}`",
+      "chinese": "`已切換為 ${$1.displayName}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Switched to \\$\\{([A-Za-z0-9_$]+\\.modelName\\([A-Za-z0-9_$]+\\.slice\\([A-Za-z0-9_$]+\\.length\\)\\))\\}`",
+      "chinese": "`已切換為 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "shortLabel:([A-Za-z0-9_$]+)\\?\"Switched model\"",
+      "chinese": "shortLabel:$1?\"已切換模型\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"a queued action\"",
+      "chinese": "\"排入佇列的動作\""
+    },
+    {
+      "original": "`Didn’t run \\$\\{([A-Za-z0-9_$]+)\\.join\\(\", \"\\)\\}`",
+      "chinese": "`未執行：${$1.join(\"、\")}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(typeof ([A-Za-z0-9_$]+)===\"number\"\\?)`exit code \\$\\{\\2\\}`",
+      "chinese": "$1`結束代碼 ${$2}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\.op===\"remove\"\\?\"Removed from\":\"Saved to\"\\} \\$\\{([^{}]*)\\} settings\\. If the change isn’t shown yet, Claude Code is still re-reading its settings\\. Reopen this dialog to check\\.`",
+      "chinese": "`${$1.op===\"remove\"?\"已從\":\"已儲存到\"}${$2}設定${$1.op===\"remove\"?\"中移除\":\"\"}。若尚未看到變更，表示 Claude Code 仍在重新讀取設定；請重新開啟此對話框確認。`",
+      "regex": true,
+      "flags": "g"
     },
     {
       "original": "\" for VS Code\"",

@@ -104,8 +104,9 @@ const checks = [
     ['值', keepOpt('.includes("not available in a cloud-hosted session")'), '雲端對話階段比較值保持英文'],
     // 2.1.335 起句子改成 That … 開頭
     ['值', keepRx(/empty_remote_control_session:"(?:This|That) Remote Control session/g), '遠端控制訊息對照表保持英文（反查用）'],
-    ['值', keep('.startsWith("Browser extension is not connected:")'), 'Chrome 錯誤比對用的 CLI 原文保持英文'],
-    ['值', keep('.startsWith("Marketplace ")'), '外掛錯誤比對用的 CLI 原文保持英文'],
+    // 2.1.351 起這兩處比對都已移除（Chrome 錯誤改用代碼對照表），原文不存在就跳過
+    ['值', keepOpt('.startsWith("Browser extension is not connected:")'), 'Chrome 錯誤比對用的 CLI 原文保持英文'],
+    ['值', keepOpt('.startsWith("Marketplace ")'), '外掛錯誤比對用的 CLI 原文保持英文'],
     ['值', keep('"No conversation found with session ID:"') && keep('"Failed to resume session"'), '續接對話失敗的比對值保持英文'],
     ['值', keep('"Tool permission request failed"'), '工具權限錯誤的比對值保持英文'],
     ['值', keep('this.name="ActionFailed"'), '外掛操作錯誤的 Error.name 保持英文'],

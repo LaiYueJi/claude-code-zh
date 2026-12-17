@@ -13,7 +13,7 @@ Claude Code 的側邊欄、對話框、按鈕、通知原本全是英文。安�
 - **繁體中文**：例如「外掛程式」「資料夾」「對話階段」「延伸思考」。
 - **簡體中文**：例如「插件」「文件夹」「会话」「扩展思考」。
 
-目前共 **3293 條**翻譯規則（繁簡各一套），涵蓋設定、權限、勾點、沙箱、記憶、外掛程式、用量統計等所有對話框；另有 **106 條**用於擴充主程式，翻譯「信任資料夾」對話框與由 VS Code 直接顯示的通知。
+目前共 **3330 條**翻譯規則（繁簡各一套），涵蓋設定、權限、勾點、沙箱、記憶、外掛程式、用量統計等所有對話框；另有 **106 條**用於擴充主程式，翻譯「信任資料夾」對話框與由 VS Code 直接顯示的通知。
 
 ## 🚀 安裝
 
@@ -75,6 +75,7 @@ A：可以。兩種語言共用同一份英文備份，切換時一律從英文�
 | `claudeCodeZh.showNotifications` | `true` | 顯示操作完成通知 |
 | `claudeCodeZh.autoUpdateTranslations` | `true` | 自動線上更新翻譯包 |
 | `claudeCodeZh.checkExtensionUpdate` | `true` | 檢查擴充功能是否有新版本 |
+| `claudeCodeZh.showChangelogOnUpdate` | `true` | 擴充功能更新後（含市集自動更新）通知一次，可查看更新內容 |
 | `claudeCodeZh.scanOnUpdate` | `false` | Claude Code 更新後掃描尚未翻譯的字串（維護翻譯包用） |
 | `claudeCodeZh.translationSourceUrls` | `[]` | 翻譯包線上來源，留空用內建（raw → jsDelivr） |
 | `claudeCodeZh.claudeCodeExtensionId` | `Anthropic.claude-code` | Claude Code 擴充功能 ID |
@@ -107,6 +108,7 @@ A：可以。兩種語言共用同一份英文備份，切換時一律從英文�
 | 🧭 跳到未翻譯字串… | 在 `index.js` 中定位並開啟某個未翻譯字串 |
 | ⬆️ 檢查更新 | 向 GitHub 取得最新翻譯包，並檢查擴充功能新版本 |
 | 📦 還原為內建翻譯包 | 清除線上更新的快取，改用擴充功能內建版本 |
+| 📝 查看更新內容 | 顯示目前版本的更新紀錄 |
 | 🔎 開啟指令面板… | 等同 `Ctrl+Shift+P`，快速執行所有指令 |
 | ⚙️ 開啟設定 | 調整語言、自動套用、通知、自訂規則 |
 | ℹ️ 檢視狀態／說明 | 語言、版本、翻譯條數、檔案位置 |
@@ -118,7 +120,7 @@ A：可以。兩種語言共用同一份英文備份，切換時一律從英文�
 
 ```
 webview/index.js.bak（原始英文，基底）
-        │  前置規則 → 內建規則（依語言：zh-TW.json / zh-CN.json，各 3293 條）→ 後置規則
+        │  前置規則 → 內建規則（依語言：zh-TW.json / zh-CN.json，各 3330 條）→ 後置規則
         ▼
 webview/index.js（繁體或簡體中文）
 ```

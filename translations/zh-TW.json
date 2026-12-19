@@ -1,13 +1,14 @@
 {
-  "version": "2.4.47",
+  "version": "2.4.48",
   "description": "Claude Code for VS Code 繁體中文翻譯規則",
   "locale": "zh-TW",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-19",
   "scanIgnore": [
     " new problem",
     "${Ige} A note or to-do in it may be someone else's: if doing one needs anything from outside this file, even something already in this chat, ask the user first.",
     "${J}. This may or may not be related to the current task.",
     "${Sqt}. Anything it wrote at the end of that run was not delivered, because it gets one report until its background work ends. So the report does not answer the message you sent it.",
+    "${i}Blocked by the sandbox:",
     "${jI}: AbortError: Tool permission stream closed before response received",
     "${} Its unsent text is not shown.",
     "${}${}If you believe this capability is essential to complete the user's request, first try a safer method. Get as much of the rest of the task done as you can, then STOP and explain to the user what you were trying to do and why you need this permission. Let the user decide how to proceed.",
@@ -57,6 +58,7 @@
     "Pasted text",
     "Permission to use ${t} with command ${a} has been denied.",
     "PowerShell",
+    "PreToolUse",
     "Private Key",
     "Property 'weight' in key '${$}' must be a positive integer",
     "REPL",
@@ -15105,6 +15107,214 @@
       "chinese": "`${$1.op===\"remove\"?\"已從\":\"已儲存到\"}${$2}設定${$1.op===\"remove\"?\"中移除\":\"\"}。若尚未看到變更，表示 Claude Code 仍在重新讀取設定；請重新開啟此對話框確認。`",
       "regex": true,
       "flags": "g"
+    },
+    {
+      "original": "\"Allow Claude to use this socket?\"",
+      "chinese": "\"允許 Claude 使用這個通訊端？\""
+    },
+    {
+      "original": "label:([A-Za-z0-9_$]+)\\.command!==void 0\\?\"Command\":\\1\\.request!==void 0\\?\"Request\":\\1\\.socket!==void 0\\?\"Socket\":\"Host\"",
+      "chinese": "label:$1.command!==void 0?\"指令\":$1.request!==void 0?\"請求\":$1.socket!==void 0?\"通訊端\":\"主機\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "return\"Run outside the sandbox?\"",
+      "chinese": "return\"要在沙箱外執行嗎？\""
+    },
+    {
+      "original": "return\"Allow Docker? Its containers skip the sandbox\"",
+      "chinese": "return\"要允許 Docker 嗎？它的容器不受沙箱限制\""
+    },
+    {
+      "original": "`Allow \\$\\{([A-Za-z0-9_$]+)\\.field===\"request\"\\?\"this request\":\\1\\.words\\} in the sandbox\\?`",
+      "chinese": "`要在沙箱中允許${$1.field===\"request\"?\"此請求\":` ${$1.words} `}嗎？`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(onClick:\\(\\)=>[A-Za-z0-9_$]+\\(\\[[A-Za-z0-9_$]+\\]\\),children:)\"Always\"",
+      "chinese": "$1\"一律允許\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\.field===\"command\"\\?)\"Once\":([A-Za-z0-9_$]+)\\?(\"[^\"]*\"):\"Allow\"\\}",
+      "chinese": "$1\"僅此一次\":$2?$3:\"允許\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\{declines:!0,onClick:\\(\\)=>[A-Za-z0-9_$]+\\(!1\\),children:)\"Deny\"",
+      "chinese": "$1\"拒絕\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(«\\$\\{[A-Za-z0-9_$]+\\.split\\(`\\n`\\)\\.length-2\\}) blank lines»",
+      "chinese": "$1 個空白行»",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\?\"in all projects\":\"in this project\"\\);return\\[([A-Za-z0-9_$]+)===\"always\"\\?\"Always allowed\":\"Allowed\",",
+      "chinese": "?\"（所有專案）\":\"（此專案）\");return[$1===\"always\"?\"已一律允許\":\"已允許\",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\{always:([A-Za-z0-9_$]+),session:\"for this session\",once:\"once\"\\}",
+      "chinese": "{always:$1,session:\"（本次對話階段）\",once:\"（僅此一次）\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "return ([A-Za-z0-9_$]+)===\"domain\"\\?([A-Za-z0-9_$]+):`the \\$\\{\\1\\}`",
+      "chinese": "return $1===\"domain\"?$2:$1===\"command\"?\"此指令\":$1===\"request\"?\"此請求\":`此${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:\\[\"Blocked \",([A-Za-z0-9_$]+)\\(([A-Za-z0-9_$]+)\\.join\\(\", \"\\),\"«»\",!0\\)\\]",
+      "chinese": "children:[\"已封鎖 \",$1($2.join(\"、\"),\"«»\",!0)]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:\\[\"Blocked \",([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\),\"«»\",!0\\)),\" \",([A-Za-z0-9_$]+\\(\"button\",\\{type:\"button\",onClick:\\(\\)=>[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.isSandboxAskWanted\\),children:)\"Show\"\\}",
+      "chinese": "children:[\"已封鎖 \",$1,\" \",$2\"顯示\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\.length>0&&![A-Za-z0-9_$]+\\?)\\[\"a site\"\\]:\\[\\]",
+      "chinese": "$1[\"某個網站\"]:[]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`The sandbox blocked \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\)\\))\\}`",
+      "chinese": "`沙箱已封鎖 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"aria-description\":\"Shift+Tab goes to the request.\"",
+      "chinese": "\"aria-description\":\"按 Shift+Tab 可回到請求。\""
+    },
+    {
+      "original": ". Shift+Tab goes to the request.`",
+      "chinese": "。按 Shift+Tab 可回到請求。`"
+    },
+    {
+      "original": "\"Set what this artifact can use?\"",
+      "chinese": "\"要設定這個 Artifact 可使用的功能嗎？\""
+    },
+    {
+      "original": "\"Edit this artifact’s data?\"",
+      "chinese": "\"要編輯這個 Artifact 的資料嗎？\""
+    },
+    {
+      "original": "\"Read this artifact?\"",
+      "chinese": "\"要讀取這個 Artifact 嗎？\""
+    },
+    {
+      "original": "\"Delete this artifact?\"",
+      "chinese": "\"要刪除這個 Artifact 嗎？\""
+    },
+    {
+      "original": "\"Save this artifact to claude.ai?\"",
+      "chinese": "\"要將這個 Artifact 儲存到 claude.ai 嗎？\""
+    },
+    {
+      "original": "\"aria-label\":\"Unsent text\"",
+      "chinese": "\"aria-label\":\"尚未送出的文字\""
+    },
+    {
+      "original": "label:\"Copy unsent text\"",
+      "chinese": "label:\"複製尚未送出的文字\""
+    },
+    {
+      "original": "\"You have unsent text from earlier. Press Up in the empty message box to bring it back.\"",
+      "chinese": "\"你有稍早尚未送出的文字。在空白的訊息框按 ↑ 鍵即可取回。\""
+    },
+    {
+      "original": "let ([A-Za-z0-9_$]+)=([A-Za-z0-9_$]+)\\.trim\\(\\)\\?\" To keep the unsent text in this notice, copy it now\\.\":\"\";return`\\$\\{([A-Za-z0-9_$]+)\\(\\)\\} Your most recent messages may not have reached Claude\\.\\$\\{\\1\\} \\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "let $1=$2.trim()?\"若要保留這則提示中尚未送出的文字，請現在複製。\":\"\";return`${$3()}你最近送出的訊息可能沒有送達 Claude。${$1}${$4}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Anthropic Console (API key)\"",
+      "chinese": "\"Anthropic 主控台（API 金鑰）\""
+    },
+    {
+      "original": "\\[([A-Za-z0-9_$]+)\\?\"Legacy\\.\":\"Pay for API usage\\.\",\" Creates an API key in your organization’s Claude Code workspace\\.\"\\]",
+      "chinese": "[$1?\"舊版方式。\":\"按 API 使用量付費。\",\"會在你組織的 Claude Code 工作區建立一把 API 金鑰。\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Pay for API usage\"",
+      "chinese": "\"按 API 使用量付費\""
+    },
+    {
+      "original": "sentence:\"Nothing was sent: This session can’t continue on your current sign-in. You can sign in with the account or API key it belongs to, or start a new session. A copy sends this session’s earlier messages with your current sign-in, and its organization’s admins may be able to read them.\"",
+      "chinese": "sentence:\"沒有送出任何內容：這個對話階段無法用你目前的登入繼續。你可以改用它所屬的帳戶或 API 金鑰登入，或開始新的對話階段。複製一份會用你目前的登入送出這個對話階段較早的訊息，而該登入所屬組織的管理員可能可以讀取這些訊息。\""
+    },
+    {
+      "original": "label:([A-Za-z0-9_$]+)\\?`\\$\\{\\1\\}, command and output`:\"Command\"",
+      "chinese": "label:$1?`${$1}，指令與輸出`:\"指令\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "meaning:\"condition_false\",label:\"Condition is false\"",
+      "chinese": "meaning:\"condition_false\",label:\"條件不成立\""
+    },
+    {
+      "original": "meaning:\"files_differ\",label:\"Files differ\"",
+      "chinese": "meaning:\"files_differ\",label:\"檔案不同\""
+    },
+    {
+      "original": "[\" \",\"on branch \",",
+      "chinese": "[\" \",\"位於分支 \","
+    },
+    {
+      "original": "title:`Click or drag to set \\$\\{([A-Za-z0-9_$]+)\\.toLowerCase\\(\\)\\} level`",
+      "chinese": "title:`點擊或拖曳以設定${$1.toLowerCase()}等級`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "{cwd:\"Working folder\",peer_address:\"Messaging address\",session_kind:\"Session type\"}",
+      "chinese": "{cwd:\"工作資料夾\",peer_address:\"訊息位址\",session_kind:\"對話階段類型\"}"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\.length\\} sessions`",
+      "chinese": "`${$1.length} 個對話階段`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\{id:\"voice-call\",title:)\"Talk with Claude out loud\",text:\"Say what you need\\. Claude does the work and tells you the result\\.\"\\}",
+      "chinese": "$1\"和 Claude 語音通話\",text:\"說出你的需求，Claude 會完成工作並告訴你結果。\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\"data-link-button\":\"\",onClick:[A-Za-z0-9_$]+,children:)\"Show logs\"",
+      "chinese": "$1\"顯示記錄\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "title:\"This marketplace isn't added.\",message:\"Add it on the Marketplaces tab, then install the plugin.\"",
+      "chinese": "title:\"尚未加入這個市集。\",message:\"請先在「市集」分頁加入它，再安裝外掛程式。\""
+    },
+    {
+      "original": "case\"cut_short\":return\"The end of your dictation may be missing.\"",
+      "chinese": "case\"cut_short\":return\"聽寫的結尾可能沒有收錄到。\""
     },
     {
       "original": "\" for VS Code\"",

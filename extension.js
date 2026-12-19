@@ -117,6 +117,8 @@ async function activate(context) {
     const updater = new Updater(config, context);
     // 線上更新的翻譯包存在 globalStorage；比內建版新時由 Translator 自動改用
     translator.setCacheDir(updater.getCacheDir());
+    pretranslateDeps = { locator, translator, backup, config };
+    watchClaudeUpdates(context, config);
 
     outputChannel = vscode.window.createOutputChannel(S(config).outputChannel);
     context.subscriptions.push(outputChannel);
@@ -206,6 +208,7 @@ async function activate(context) {
             config.get('claudeCodeExtensionId') || 'Anthropic.claude-code'
         );
         if (!claudeExt) return;
+        schedulePretranslate();
         if (config.get('autoApplyOnUpdate') && !context.globalState.get(KEY_RESTORED)) {
             setTimeout(async () => {
                 const applied = await applyTranslation(locator, translator, backup, config, true, true);
@@ -241,6 +244,8 @@ async function activate(context) {
             const applied = await applyTranslation(locator, translator, backup, config, true, packChanged);
             // 主程式的文字由 VS Code 直接顯示，不必重載 webview，下次視窗重新載入就生效
             await applyHostTranslation(locator, translator, backup, config);
+            // 上次執行期間已下載、還沒翻到的新版（例如剛裝上這個功能，或下載時沒在監看）
+            schedulePretranslate(0);
             updateStatusBar(locator, backup, translator, config);
             await checkVersionChange(locator, translator, backup, config);
             // 這一刻才寫入檔案 → 視窗還原時載入的 Claude 介面必定還是套用前那份
@@ -624,6 +629,9 @@ async function applyTranslation(locator, translator, backup, config, silent = fa
 
         const translated = await translator.translate(baseContent);
 
+        // 已下載、還沒啟用的 Claude Code 新版也用同一份翻譯包（和語言）翻好，重開後才不會又是英文
+        schedulePretranslate();
+
         // 譯文與磁碟上的內容一模一樣 → 什麼都沒變，不必重寫也不必重載。
         // 強制重套（翻譯包簽章變了）常常落在這裡：簽章變了不代表產出會變。
         // 少了這道判斷，每次啟動都會「套用成功 → 自動重載視窗 → 再套用」無限輪迴。
@@ -653,6 +661,107 @@ async function applyTranslation(locator, translator, backup, config, silent = fa
         if (!silent) vscode.window.showErrorMessage(s.errApplyFail(error.message));
         console.error(error);
         return false;
+    }
+}
+
+// ── 預先翻譯背景下載好的 Claude Code 新版 ─────────────────
+//
+// VS Code 在背景更新擴充功能時，新版先解壓到擴充功能資料夾並寫進 extensions.json，
+// 要等下次重開（或重新啟動擴充功能）才換上。以前要等新版真的跑起來才翻譯，那時介面已經用英文載入，
+// 所以 Claude Code 每次更新（幾乎每天）之後重開，都得再重載一次介面。
+// 趁新版還沒啟用就先翻好它的 webview/index.js，重開後直接就是中文。
+// 只動 webview：主程式（extension.js）改寫要等那一版真的啟用才能驗證，仍在啟動時處理。
+
+let pretranslateDeps = null;     // activate() 時設定 { locator, translator, backup, config }
+let pretranslateTimer = null;
+const pretranslated = new Set(); // 這次執行期間已處理過的「資料夾｜翻譯包簽章」
+
+/** 下次會載入、但還沒在跑的 Claude Code（以 VS Code 的 extensions.json 為準）；沒有就回傳 null */
+function findPendingClaudeInstall(config) {
+    const id = config.get('claudeCodeExtensionId') || 'Anthropic.claude-code';
+    const running = vscode.extensions.getExtension(id);
+    if (!running) return null;
+    const dir = path.dirname(running.extensionPath);
+    let list;
+    try {
+        list = JSON.parse(fs.readFileSync(path.join(dir, 'extensions.json'), 'utf8'));
+    } catch (e) {
+        return null; // 舊版 VS Code 或特殊安裝方式沒有這個檔，就維持原本「啟用後才翻」
+    }
+    if (!Array.isArray(list)) return null;
+    const entry = list.find(e => e && e.identifier && String(e.identifier.id).toLowerCase() === id.toLowerCase());
+    if (!entry || !entry.version || !entry.relativeLocation) return null;
+    const runningVersion = running.packageJSON && running.packageJSON.version;
+    if (runningVersion && compareVersion(entry.version, runningVersion) <= 0) return null;
+    const folder = path.join(dir, entry.relativeLocation);
+    if (path.resolve(folder).toLowerCase() === path.resolve(running.extensionPath).toLowerCase()) return null;
+    // package.json 的版本對得上才算解壓完成
+    try {
+        const pkg = JSON.parse(fs.readFileSync(path.join(folder, 'package.json'), 'utf8'));
+        if (pkg.version !== entry.version) return null;
+    } catch (e) {
+        return null;
+    }
+    return { folder, version: entry.version };
+}
+
+async function pretranslatePending() {
+    if (!pretranslateDeps || !extContext) return false;
+    const { locator, translator, backup, config } = pretranslateDeps;
+    if (extContext.globalState.get(KEY_RESTORED)) return false;     // 使用者還原成原版了
+    if (config.get('autoApplyOnUpdate') === false) return false;    // 使用者不要更新後自動套用
+    try {
+        const pending = findPendingClaudeInstall(config);
+        if (!pending) return false;
+        const mainFile = locator.findMainFile(pending.folder);
+        if (!mainFile) return false;
+        const key = `${pending.folder}|${translator.getSignature()}`;
+        if (pretranslated.has(key)) return false;
+
+        if (config.get('createBackup') !== false && !backup.hasBackup(mainFile)) {
+            await backup.createBackup(mainFile);
+        }
+        let base = backup.readBackup(mainFile);
+        if (base == null) base = fs.readFileSync(mainFile, 'utf8');
+        const translated = await translator.translate(base);
+        pretranslated.add(key);
+        if (fs.readFileSync(mainFile, 'utf8') === translated) return false;
+        fs.writeFileSync(mainFile, translated, 'utf8');
+        console.log(`已預先翻譯尚未啟用的 Claude Code ${pending.version}`);
+        return true;
+    } catch (error) {
+        console.error('預先翻譯 Claude Code 新版失敗：', error);
+        return false;
+    }
+}
+
+/** 合併短時間內的多次觸發（安裝時 extensions.json 會連續改好幾次） */
+function schedulePretranslate(delay = 3000) {
+    clearTimeout(pretranslateTimer);
+    pretranslateTimer = setTimeout(() => { pretranslatePending().catch(e => console.error(e)); }, delay);
+}
+
+/** 監看擴充功能資料夾的 extensions.json：VS Code 裝好新版的那一刻就預先翻譯 */
+function watchClaudeUpdates(context, config) {
+    const running = vscode.extensions.getExtension(config.get('claudeCodeExtensionId') || 'Anthropic.claude-code');
+    if (!running) return;
+    const dir = path.dirname(running.extensionPath);
+    const listFile = path.join(dir, 'extensions.json');
+    const mtimeOf = () => { try { return fs.statSync(listFile).mtimeMs; } catch (e) { return 0; } };
+    let lastMtime = mtimeOf();
+    try {
+        const watcher = fs.watch(dir, { persistent: false }, (event, name) => {
+            if (name && name !== 'extensions.json') return;
+            // 只看修改時間：讀取檔案也可能觸發事件（存取時間），不擋的話會自己觸發自己
+            const now = mtimeOf();
+            if (now === lastMtime) return;
+            lastMtime = now;
+            schedulePretranslate();
+        });
+        watcher.on('error', e => console.warn('監看擴充功能資料夾失敗：', e));
+        context.subscriptions.push({ dispose: () => { clearTimeout(pretranslateTimer); watcher.close(); } });
+    } catch (error) {
+        console.warn('無法監看擴充功能資料夾，改成只在啟動與套用時檢查：', error);
     }
 }
 
@@ -781,14 +890,11 @@ function hasClaudePanelTabs() {
     return false;
 }
 
-async function reloadWebviews(config, auto = false) {
+async function reloadWebviews(config) {
     const s = S(config);
     if (hasClaudePanelTabs()) {
-        // 自動重載（autoReloadClaudeUi）不打斷使用者，直接換成視窗重新載入；手動按的則說明一句再問
-        if (!auto) {
-            const choice = await vscode.window.showWarningMessage(s.uiPanelNeedsWindow, s.btnReloadNow, s.btnLater);
-            if (choice !== s.btnReloadNow) return false;
-        }
+        // 有對話開在編輯器分頁 → 直接重新載入視窗（Claude 會把對話還原）。
+        // 以前手動按的會先跳通知再問一次，但通知幾秒後就自動收起，沒點到又得重按一次重載。
         vscode.commands.executeCommand('workbench.action.reloadWindow');
         return false;
     }
@@ -839,12 +945,15 @@ async function offerUiReload(locator, translator, backup, config) {
             return;
         }
         if (extContext) await extContext.globalState.update(KEY_LAST_AUTO_RELOAD, Date.now());
-        await reloadWebviews(config, true);
+        await reloadWebviews(config);
         updateStatusBar(locator, backup, translator, config);
         return;
     }
     if (config.get('showNotifications') === false) return;
-    const choice = await vscode.window.showInformationMessage(s.uiApplyPending, s.btnReloadUi, s.btnReloadNow, s.btnLater);
+    // 有對話開在編輯器分頁時只能重新載入視窗（就地重載會讓分頁變空白），只留這個按鈕
+    const choice = hasClaudePanelTabs()
+        ? await vscode.window.showInformationMessage(s.uiApplyPendingWindow, s.btnReloadNow, s.btnLater)
+        : await vscode.window.showInformationMessage(s.uiApplyPending, s.btnReloadUi, s.btnReloadNow, s.btnLater);
     if (choice === s.btnReloadUi) {
         await reloadWebviews(config);
         updateStatusBar(locator, backup, translator, config);
@@ -870,6 +979,13 @@ async function restoreOriginal(locator, backup, config) {
         // 主程式也改寫過就一起還原，否則會留下半套中文
         const hostFile = locator.findHostFile(claudePath);
         if (hostFile && backup.hasBackup(hostFile)) await backup.restoreBackup(hostFile);
+
+        // 已預先翻譯、還沒啟用的新版也還原，不然重開換上新版又變回中文
+        clearTimeout(pretranslateTimer);
+        const pending = findPendingClaudeInstall(config);
+        const pendingFile = pending && locator.findMainFile(pending.folder);
+        if (pendingFile && backup.hasBackup(pendingFile)) await backup.restoreBackup(pendingFile);
+        pretranslated.clear();
 
         // 記住「已還原」，讓啟動/更新時不再自動套用
         if (extContext) {

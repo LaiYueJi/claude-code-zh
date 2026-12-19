@@ -115,6 +115,10 @@ const checks = [
     ['值', keepOpt('["failed","blocked","need sign-in","needed sign-in"'), '工具結果狀態清單保持英文'],
     // 拿 startsWith 比對 CLI 送來的訊息開頭，再換成介面自己的說明
     ['值', keepOpt('"The window reloaded during plan mode","The editor restarted its extensions during plan mode"]'), '規劃模式中斷訊息的比對前綴保持英文'],
+    // 2.1.353：沙箱封鎖清單改寫進工具結果，之後用 /^Blocked by the sandbox:$/m 判斷，兩邊都要維持英文
+    ['值', keepOpt('Blocked by the sandbox:`') && keepOpt('/^Blocked by the sandbox:$|'), '沙箱封鎖標題與比對它的正規式保持英文'],
+    // 2.1.353：沙箱詢問的對象名稱拿 "Docker" 比對、詢問結果的期限值 once/session/always 拿來選字
+    ['值', keepOpt('==="Docker"') && keepOpt('?o:"once"}'), '沙箱詢問的比對值保持英文'],
 
     // ── 反查表：Object.keys(Ml).find((J)=>Ml[J]===$) 以值回推鍵，翻了反查就失效 ──
     ['值', keepRx(/empty_session:"(?:This session has no conversation|That cloud session has no messages) to open here yet./g), '工作階段無法開啟的反查表保持英文'],

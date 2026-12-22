@@ -1,8 +1,8 @@
 {
-  "version": "2.4.48",
+  "version": "2.4.49",
   "description": "Claude Code for VS Code 繁體中文翻譯規則",
   "locale": "zh-TW",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-22",
   "scanIgnore": [
     " new problem",
     "${Ige} A note or to-do in it may be someone else's: if doing one needs anything from outside this file, even something already in this chat, ask the user first.",
@@ -15317,6 +15317,1636 @@
       "chinese": "case\"cut_short\":return\"聽寫的結尾可能沒有收錄到。\""
     },
     {
+      "original": "\"Allow Claude to use this path?\"",
+      "chinese": "\"允許 Claude 使用這個路徑？\""
+    },
+    {
+      "original": "label:([A-Za-z0-9_$]+)\\.command!==void 0\\?\"Command\":\\1\\.request!==void 0\\?\"Request\":\\1\\.socket!==void 0\\?\"Socket\":\\1\\.file!==void 0\\?\"Path\":\"Host\"",
+      "chinese": "label:$1.command!==void 0?\"指令\":$1.request!==void 0?\"請求\":$1.socket!==void 0?\"通訊端\":$1.file!==void 0?\"路徑\":\"主機\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Claude Code: Voice call ended. Start a new call to continue.\"",
+      "chinese": "\"Claude Code：語音通話已結束。要繼續請重新開始通話。\""
+    },
+    {
+      "original": "\"Copy this session and choose where to continue\"",
+      "chinese": "\"複製這個對話階段，並選擇要在哪裡繼續\""
+    },
+    {
+      "original": "`Couldn’t open the session: ${",
+      "chinese": "`無法開啟對話階段：${"
+    },
+    {
+      "original": "\"The forked session wasn’t found.\"",
+      "chinese": "\"找不到分支出來的對話階段。\""
+    },
+    {
+      "original": "\"Where do you want to continue?\"",
+      "chinese": "\"要在哪裡繼續？\""
+    },
+    {
+      "original": "\"Fork and stay\"",
+      "chinese": "\"分支後留在這裡\""
+    },
+    {
+      "original": "\"Fork and move\"",
+      "chinese": "\"分支後切換過去\""
+    },
+    {
+      "original": "\"Your message won’t be sent. You’ll send it from the forked session.\"",
+      "chinese": "\"你的訊息不會送出，請到分支的對話階段再送出。\""
+    },
+    {
+      "original": "\"If you stay, the forked session works on your message in the background and can change files in this workspace. If you move, you’ll send it from there.\"",
+      "chinese": "\"選擇留在這裡時，分支的對話階段會在背景處理你的訊息，而且可以變更這個工作區的檔案；選擇切換過去時，則由你在那裡送出訊息。\""
+    },
+    {
+      "original": "\"Your forked session is ready.\"",
+      "chinese": "\"分支的對話階段已準備好。\""
+    },
+    {
+      "original": "\"Your forked session is ready. Open it here to send your message.\"",
+      "chinese": "\"分支的對話階段已準備好。請從這裡開啟並送出你的訊息。\""
+    },
+    {
+      "original": "\"Your message goes to your forked session. It runs in this window’s folder, not in this session’s worktree.\"",
+      "chinese": "\"你的訊息會送到分支的對話階段。它在這個視窗的資料夾中執行，不在這個對話階段的工作樹中。\""
+    },
+    {
+      "original": "\"Your message goes to your forked session.\"",
+      "chinese": "\"你的訊息會送到分支的對話階段。\""
+    },
+    {
+      "original": "\"Your message wasn’t sent. Open the forked session here to send it.\"",
+      "chinese": "\"你的訊息沒有送出。請從這裡開啟分支的對話階段再送出。\""
+    },
+    {
+      "original": "children:\"Open session\"",
+      "chinese": "children:\"開啟對話階段\""
+    },
+    {
+      "original": "(children:[A-Za-z0-9_$]+\\?)\"Loading older messages…\":\"Show older messages\"",
+      "chinese": "$1\"正在載入較早的訊息…\":\"顯示較早的訊息\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"No older messages to rewind to\"",
+      "chinese": "\"沒有更早的訊息可以回溯\""
+    },
+    {
+      "original": "(\\.outcome===\"failed\"\\?)\"Couldn’t load older messages\\. Try again\\.\"",
+      "chinese": "$1\"無法載入較早的訊息，請再試一次。\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Switched the model for this session only. Couldn’t save it as your default, because Claude Code’s settings.json can’t be written.\"",
+      "chinese": "\"只切換了這個對話階段的模型。Claude Code 的 settings.json 無法寫入，因此沒有存成預設模型。\""
+    },
+    {
+      "original": "\"Voice requests while locked\"",
+      "chinese": "\"鎖定時的語音請求\""
+    },
+    {
+      "original": "\"Let Claude work on spoken requests while this computer is locked\"",
+      "chinese": "\"電腦鎖定時，仍允許 Claude 處理語音請求\""
+    },
+    {
+      "original": "`Most sessions are deleted from this computer after \\$\\{([A-Za-z0-9_$]+)===1\\?\"1 day\":`\\$\\{\\1\\} days`\\} without activity\\.`",
+      "chinese": "`大多數對話階段在 ${$1} 天沒有活動後，會從這台電腦刪除。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"How to keep them longer\"",
+      "chinese": "\"如何保留更久\""
+    },
+    {
+      "original": "\"Claude needs your answer.\"",
+      "chinese": "\"Claude 需要你回答。\""
+    },
+    {
+      "original": "\"Claude is ready for your next message.\"",
+      "chinese": "\"Claude 已完成，等待你的下一則訊息。\""
+    },
+    {
+      "original": "\"Claude Code stopped unexpectedly.\"",
+      "chinese": "\"Claude Code 意外停止。\""
+    },
+    {
+      "original": "\"Claude stopped because you rewound this session. Send a message to continue here.\"",
+      "chinese": "\"你回溯了這個對話階段，因此 Claude 已停止。送出一則訊息即可從這裡繼續。\""
+    },
+    {
+      "original": "signInLabel:\"Switch to original account\"",
+      "chinese": "signInLabel:\"切換到原本的帳戶\""
+    },
+    {
+      "original": "\" on an Opus model\"",
+      "chinese": "\"在 Opus 模型上\""
+    },
+    {
+      "original": "(resetTime,children:\\[)\"resets \",",
+      "chinese": "$1\"重設時間：\",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Use your reset\"",
+      "chinese": "\"使用重設機會\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\.useCtrlEnterToSend\\?\"Ctrl/Cmd\\+Enter\":\"Enter\")\\} to \\$\\{([A-Za-z0-9_$]+)\\?\"type a reply\":`\\$\\{([A-Za-z0-9_$]+===\"untick\")\\?\"untick\":\"confirm\"\\} \\$\\{([A-Za-z0-9_$]+)\\}`\\}`",
+      "chinese": "`按 ${$1} ${$2?\"輸入回覆\":`${$3?\"取消勾選\":\"確認\"}選項 ${$4}`}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Still marked: ${",
+      "chinese": "`仍然標記著：${"
+    },
+    {
+      "original": "\"This file already exists. The diff tab can’t show its current contents.\"",
+      "chinese": "\"這個檔案已經存在。差異分頁無法顯示它目前的內容。\""
+    },
+    {
+      "original": "\"Couldn’t load this session’s saved history, so it can’t be continued.\"",
+      "chinese": "\"無法載入這個對話階段儲存的紀錄，因此不能繼續。\""
+    },
+    {
+      "original": "\"Couldn’t open that cloud session. Try again.\"",
+      "chinese": "\"無法開啟該雲端對話階段，請再試一次。\""
+    },
+    {
+      "original": "\"Couldn’t find that cloud session. It may have been deleted. Check your sessions on claude.ai.\"",
+      "chinese": "\"找不到該雲端對話階段，可能已被刪除。請到 claude.ai 查看你的對話階段。\""
+    },
+    {
+      "original": "\"Couldn’t open that session here, so this is a new one. If it belongs to another folder, open that folder and use the link again.\"",
+      "chinese": "\"無法在這裡開啟該對話階段，因此開了一個新的。如果它屬於別的資料夾，請開啟那個資料夾後再使用連結。\""
+    },
+    {
+      "original": "{words:\"No answer from the server\",",
+      "chinese": "{words:\"伺服器沒有回應\","
+    },
+    {
+      "original": "{words:\"Server overloaded\",",
+      "chinese": "{words:\"伺服器負載過高\","
+    },
+    {
+      "original": "{words:\"Server error\",",
+      "chinese": "{words:\"伺服器錯誤\","
+    },
+    {
+      "original": "\\?` in \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\*1000\\))\\}`:\"\",([A-Za-z0-9_$]+=[A-Za-z0-9_$]+<=([A-Za-z0-9_$]+))\\?` of \\$\\{\\3\\}`:\"\";return`Retrying\\$\\{([A-Za-z0-9_$]+)\\} · attempt \\$\\{([A-Za-z0-9_$]+)\\}\\$\\{([A-Za-z0-9_$]+)\\}`",
+      "chinese": "?`${$1}後`:\"\",$2?`，共 ${$3} 次`:\"\";return`${$4}重試 · 第 ${$5} 次${$6}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"That message was already sent to Claude.\"",
+      "chinese": "\"那則訊息已經送給 Claude 了。\""
+    },
+    {
+      "original": "\\?\"Context cleared · Earlier messages are in Session history\":\"Context cleared\"",
+      "chinese": "?\"已清除上下文 · 較早的訊息在對話紀錄中\":\"已清除上下文\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Plan opened in editor\"",
+      "chinese": "\"已在編輯器中開啟計劃\""
+    },
+    {
+      "original": "\"Using Chrome…\"",
+      "chinese": "\"正在使用 Chrome…\""
+    },
+    {
+      "original": "\"Couldn’t connect to Claude in Chrome. Your message was sent without browser access.\"",
+      "chinese": "\"無法連線到 Claude in Chrome。你的訊息已送出，但無法使用瀏覽器。\""
+    },
+    {
+      "original": "\"No memory dialog was returned\"",
+      "chinese": "\"沒有傳回記憶對話框\""
+    },
+    {
+      "original": "\"The memory setting was not saved\"",
+      "chinese": "\"記憶設定沒有儲存\""
+    },
+    {
+      "original": "\"No running Claude process\"",
+      "chinese": "\"沒有執行中的 Claude 程序\""
+    },
+    {
+      "original": "`Couldn’t turn Ultracode \\$\\{([A-Za-z0-9_$]+)\\?\"on\":\"off\"\\}: \\$\\{",
+      "chinese": "`無法${$1?\"開啟\":\"關閉\"} Ultracode：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"The connection to Claude Code ended. Your message may not have been processed. Send it again.\"",
+      "chinese": "\"與 Claude Code 的連線已結束。你的訊息可能沒有處理，請再送出一次。\""
+    },
+    {
+      "original": "\"A message from another session is waiting for your review\"",
+      "chinese": "\"另一個對話階段的訊息正在等你審核\""
+    },
+    {
+      "original": "\"your claude.ai sign-in\"",
+      "chinese": "\"你的 claude.ai 登入\""
+    },
+    {
+      "original": "\"Couldn’t teleport the session\"",
+      "chinese": "\"無法傳送對話階段\""
+    },
+    {
+      "original": "\"Couldn’t copy to clipboard\"",
+      "chinese": "\"無法複製到剪貼簿\""
+    },
+    {
+      "original": "\"Fast mode enabled\"",
+      "chinese": "\"快速模式已開啟\""
+    },
+    {
+      "original": "\"Fast mode cooling down\"",
+      "chinese": "\"快速模式冷卻中\""
+    },
+    {
+      "original": "\"Type /fast on in the message box to turn it back on once usage credits are available again.\"",
+      "chinese": "\"用量點數恢復後，在訊息框輸入 /fast on 即可重新開啟。\""
+    },
+    {
+      "original": "\"Fast mode was turned off because usage credits are unavailable. Type /fast on in the message box to turn it back on once they are available again.\"",
+      "chinese": "\"目前無法使用用量點數，因此已關閉快速模式。恢復後，在訊息框輸入 /fast on 即可重新開啟。\""
+    },
+    {
+      "original": "\"Usage credits are unavailable, and fast mode may still be on. Type /fast off in the message box to turn it off.\"",
+      "chinese": "\"目前無法使用用量點數，而快速模式可能仍是開啟的。在訊息框輸入 /fast off 即可關閉。\""
+    },
+    {
+      "original": "\"Usage credits are unavailable, so each fast request is refused and sent again at standard speed. Type /fast off in the message box to turn fast mode off.\"",
+      "chinese": "\"目前無法使用用量點數，因此每個快速請求都會被拒絕，再以標準速度重送。在訊息框輸入 /fast off 即可關閉快速模式。\""
+    },
+    {
+      "original": "return`\\$\\{([A-Za-z0-9_$]+)\\} Keep one and remove the other, then start a new session \\(restart your editor if you removed one from your shell\\)\\.`",
+      "chinese": "return`${$1}請保留其中一個並移除另一個，再開始新的對話階段（如果是從 shell 移除的，請重新啟動編輯器）。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Thought for \\$\\{(Math\\.max\\(1,Math\\.round\\([A-Za-z0-9_$]+/1000\\)\\))\\}s`",
+      "chinese": "`已思考 ${$1} 秒`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Cancel schedule\"(\\]|,\")",
+      "chinese": "$1\"取消排程\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"List schedules\"(\\]|,\")",
+      "chinese": "$1\"列出排程\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"List resources\"(\\]|,\")",
+      "chinese": "$1\"列出資源\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Read resource folder\"(\\]|,\")",
+      "chinese": "$1\"讀取資源資料夾\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Read resource\"(\\]|,\")",
+      "chinese": "$1\"讀取資源\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Schedule wakeup\"(\\]|,\")",
+      "chinese": "$1\"排定喚醒\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Send report\"(\\]|,\")",
+      "chinese": "$1\"傳送報告\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Create task\"(\\]|,\")",
+      "chinese": "$1\"建立任務\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Read task\"(\\]|,\")",
+      "chinese": "$1\"讀取任務\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"List tasks\"(\\]|,\")",
+      "chinese": "$1\"列出任務\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Stop task\"(\\]|,\")",
+      "chinese": "$1\"停止任務\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Update task\"(\\]|,\")",
+      "chinese": "$1\"更新任務\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Schedule\"(\\]|,\")",
+      "chinese": "$1\"排程\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,\\[)\"Notify\"(\\]|,\")",
+      "chinese": "$1\"通知\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,)\"Network access\"\\]",
+      "chinese": "$1\"網路存取\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+,)\"Update todos\"\\]",
+      "chinese": "$1\"更新待辦事項\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "new Map\\(\\[\\[([A-Za-z0-9_$]+),\"Timed out · exit 124\"\\],\\[\"Exit code 137\",\"Killed · exit 137\"\\],\\[\"Exit code 139\",\"Crashed · exit 139\"\\],\\[\"Exit code 143\",\"Terminated · exit 143\"\\],\\[\"Exit code 144\",\"Terminated · exit 144\"\\]\\]\\)",
+      "chinese": "new Map([[$1,\"逾時 · 結束代碼 124\"],[\"Exit code 137\",\"已強制結束 · 結束代碼 137\"],[\"Exit code 139\",\"當機 · 結束代碼 139\"],[\"Exit code 143\",\"已終止 · 結束代碼 143\"],[\"Exit code 144\",\"已終止 · 結束代碼 144\"]])",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Started in the background\"",
+      "chinese": "\"已在背景啟動\""
+    },
+    {
+      "original": "\"Moved to the background\"",
+      "chinese": "\"已移到背景\""
+    },
+    {
+      "original": "\"Tests failed\"",
+      "chinese": "\"測試失敗\""
+    },
+    {
+      "original": "\"The file doesn’t exist.\"",
+      "chinese": "\"檔案不存在。\""
+    },
+    {
+      "original": "\"The folder doesn’t exist.\"",
+      "chinese": "\"資料夾不存在。\""
+    },
+    {
+      "original": "\"The path doesn’t exist.\"",
+      "chinese": "\"路徑不存在。\""
+    },
+    {
+      "original": "\"Details for Claude\"",
+      "chinese": "\"給 Claude 的詳細資訊\""
+    },
+    {
+      "original": "\"Show all options\"",
+      "chinese": "\"顯示所有選項\""
+    },
+    {
+      "original": "\"Answer needed before you continue\"",
+      "chinese": "\"請先回答再繼續\""
+    },
+    {
+      "original": "\"Long output\"",
+      "chinese": "\"輸出較長\""
+    },
+    {
+      "original": "\"Run outside sandbox?\"",
+      "chinese": "\"要在沙箱外執行嗎？\""
+    },
+    {
+      "original": "`Allow this \\$\\{([A-Za-z0-9_$]+)\\} command\\?`",
+      "chinese": "`是否允許此 ${$1} 命令？`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Navigation completed\"",
+      "chinese": "$1\"已開啟網頁\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Tab created\"",
+      "chinese": "$1\"已建立分頁\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Tabs read\"",
+      "chinese": "$1\"已讀取分頁\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Input completed\"",
+      "chinese": "$1\"已完成輸入\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Window resized\"",
+      "chinese": "$1\"已調整視窗大小\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Search completed\"",
+      "chinese": "$1\"搜尋完成\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"GIF action completed\"",
+      "chinese": "$1\"已完成 GIF 動作\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Console messages retrieved\"",
+      "chinese": "$1\"已取得主控台訊息\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Network requests retrieved\"",
+      "chinese": "$1\"已取得網路請求\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Page read\"",
+      "chinese": "$1\"已讀取頁面\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Text retrieved\"",
+      "chinese": "$1\"已取得文字\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Image uploaded\"",
+      "chinese": "$1\"已上傳圖片\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(case\"[a-z_]+\":return)\"Plan updated\"",
+      "chinese": "$1\"已更新計劃\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Goes to \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,0,80,\\(\\)=>\"…\"\\))\\}\\.`",
+      "chinese": "`前往 ${$1}。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Claude’s plan\"",
+      "chinese": "\"Claude 的計劃\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\.length)\\} comment\\$\\{\\1===1\\?\"\":\"s\"\\} will be included as feedback`",
+      "chinese": "`${$1} 則留言會一併作為意見送出`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"No plan found\"",
+      "chinese": "\"找不到計劃\""
+    },
+    {
+      "original": "{changed:\", with changes\",hidden:\", including hidden characters\",both:\", including hidden characters, with changes\"}",
+      "chinese": "{changed:\"，有變更\",hidden:\"，含隱藏字元\",both:\"，含隱藏字元，有變更\"}"
+    },
+    {
+      "original": "\"Claude’s request\"",
+      "chinese": "\"Claude 的要求\""
+    },
+    {
+      "original": "\\?\", for every match\":\"\"\\}\\. The saved file may be different\\.`",
+      "chinese": "?\"（每個相符項目）\":\"\"}。儲存的檔案可能不同。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\.toLocaleString\\(\"en-US\"\\))\\} \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"match\",\"matches\"\\)\\}`:\"All matches\"",
+      "chinese": "`${$1} 個相符項目`:\"所有相符項目\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(===\"delete\"\\?)\"Deleted\":\"Empty cell\"",
+      "chinese": "$1\"已刪除\":\"空白儲存格\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Notebook cell\"",
+      "chinese": "\"筆記本儲存格\""
+    },
+    {
+      "original": "return`output of “\\$\\{([A-Za-z0-9_$]+)\\}” \\$\\{",
+      "chinese": "return`「${$1}」的輸出 ${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "return\"Write failed\"",
+      "chinese": "return\"寫入失敗\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "return\"Write succeeded\"",
+      "chinese": "return\"寫入成功\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Allow this glob command\"",
+      "chinese": "\"是否允許此 glob 命令？\""
+    },
+    {
+      "original": "\"Allow this grep command\"",
+      "chinese": "\"是否允許此 grep 命令？\""
+    },
+    {
+      "original": "\"Glob output\"",
+      "chinese": "\"Glob 輸出\""
+    },
+    {
+      "original": "\"Grep output\"",
+      "chinese": "\"Grep 輸出\""
+    },
+    {
+      "original": "[[\"shared\",\" (shared)\"],[\"all\",\" (mine + shared)\"]]",
+      "chinese": "[[\"shared\",\"（共用的）\"],[\"all\",\"（我的與共用的）\"]]"
+    },
+    {
+      "original": "\"(unrecognized address)\"",
+      "chinese": "\"（無法辨識的網址）\""
+    },
+    {
+      "original": "[[\"pending\",\"Pending\"],[\"in_progress\",\"In progress\"],[\"completed\",\"Completed\"],[\"deleted\",\"Deleted\"]]",
+      "chinese": "[[\"pending\",\"待處理\"],[\"in_progress\",\"進行中\"],[\"completed\",\"已完成\"],[\"deleted\",\"已刪除\"]]"
+    },
+    {
+      "original": "[\"Only on\",\"Not on\"]:[\"Allowed:\",\"Blocked:\"]",
+      "chinese": "[\"僅限\",\"排除\"]:[\"允許：\",\"封鎖：\"]"
+    },
+    {
+      "original": "(return [A-Za-z0-9_$]+\\()\"Web search\",",
+      "chinese": "$1\"網頁搜尋\",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"No findings\"",
+      "chinese": "\"沒有發現\""
+    },
+    {
+      "original": "(===\"fixed\"\\?)\"Fixed\":\"No change needed\"",
+      "chinese": "$1\"已修正\":\"不需要變更\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"No problems reported\"",
+      "chinese": "\"沒有回報問題\""
+    },
+    {
+      "original": "\"Show tab\"",
+      "chinese": "\"顯示分頁\""
+    },
+    {
+      "original": "`Couldn’t open the \\$\\{([A-Za-z0-9_$]+)\\?\"image\":\"diagram\"\\}\\. Try again\\.`",
+      "chinese": "`無法開啟${$1?\"圖片\":\"圖表\"}，請再試一次。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"You, queued\"",
+      "chinese": "\"你（排隊中）\""
+    },
+    {
+      "original": "\"Claude, thinking\"",
+      "chinese": "\"Claude（思考中）\""
+    },
+    {
+      "original": "\"Starting Claude Code.\"",
+      "chinese": "\"正在啟動 Claude Code。\""
+    },
+    {
+      "original": "\"Starting Claude Code…\"",
+      "chinese": "\"正在啟動 Claude Code…\""
+    },
+    {
+      "original": "\"Starting Claude Code\"",
+      "chinese": "\"正在啟動 Claude Code\""
+    },
+    {
+      "original": "`\\(code block, \\$\\{([A-Za-z0-9_$]+)\\} \\$\\{\\1===1\\?\"line\":\"lines\"\\}\\)\\$\\{",
+      "chinese": "`（程式碼區塊，${$1} 行）${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Back in plan mode\"",
+      "chinese": "\"已回到規劃模式\""
+    },
+    {
+      "original": "\"Filter cleared\"",
+      "chinese": "\"已清除篩選\""
+    },
+    {
+      "original": "\"Dictation started\"",
+      "chinese": "\"已開始聽寫\""
+    },
+    {
+      "original": "\"Dictation stopped\"",
+      "chinese": "\"已停止聽寫\""
+    },
+    {
+      "original": "\"Message not sent\"",
+      "chinese": "\"訊息沒有送出\""
+    },
+    {
+      "original": "\"Quote added to your message\"",
+      "chinese": "\"已將引用加入你的訊息\""
+    },
+    {
+      "original": "\"Quote added to the side question\"",
+      "chinese": "\"已將引用加入側邊提問\""
+    },
+    {
+      "original": "\"Enter now says No\"",
+      "chinese": "\"現在按 Enter 會選「否」\""
+    },
+    {
+      "original": "`Open \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\))\\} in a new window`",
+      "chinese": "`在新視窗中開啟 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\.needsInput\\?)\"needs input\"",
+      "chinese": "$1\"需要你輸入\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"saved rules in CLAUDE.md\"",
+      "chinese": "\"已將規則存到 CLAUDE.md\""
+    },
+    {
+      "original": "`Couldn’t reach the sign-in server\\$\\{([A-Za-z0-9_$]+)&&` \\(\\$\\{\\1\\}\\)`\\}\\. Check your network connection, then try again\\. In a remote window, that’s the remote machine’s connection\\.`",
+      "chinese": "`無法連線到登入伺服器${$1&&`（${$1}）`}。請檢查網路連線後再試一次；在遠端視窗中，指的是遠端電腦的連線。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Couldn’t submit the OAuth code\"",
+      "chinese": "\"無法送出 OAuth 代碼\""
+    },
+    {
+      "original": "\"Sign-in method pre-selected: Claude subscription (claude.ai account)\"",
+      "chinese": "\"已預先選擇登入方式：Claude 訂閱（claude.ai 帳戶）\""
+    },
+    {
+      "original": "\"Sign-in method pre-selected: API usage billing (Anthropic Console)\"",
+      "chinese": "\"已預先選擇登入方式：依 API 用量計費（Anthropic 主控台）\""
+    },
+    {
+      "original": "\"May miss some files, mainly those changed by shell commands, and may include changes made outside this session.\"",
+      "chinese": "\"可能漏掉部分檔案（主要是由 shell 指令變更的），也可能包含在這個對話階段以外所做的變更。\""
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\.slice\\(0,3\\)\\.join\\(\", \"\\)\\} and \\$\\{\\1\\.length-3\\} more`",
+      "chinese": "`${$1.slice(0,3).join(\"、\")} 等 ${$1.length} 個檔案`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Couldn’t attach \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\))\\} because \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.length,\"it’s\",\"they’re\"\\)\\} empty\\. Add content and try again\\.`",
+      "chinese": "`無法附加 ${$1}：檔案是空的。請加入內容後再試一次。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Couldn’t attach \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\))\\}\\. Only PNG, JPG, GIF, WebP, PDF, and common text files work\\. You can use @ for a file in this project, or type its full path\\.`",
+      "chinese": "`無法附加 ${$1}。只支援 PNG、JPG、GIF、WebP、PDF 與常見的文字檔。這個專案中的檔案可以用 @ 指定，也可以輸入完整路徑。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Can't copy this response yet. Claude Code is still starting. Try again in a moment.\"",
+      "chinese": "\"還不能複製這則回應，Claude Code 仍在啟動。請稍候再試。\""
+    },
+    {
+      "original": "\"Plugin button\"",
+      "chinese": "\"外掛程式按鈕\""
+    },
+    {
+      "original": "\"Main agent\"",
+      "chinese": "\"主代理\""
+    },
+    {
+      "original": "\\?`\\$\\{([A-Za-z0-9_$]+)\\} of \\$\\{([A-Za-z0-9_$]+)\\} shown`",
+      "chinese": "?`顯示 ${$1} / ${$2}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Answer first, then compact.\"",
+      "chinese": "\"請先回答，再壓縮。\""
+    },
+    {
+      "original": "words:`Show \\$\\{([A-Za-z0-9_$]+\\.length-[A-Za-z0-9_$]+)\\} more`",
+      "chinese": "words:`再顯示 ${$1} 個`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Above the message box\"",
+      "chinese": "\"訊息框上方\""
+    },
+    {
+      "original": "\\} opened a pane: \\$\\{",
+      "chinese": "} 開啟了面板：${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\{low:\"Low\",medium:\"Medium\",high:\"High\",xhigh:\"Extra high\",max:\"Max\"\\}",
+      "chinese": "{low:\"低\",medium:\"中\",high:\"高\",xhigh:\"極高\",max:\"最高\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\?\\?\"Auto\":\"Auto\"\\}",
+      "chinese": "??\"自動\":\"自動\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Writing a file…\"",
+      "chinese": "\"正在寫入檔案…\""
+    },
+    {
+      "original": "\"Waiting for your review…\"",
+      "chinese": "\"正在等你審核…\""
+    },
+    {
+      "original": "\"Writing the file…\"",
+      "chinese": "\"正在寫入檔案…\""
+    },
+    {
+      "original": "\"Writing the change…\"",
+      "chinese": "\"正在寫入變更…\""
+    },
+    {
+      "original": "\"Writing the command…\"",
+      "chinese": "\"正在撰寫指令…\""
+    },
+    {
+      "original": "(case\"unused\":return)\"Not connected\"",
+      "chinese": "$1\"未連線\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Headers must be \"Header-Name: value\" \\(line \\$\\{([^{}]*)\\}\\)\\.`",
+      "chinese": "`標頭必須是「Header-Name: value」格式（第 ${$1} 行）。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Couldn’t save the hook\"",
+      "chinese": "\"無法儲存勾點\""
+    },
+    {
+      "original": "\"Couldn’t remove the hook\"",
+      "chinese": "\"無法移除勾點\""
+    },
+    {
+      "original": "\"Remove hook\"",
+      "chinese": "\"移除勾點\""
+    },
+    {
+      "original": "\"Hook removed\"",
+      "chinese": "\"已移除勾點\""
+    },
+    {
+      "original": "\"Hook saved\"",
+      "chinese": "\"已儲存勾點\""
+    },
+    {
+      "original": "(children:\\[[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.event\\),)\" hook\"\\]",
+      "chinese": "$1\" 勾點\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Remove server\"",
+      "chinese": "\"移除伺服器\""
+    },
+    {
+      "original": "\"Report unwanted prompt\"",
+      "chinese": "\"回報不該出現的詢問\""
+    },
+    {
+      "original": "`Part of this message is not shown: it is cut short, or it has hidden characters or attachments\\. If you deliver, Claude gets all of it \\(\\$\\{([A-Za-z0-9_$]+\\.total_chars)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"character\"\\)\\} of text\\)\\.`",
+      "chinese": "`這則訊息沒有完整顯示：內容被截短，或含有隱藏字元或附件。如果轉交，Claude 會收到全部內容（${$1} 個字元）。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"line\"\\)\\}, \\$\\{([A-Za-z0-9_$]+\\.total_chars)\\} \\$\\{[A-Za-z0-9_$]+\\(\\2,\"character\"\\)\\}`",
+      "chinese": "`${$1} 行，${$2} 個字元`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "'To deliver messages from any sender without review by default, set \"crossSessionInbound\" to \"accept\". Claude may then act on messages before you have read them.'",
+      "chinese": "'若要預設不經審核就轉交任何傳送端的訊息，請將 \"crossSessionInbound\" 設為 \"accept\"。之後 Claude 可能會在你讀到訊息前就依內容行動。'"
+    },
+    {
+      "original": "\" Couldn't turn it off. Try again.\"",
+      "chinese": "\" 無法關閉，請再試一次。\""
+    },
+    {
+      "original": "\"Your last session\"",
+      "chinese": "\"你上次的對話階段\""
+    },
+    {
+      "original": "\"Moved the rest of the line to Arguments\"",
+      "chinese": "\"已將這一行其餘的內容移到「引數」\""
+    },
+    {
+      "original": "\"Couldn’t add the server\"",
+      "chinese": "\"無法新增伺服器\""
+    },
+    {
+      "original": "\"Couldn’t load MCP servers\"",
+      "chinese": "\"無法載入 MCP 伺服器\""
+    },
+    {
+      "original": "\"Couldn’t reconnect\"",
+      "chinese": "\"無法重新連線\""
+    },
+    {
+      "original": "\"Couldn’t disable the server\"",
+      "chinese": "\"無法停用伺服器\""
+    },
+    {
+      "original": "\"Couldn’t enable the server\"",
+      "chinese": "\"無法啟用伺服器\""
+    },
+    {
+      "original": "\"Couldn’t sign in\"",
+      "chinese": "\"無法登入\""
+    },
+    {
+      "original": "\"Couldn’t remove the server\"",
+      "chinese": "\"無法移除伺服器\""
+    },
+    {
+      "original": "\"Couldn’t submit the callback URL\"",
+      "chinese": "\"無法送出回呼網址\""
+    },
+    {
+      "original": "\"Comes with a plugin\"",
+      "chinese": "\"外掛程式附帶\""
+    },
+    {
+      "original": "\"Connector on claude.ai\"",
+      "chinese": "\"claude.ai 上的連接器\""
+    },
+    {
+      "original": "\"Managed by your organization\"",
+      "chinese": "\"由你的組織管理\""
+    },
+    {
+      "original": "For details, run Claude Code: Show Logs.",
+      "chinese": "詳細資訊請執行「Claude Code：顯示日誌」指令。"
+    },
+    {
+      "original": "\"Preparing the session…\"",
+      "chinese": "\"正在準備對話階段…\""
+    },
+    {
+      "original": "`Couldn’t prepare the session: ${",
+      "chinese": "`無法準備對話階段：${"
+    },
+    {
+      "original": "\"Alternate project file\"",
+      "chinese": "\"替代的專案檔案\""
+    },
+    {
+      "original": "\"Local, not checked in\"",
+      "chinese": "\"本機，未納入版本控制\""
+    },
+    {
+      "original": "return\"today\";if\\(([A-Za-z0-9_$]+)===1\\)return\"yesterday\";if\\(\\1<14\\)return`\\$\\{\\1\\} days ago`;if\\(\\1<60\\)return`\\$\\{Math\\.floor\\(\\1/7\\)\\} weeks ago`;if\\(\\1<365\\)return`\\$\\{Math\\.floor\\(\\1/30\\)\\} months ago`;let ([A-Za-z0-9_$]+)=Math\\.floor\\(\\1/365\\);return \\2===1\\?\"1 year ago\":`\\$\\{\\2\\} years ago`",
+      "chinese": "return\"今天\";if($1===1)return\"昨天\";if($1<14)return`${$1} 天前`;if($1<60)return`${Math.floor($1/7)} 週前`;if($1<365)return`${Math.floor($1/30)} 個月前`;let $2=Math.floor($1/365);return`${$2} 年前`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "return\"The auto-memory folder\"",
+      "chinese": "return\"自動記憶資料夾\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "return\"The team memory folder\"",
+      "chinese": "return\"團隊記憶資料夾\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "return`The memory folder “\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\))\\}”`",
+      "chinese": "return`記憶資料夾「${$1}」`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "text:`Create \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.row\\.path\\))\\}`",
+      "chinese": "text:`建立 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Create ./CLAUDE.md\"",
+      "chinese": "\"建立 ./CLAUDE.md\""
+    },
+    {
+      "original": "\"Memory saved\"",
+      "chinese": "\"已儲存記憶\""
+    },
+    {
+      "original": "\"Memory deleted\"",
+      "chinese": "\"已刪除記憶\""
+    },
+    {
+      "original": "\"After editing, restart Claude\"",
+      "chinese": "\"編輯後請重新啟動 Claude\""
+    },
+    {
+      "original": "`Couldn’t restart Claude: ${",
+      "chinese": "`無法重新啟動 Claude：${"
+    },
+    {
+      "original": "\"Couldn’t rewind code: No file checkpoint found\"",
+      "chinese": "\"無法回溯程式碼：找不到檔案檢查點\""
+    },
+    {
+      "original": "`Couldn’t rewind code: ${",
+      "chinese": "`無法回溯程式碼：${"
+    },
+    {
+      "original": "\"Couldn’t rewind code\"",
+      "chinese": "\"無法回溯程式碼\""
+    },
+    {
+      "original": "\"Couldn’t rewind: no checkpoint for this message\"",
+      "chinese": "\"無法回溯：這則訊息沒有檢查點\""
+    },
+    {
+      "original": "`From agent “${",
+      "chinese": "`來自代理「${"
+    },
+    {
+      "original": "(`(?:來自代理「|来自代理“)\\$\\{[A-Za-z0-9_$]+\\})”`:\"From an agent\"",
+      "chinese": "$1」`:\"來自代理\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\[`Fields, \\$\\{([A-Za-z0-9_$]+\\.length)\\} in all:`,",
+      "chinese": "[`欄位（共 ${$1} 個）：`,",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\(\" \\(new line\\) \"\\)",
+      "chinese": "(\"（換行）\")",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "` \\(\\$\\{([A-Za-z0-9_$]+)\\} characters left out\\) `",
+      "chinese": "`（省略 ${$1} 個字元）`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Rule removed\"",
+      "chinese": "\"已移除規則\""
+    },
+    {
+      "original": "\"Sandbox setting saved\"",
+      "chinese": "\"已儲存沙箱設定\""
+    },
+    {
+      "original": "\\?\"Auth token\":(\"[^\"]*\");case\"api-key\":return [A-Za-z0-9_$]+\\(\\)\\?\"API key\":\"API Key\"",
+      "chinese": "?\"驗證權杖\":$1;case\"api-key\":return\"API 金鑰\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(default:return )[A-Za-z0-9_$]+\\(\\)\\?\"Third party\":\"Third Party\"\\}case\"not-specified\":return [A-Za-z0-9_$]+\\(\\)\\?\"Not specified\":\"Not Specified\";default:return\"Not signed in\"",
+      "chinese": "$1\"第三方\"}case\"not-specified\":return\"未指定\";default:return\"未登入\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Claude and you can use it\"",
+      "chinese": "\"你和 Claude 都可以使用\""
+    },
+    {
+      "original": "\"Claude sees only its name\"",
+      "chinese": "\"Claude 只看得到名稱\""
+    },
+    {
+      "original": "\"Only you can use it\"",
+      "chinese": "\"只有你可以使用\""
+    },
+    {
+      "original": "\"Hidden from Claude and the / menu\"",
+      "chinese": "\"對 Claude 與 / 選單隱藏\""
+    },
+    {
+      "original": "\"Turned off in Claude Code settings\"",
+      "chinese": "\"已在 Claude Code 設定中關閉\""
+    },
+    {
+      "original": "\"Not available for the selected model\"",
+      "chinese": "\"所選的模型無法使用\""
+    },
+    {
+      "original": "\"Hide banner\"",
+      "chinese": "\"隱藏橫幅\""
+    },
+    {
+      "original": "`Browser error: ${",
+      "chinese": "`瀏覽器錯誤：${"
+    },
+    {
+      "original": "label:`\\$\\{([A-Za-z0-9_$]+)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"task\"\\)\\}`,tooltip:`\\$\\{\\1===1\\?\"A background task is\":\"Background tasks are\"\\} running · Click to open the agent map`",
+      "chinese": "label:`${$1} 個任務`,tooltip:\"有背景工作正在執行 · 點擊開啟代理關係圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"From your computer\"",
+      "chinese": "\"從你的電腦\""
+    },
+    {
+      "original": "\"From this project\"",
+      "chinese": "\"從這個專案\""
+    },
+    {
+      "original": "\"With Claude in Chrome\"",
+      "chinese": "\"使用 Claude in Chrome\""
+    },
+    {
+      "original": "`An agent failed · ${",
+      "chinese": "`有代理失敗 · ${"
+    },
+    {
+      "original": "\"Other model\"",
+      "chinese": "\"其他模型\""
+    },
+    {
+      "original": "\"Apply (all models)\"",
+      "chinese": "\"套用（所有模型）\""
+    },
+    {
+      "original": "`Apply \\(\\$\\{([A-Za-z0-9_$]+)\\} only\\)`",
+      "chinese": "`套用（僅 ${$1}）`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "=([A-Za-z0-9_$]+\\(\\))\\?\"Output style\":",
+      "chinese": "=$1?\"輸出樣式\":",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Don’t show again\"",
+      "chinese": "\"不再顯示\""
+    },
+    {
+      "original": "\"Sending request…\"",
+      "chinese": "\"正在送出請求…\""
+    },
+    {
+      "original": "\"Couldn't send your request\"",
+      "chinese": "\"無法送出你的請求\""
+    },
+    {
+      "original": "\"Couldn't send your request · \"",
+      "chinese": "\"無法送出你的請求 · \""
+    },
+    {
+      "original": "\"Dismiss settings warning\"",
+      "chinese": "\"關閉設定警告\""
+    },
+    {
+      "original": "`Your sign-in expires within \\$\\{([A-Za-z0-9_$]+)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"day\"\\)\\}`",
+      "chinese": "`你的登入將在 ${$1} 天內到期`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`Your \\$\\{([A-Za-z0-9_$]+\\[[A-Za-z0-9_$]+\\])\\} has reset`",
+      "chinese": "`你的${$1}已重設`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`That quote is \\$\\{([A-Za-z0-9_$]+\\.toLocaleString\\(\"en-US\"\\))\\} \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"character\"\\)\\} over the limit of \\$\\{([A-Za-z0-9_$]+\\.toLocaleString\\(\"en-US\"\\))\\} · nothing was added, select less`",
+      "chinese": "`引用內容比 ${$2} 字元的上限多了 ${$1} 個字元 · 沒有加入任何內容，請縮小選取範圍`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\?)\"on\":\"off\"(\\}這個外掛程式`|\\}这个插件`)",
+      "chinese": "$1\"開啟\":\"關閉\"$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"refreshing this marketplace\"",
+      "chinese": "\"重新整理這個市集\""
+    },
+    {
+      "original": "\"loading your plugins and marketplaces\"",
+      "chinese": "\"載入你的外掛程式與市集\""
+    },
+    {
+      "original": "} took too long.`",
+      "chinese": "}花費的時間過長。`"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.map\\([A-Za-z0-9_$]+\\.plugin\\)\\))\\} \\$\\{[A-Za-z0-9_$]+\\.length===1\\?\"uses\":\"use\"\\} it\\. Turn \\$\\{[A-Za-z0-9_$]+\\.length===1\\?\"it\":\"them\"\\} off first\\.`",
+      "chinese": "`${$1} 正在使用它，請先關閉。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.map\\([A-Za-z0-9_$]+\\.plugin\\)\\))\\} \\$\\{[A-Za-z0-9_$]+\\?\"needs\":\"need\"\\} this plugin\\. Turn \\$\\{([A-Za-z0-9_$]+)\\?\\1:\"them\"\\} off too\\?`",
+      "chinese": "`${$1} 需要這個外掛程式。要一併關閉${$2?$1:\"它們\"}嗎？`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\?`\\$\\{([A-Za-z0-9_$]+)\\.slice\\(0,-1\\)\\.join\\(\", \"\\)\\} and \\$\\{\\1\\.at\\(-1\\)\\}`:",
+      "chinese": "?`${$1.slice(0,-1).join(\"、\")}與${$1.at(-1)}`:",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Built-in, needs attention\"",
+      "chinese": "\"內建，需要處理\""
+    },
+    {
+      "original": "\"Built-in, changed by you\"",
+      "chinese": "\"內建，你已變更\""
+    },
+    {
+      "original": "\"on · off by default\"",
+      "chinese": "\"開啟 · 預設關閉\""
+    },
+    {
+      "original": "\"off · on by default\"",
+      "chinese": "\"關閉 · 預設開啟\""
+    },
+    {
+      "original": "\"Installed for another project\"",
+      "chinese": "\"安裝在另一個專案\""
+    },
+    {
+      "original": "\"Loaded from a folder\"",
+      "chinese": "\"從資料夾載入\""
+    },
+    {
+      "original": "(\\[[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\.installCount\\)),?\" installs\"\\]",
+      "chinese": "$1,\" 次安裝\"]",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(pluginMeta,children:\\[)\"from \",",
+      "chinese": "$1\"來自 \",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\} Copy the error to see \\$\\{([A-Za-z0-9_$]+)\\} more \\$\\{[A-Za-z0-9_$]+\\(\\1,\"problem\"\\)\\}\\.`",
+      "chinese": "}複製錯誤訊息可以看到另外 ${$1} 個問題。`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "failed:\"Failed to load\",enabled:([A-Za-z0-9_$]+\\.length>0\\?)\"Enabled: a server needs attention\":([A-Za-z0-9_$]+\\(\\)&&[A-Za-z0-9_$]+\\.length>0\\?)\"Enabled: has a note\":\"Enabled\",disabled:\"Disabled\"\\}",
+      "chinese": "failed:\"載入失敗\",enabled:$1\"已啟用：有伺服器需要處理\":$2\"已啟用：有附註\":\"已啟用\",disabled:\"已停用\"}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Bookmarked responses\"",
+      "chinese": "\"已加入書籤的回應\""
+    },
+    {
+      "original": "\"No slash commands available\"",
+      "chinese": "\"沒有可用的斜線指令\""
+    },
+    {
+      "original": "\"Other commands\"",
+      "chinese": "\"其他指令\""
+    },
+    {
+      "original": "\"Sign-in command failed: \"",
+      "chinese": "\"登入指令失敗：\""
+    },
+    {
+      "original": "\\?\"Send all now\":\"Send now\"",
+      "chinese": "?\"全部立即送出\":\"立即送出\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\?\"Use: /focus \\[on\\|off\\]\":`Focus view \\$\\{([A-Za-z0-9_$]+\\.focusViewEnabled)\\?\"enabled\":\"disabled\"\\}`",
+      "chinese": "?\"用法：/focus [on|off]\":`專注檢視已${$1?\"開啟\":\"關閉\"}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"Open session to fix\"",
+      "chinese": "\"開啟對話階段處理\""
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Flowchart\"(?=[,}])",
+      "chinese": "$1\"流程圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Sequence diagram\"(?=[,}])",
+      "chinese": "$1\"循序圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Class diagram\"(?=[,}])",
+      "chinese": "$1\"類別圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"State diagram\"(?=[,}])",
+      "chinese": "$1\"狀態圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Entity relationship diagram\"(?=[,}])",
+      "chinese": "$1\"實體關係圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Gantt chart\"(?=[,}])",
+      "chinese": "$1\"甘特圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Pie chart\"(?=[,}])",
+      "chinese": "$1\"圓餅圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Git graph\"(?=[,}])",
+      "chinese": "$1\"Git 圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Mind map\"(?=[,}])",
+      "chinese": "$1\"心智圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Timeline\"(?=[,}])",
+      "chinese": "$1\"時間軸\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"User journey\"(?=[,}])",
+      "chinese": "$1\"使用者旅程圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Quadrant chart\"(?=[,}])",
+      "chinese": "$1\"象限圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"XY chart\"(?=[,}])",
+      "chinese": "$1\"XY 圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Requirement diagram\"(?=[,}])",
+      "chinese": "$1\"需求圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"C4 diagram\"(?=[,}])",
+      "chinese": "$1\"C4 圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Sankey diagram\"(?=[,}])",
+      "chinese": "$1\"桑基圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Block diagram\"(?=[,}])",
+      "chinese": "$1\"方塊圖\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([{,](?:\"flowchart-v2\"|[A-Za-z0-9]+):)\"Kanban board\"(?=[,}])",
+      "chinese": "$1\"看板\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\.get\\([A-Za-z0-9_$]+\\.kind\\?\\?\"\"\\)\\?\\?)\"Diagram\"",
+      "chinese": "$1\"圖表\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\.toLocaleString\\(\"en-US\"\\))\\} unchanged \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"line\"\\)\\}`",
+      "chinese": "`${$1} 行未變更`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\} tokens`,`\\$\\{([A-Za-z0-9_$]+)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"tool\"\\)\\}`",
+      "chinese": "} 個 token`,`${$1} 個工具`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\))\\} combined`",
+      "chinese": "`合計 ${$1}`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\?\"up to \":\"\"\\}\\$\\{([A-Za-z0-9_$]+)\\.toLocaleString\\(\"en-US\"\\)\\}`;return`\\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\))\\} \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"line\"\\)\\} added, \\$\\{([A-Za-z0-9_$]+\\([A-Za-z0-9_$]+\\))\\} removed`",
+      "chinese": "?\"最多 \":\"\"}${$1.toLocaleString(\"en-US\")}`;return`新增 ${$2} 行，移除 ${$3} 行`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\.toLocaleString\\(\"en-US\"\\))\\} more \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"line\"\\)\\}`",
+      "chinese": "`還有 ${$1} 行`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\.toLocaleString\\(\"en-US\"\\))\\} line ending \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"warning\"\\)\\}`",
+      "chinese": "`${$1} 個換行字元警告`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\.length-[A-Za-z0-9_$]+)\\} more \\$\\{[A-Za-z0-9_$]+\\(\\1,\"field\"\\)\\}`",
+      "chinese": "`還有 ${$1} 個欄位`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "children:\\[([A-Za-z0-9_$]+),\" more \",[A-Za-z0-9_$]+\\(\\1,\"option\"\\),",
+      "chinese": "children:[\"還有 \",$1,\" 個選項\",",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\{children:\\[\" \",\"· \",([A-Za-z0-9_$]+),\" \",[A-Za-z0-9_$]+\\(\\1,\"question\"\\)\\]\\}",
+      "chinese": "{children:[\" \",\"· \",$1,\" 個問題\"]}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`… \\+\\$\\{([A-Za-z0-9_$]+)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"line\"\\)\\}`",
+      "chinese": "`… +${$1} 行`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`… \\$\\{([A-Za-z0-9_$]+\\.toLocaleString\\(\"en-US\"\\))\\} more \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"character\"\\)\\}\\$\\{",
+      "chinese": "`… 還有 ${$1} 個字元${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"data-folded\":`\\$\\{([A-Za-z0-9_$]+)\\} more \\$\\{[A-Za-z0-9_$]+\\(\\1,\"file\"\\)\\}`",
+      "chinese": "\"data-folded\":`還有 ${$1} 個檔案`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\"data-folded\":`\\$\\{([A-Za-z0-9_$]+)\\} more \\$\\{[A-Za-z0-9_$]+\\(\\1,\"result\"\\)\\}`",
+      "chinese": "\"data-folded\":`還有 ${$1} 個結果`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\{children:\\[([A-Za-z0-9_$]+\\.length),\" \",[A-Za-z0-9_$]+\\(\\1,\"finding\"\\)\\]\\}",
+      "chinese": "{children:[$1,\" 項發現\"]}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\?`\\$\\{([A-Za-z0-9_$]+)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"tool call\"\\)\\}`:\"\"",
+      "chinese": "?`${$1} 次工具呼叫`:\"\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\.toolCallCount)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"tool call\"\\)\\}`",
+      "chinese": "`${$1} 次工具呼叫`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"hidden step\"\\)\\}`",
+      "chinese": "`${$1} 個隱藏步驟`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "`\\$\\{([A-Za-z0-9_$]+\\.length)\\} \\$\\{[A-Za-z0-9_$]+\\(\\1,\"step\"\\)\\}`",
+      "chinese": "`${$1} 個步驟`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "\\{words:`\\$\\{([A-Za-z0-9_$]+\\.toLocaleString\\(\"en-US\"\\))\\} \\$\\{[A-Za-z0-9_$]+\\([A-Za-z0-9_$]+,\"line\"\\)\\}`\\}",
+      "chinese": "{words:`${$1} 行`}",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "([A-Za-z0-9_$]+\\.isUncounted\\?)\"More\":",
+      "chinese": "$1\"更多\":",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "` · from \\$\\{([A-Za-z0-9_$]+)\\}k tokens`",
+      "chinese": "` · 原有 ${$1}k 個 token`",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\.trigger===\"manual\"\\?)\"manual\":\"auto\"\\}\\$\\{",
+      "chinese": "$1\"手動\":\"自動\"}${",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "/\\^\\(Clear\\|Confirm\\|Delete\\|Remove\\|Uninstall\\)\\\\b/",
+      "chinese": "/^(?:(?:Clear|Confirm|Delete|Remove|Uninstall)\\b|清除|確認|刪除|移除|(?:為所有人)?解除安裝)/",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "/\\^\\(Delete\\|Remove\\|Uninstall\\)\\\\b/\\.test\\(",
+      "chinese": "/^(?:(?:Delete|Remove|Uninstall)\\b|刪除|移除|(?:為所有人)?解除安裝)/.test(",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "/your organization( doesn't| requires| manages| provides| already|'s settings decide|\\.)/i",
+      "chinese": "/your organization( doesn't| requires| manages| provides| already|'s settings decide|\\.)|你的組織/i"
+    },
+    {
+      "original": "/^(Run command .*|Remove|Uninstall (for everyone|and delete data))$/",
+      "chinese": "/^(Run command .*|Remove|Uninstall (for everyone|and delete data)|執行指令並.*|移除|為所有人解除安裝|解除安裝並刪除資料)$/"
+    },
+    {
+      "original": "/\\^\\(Copy error\\|Copied\\|Try again\\)\\$/\\)&&!([A-Za-z0-9_$]+)\\.endsWith\\(\\\"isn't loaded\\\"\\)",
+      "chinese": "/^(Copy error|Copied|Try again|複製錯誤訊息|已複製|再試一次)$$/)&&!/(?:isn't loaded|未載入)$$/.test($1)",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(function [A-Za-z0-9_$]+\\(\\{end:([A-Za-z0-9_$]+)\\}\\)\\{return [A-Za-z0-9_$]+\\(\"b\",\\{className:`\\$\\{[^`]*`,children:)\\2(?=\\}\\)\\})",
+      "chinese": "$1({Failed:\"失敗\",Blocked:\"已封鎖\",Stopped:\"已停止\",Declined:\"已拒絕\",\"Not run\":\"未執行\",\"Needs sign-in\":\"需要登入\",Withheld:\"已保留\",\"Not delivered\":\"未送達\",\"Needs input\":\"需要輸入\",Done:\"完成\",\"Not applied\":\"未套用\",\"No output\":\"沒有輸出\",Numbers:\"數字\"})[$2]??$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\"data-failed\":\"\",children:)([A-Za-z0-9_$]+)(?=\\}\\)\\}\\):[A-Za-z0-9_$]+&&\\2===\"Needs sign-in\"\\?)",
+      "chinese": "$1({Failed:\"失敗\",Blocked:\"已封鎖\",Stopped:\"已停止\",Declined:\"已拒絕\",\"Not run\":\"未執行\",\"Needs sign-in\":\"需要登入\",Withheld:\"已保留\",\"Not delivered\":\"未送達\",\"Needs input\":\"需要輸入\",Done:\"完成\",\"Not applied\":\"未套用\",\"No output\":\"沒有輸出\",Numbers:\"數字\"})[$2]??$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\"data-says-stop\":[A-Za-z0-9_$]+&&\\(([A-Za-z0-9_$]+)===\"Stopped\"\\|\\|\\2===\"(?:Interrupted|已中斷|已中断)\"\\)\\?\"\":void 0,children:)\\2(?=\\}\\))",
+      "chinese": "$1({Failed:\"失敗\",Blocked:\"已封鎖\",Stopped:\"已停止\",Declined:\"已拒絕\",\"Not run\":\"未執行\",\"Needs sign-in\":\"需要登入\",Withheld:\"已保留\",\"Not delivered\":\"未送達\",\"Needs input\":\"需要輸入\",Done:\"完成\",\"Not applied\":\"未套用\",\"No output\":\"沒有輸出\",Numbers:\"數字\"})[$2]??$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\.hasEnded\\?\"\":[A-Za-z0-9_$]+\\.failed\\}`,children:)([A-Za-z0-9_$]+\\.words)(?=\\}\\))",
+      "chinese": "$1({Failed:\"失敗\",Blocked:\"已封鎖\",Stopped:\"已停止\",Declined:\"已拒絕\",\"Not run\":\"未執行\",\"Needs sign-in\":\"需要登入\",Withheld:\"已保留\",\"Not delivered\":\"未送達\",\"Needs input\":\"需要輸入\",Done:\"完成\",\"Not applied\":\"未套用\",\"No output\":\"沒有輸出\",Numbers:\"數字\"})[$2]??$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\"data-ended\":[A-Za-z0-9_$]+\\?\"missed\":void 0,onMouseDown:[A-Za-z0-9_$]+,children:)([A-Za-z0-9_$]+)(?=\\}\\),)",
+      "chinese": "$1({Failed:\"失敗\",Blocked:\"已封鎖\",Stopped:\"已停止\",Declined:\"已拒絕\",\"Not run\":\"未執行\",\"Needs sign-in\":\"需要登入\",Withheld:\"已保留\",\"Not delivered\":\"未送達\",\"Needs input\":\"需要輸入\",Done:\"完成\",\"Not applied\":\"未套用\",\"No output\":\"沒有輸出\",Numbers:\"數字\"})[$2]??$2",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(===\"parked\"\\?)\"Waiting\":",
+      "chinese": "$1\"等待中\":",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\"data-failed\":([A-Za-z0-9_$]+)\\.isError&&!\\2\\.hasEnded\\?\"\":void 0,children:)([A-Za-z0-9_$]+)(?=\\}\\):)",
+      "chinese": "$1({Failed:\"失敗\",Blocked:\"已封鎖\",Stopped:\"已停止\",Declined:\"已拒絕\",\"Not run\":\"未執行\",\"Needs sign-in\":\"需要登入\",Withheld:\"已保留\",\"Not delivered\":\"未送達\",\"Needs input\":\"需要輸入\",Done:\"完成\",\"Not applied\":\"未套用\",\"No output\":\"沒有輸出\",Numbers:\"數字\"})[$3]??$3",
+      "regex": true,
+      "flags": "g"
+    },
+    {
+      "original": "(\\.is_error\\?)\"Failed\":\"Success\":\"Pending\"",
+      "chinese": "$1\"失敗\":\"成功\":\"等待中\"",
+      "regex": true,
+      "flags": "g"
+    },
+    {
       "original": "\" for VS Code\"",
       "chinese": "\"（VS Code 版）\""
     },
@@ -15797,6 +17427,18 @@
       "chinese": "`這會從這台電腦移除${$1}，而且無法復原。Claude 修改過的檔案會維持原樣。`,\"刪除\")!==\"刪除\")",
       "regex": true,
       "flags": "g"
+    },
+    {
+      "original": "\"Allow voice requests while this computer is locked?\"",
+      "chinese": "\"電腦鎖定時，要允許語音請求嗎？\""
+    },
+    {
+      "original": "Anyone nearby could use a voice call to control the computer that Claude Code runs on, including its files, browser, and credentials, even while your screen is locked.",
+      "chinese": "附近的任何人都可能透過語音通話控制執行 Claude Code 的電腦，包括其中的檔案、瀏覽器與憑證，即使螢幕已經鎖定也一樣。"
+    },
+    {
+      "original": "Voice requests also need this where Claude Code can’t tell if the computer is locked, such as over SSH.`},\"Allow\")===\"Allow\")",
+      "chinese": "在 Claude Code 無法判斷電腦是否鎖定的情況下（例如透過 SSH），語音請求也需要開啟這個設定。`},\"允許\")===\"允許\")"
     }
   ]
 }
